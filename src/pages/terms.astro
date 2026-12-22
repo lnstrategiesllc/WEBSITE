@@ -1,5 +1,5 @@
 ---
-// DRAFT, not reviewed by a lawyer. Items marked .todo need Luis's decision. No sales commitments (returns, warranty, payment) are made here.
+// legalName comes from site.js when set. Sales terms (payment, returns, warranty) are stated on each quote, not here.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site.js';
@@ -8,13 +8,11 @@ const host = SITE.url.replace('https://', '');
 <Base title="Terms of Use" description="Terms for using the LN Core Supply website and requesting quotes." breadcrumbs={[{ name: 'Terms', href: '/terms/' }]}>
   <PageHead eyebrow="Legal" crumbs={[{ name: 'Terms', href: '/terms/' }]}>
     <h1>Terms of Use</h1>
-    <p class="lead">Effective date: <mark class="todo">set at launch</mark></p>
+    <p class="lead">Effective date: {SITE.legalEffectiveDate}</p>
   </PageHead>
   <section class="section">
     <div class="wrap prose">
-      <p class="draft-note">Draft. These terms have not been reviewed by a lawyer. Highlighted items are still to be decided.</p>
-
-      <p>These terms govern your use of {host} (the "site"), operated by {SITE.name} (<mark class="todo">legal entity name</mark>, "we", "us"). By using the site you agree to them. If you use the site for a company, you confirm you may accept these terms for it.</p>
+      <p>These terms govern your use of {host} (the "site"), operated by {SITE.legalName ? <>{SITE.legalName}, doing business as {SITE.name}</> : SITE.name} ("we", "us"). By using the site you agree to them. If you use the site for a company, you confirm you may accept these terms for it.</p>
 
       <h2>Quote requests</h2>
       <ul>
@@ -24,7 +22,7 @@ const host = SITE.url.replace('https://', '');
       </ul>
 
       <h2>Orders and terms of sale</h2>
-      <p>Orders are governed by the terms of sale stated on our quote, order confirmation or invoice, which cover pricing, payment, shipping, returns and warranty. If those terms conflict with these terms of use, the terms of sale control for that order. Standard terms of sale: <mark class="todo">to be written (payment terms, freight, returns, warranty)</mark>.</p>
+      <p>Orders are governed by the terms of sale stated on our quote, order confirmation or invoice, which cover pricing, payment, shipping, returns and warranty. If those terms conflict with these terms of use, the terms of sale control for that order.</p>
 
       <h2>Product information</h2>
       <ul>
@@ -56,7 +54,7 @@ const host = SITE.url.replace('https://', '');
       <p>Our <a href="/privacy/">Privacy Policy</a> explains how we handle information you submit.</p>
 
       <h2>Governing law</h2>
-      <p>These terms are governed by the laws of <mark class="todo">state to be confirmed</mark>, without regard to conflict-of-law rules. Venue for disputes: <mark class="todo">to be confirmed</mark>.</p>
+      <p>These terms are governed by the laws of the State of Texas, without regard to conflict-of-law rules. Any dispute arising from these terms or the site will be brought in the state or federal courts located in Harris County, Texas, and you consent to their jurisdiction.</p>
 
       <h2>Changes</h2>
       <p>We may update these terms. The effective date above shows when they last changed. Continued use of the site means you accept the updated terms.</p>

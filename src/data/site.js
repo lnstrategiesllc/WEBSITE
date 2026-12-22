@@ -10,6 +10,10 @@ export const SITE = {
   email: 'sales@lncoresupply.com',
   hours: 'Mon to Fri, 8 AM to 6 PM CT',
   openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' },
+  // Legal pages: fill these in when known; the pages read correctly without them.
+  legalName: '',
+  mailingAddress: '',
+  legalEffectiveDate: 'December 21, 2026',
   city: 'Houston',
   region: 'TX',
   country: 'US',
