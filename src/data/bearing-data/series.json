@@ -1,0 +1,920 @@
+[
+ {
+  "series_code": "600",
+  "slug": "small-metric-series-deep-groove-ball-bearings",
+  "name": "Small metric Series Deep Groove Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Deep Groove Ball Bearings",
+  "summary": "Miniature and small bore ball bearings for small motors, instruments, power tools and idlers. Stock seal options are open, shielded and rubber sealed.",
+  "dimension_labels": {
+   "r_min": "Minimum corner radius"
+  },
+  "part_count": 42
+ },
+ {
+  "series_code": "6900",
+  "slug": "thin-section-6900-series-deep-groove-ball-bearings",
+  "name": "Thin section 6900 Series Deep Groove Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Deep Groove Ball Bearings",
+  "summary": "Thin section ball bearings that save space where the housing is tight. Common in gearboxes, robotics and light machinery.",
+  "dimension_labels": {
+   "r_min": "Minimum corner radius"
+  },
+  "part_count": 59
+ },
+ {
+  "series_code": "6000",
+  "slug": "extra-light-6000-series-deep-groove-ball-bearings",
+  "name": "Extra light 6000 Series Deep Groove Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Deep Groove Ball Bearings",
+  "summary": "Extra light series ball bearings for higher speeds and compact housings. Widely used in electric motors, pumps and conveyors.",
+  "dimension_labels": {
+   "r_min": "Minimum corner radius"
+  },
+  "part_count": 65
+ },
+ {
+  "series_code": "6200",
+  "slug": "light-6200-series-deep-groove-ball-bearings",
+  "name": "Light 6200 Series Deep Groove Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Deep Groove Ball Bearings",
+  "summary": "The most common industrial ball bearing series. It fits electric motors, pumps, fans, gearboxes and conveyors in most plants.",
+  "dimension_labels": {
+   "r_min": "Minimum corner radius"
+  },
+  "part_count": 65
+ },
+ {
+  "series_code": "6300",
+  "slug": "medium-6300-series-deep-groove-ball-bearings",
+  "name": "Medium 6300 Series Deep Groove Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Deep Groove Ball Bearings",
+  "summary": "Medium series ball bearings with more load capacity than the 6200 series on the same shaft. A frequent choice for motors, pumps and gearboxes.",
+  "dimension_labels": {
+   "r_min": "Minimum corner radius"
+  },
+  "part_count": 65
+ },
+ {
+  "series_code": "6400",
+  "slug": "heavy-6400-series-deep-groove-ball-bearings",
+  "name": "Heavy 6400 Series Deep Groove Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Deep Groove Ball Bearings",
+  "summary": "Heavy series ball bearings for high radial loads on a given shaft size. Used where a 6300 bearing on the same shaft is too light.",
+  "dimension_labels": {
+   "r_min": "Minimum corner radius"
+  },
+  "part_count": 12
+ },
+ {
+  "series_code": "R",
+  "slug": "r-series-inch-deep-groove-ball-bearings",
+  "name": "R Series Inch Deep Groove Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Deep Groove Ball Bearings",
+  "summary": "Inch size deep groove ball bearings for equipment built to fractional shafts. Used in motors, casters, idlers and small machinery.",
+  "dimension_labels": {},
+  "part_count": 27
+ },
+ {
+  "series_code": "7200B",
+  "slug": "7200-b-series-angular-contact-ball-bearings",
+  "name": "7200 B Series Angular Contact Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Angular Contact Ball Bearings",
+  "summary": "Single row, 40 degree contact angle bearings in the light series. They carry combined radial and thrust loads in one direction and are common in pumps, compressors and gearboxes.",
+  "dimension_labels": {},
+  "part_count": 23
+ },
+ {
+  "series_code": "7300B",
+  "slug": "7300-b-series-angular-contact-ball-bearings",
+  "name": "7300 B Series Angular Contact Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Angular Contact Ball Bearings",
+  "summary": "Single row, 40 degree contact angle bearings in the medium series. They carry combined radial and thrust loads in one direction and are common in pumps, compressors and gearboxes.",
+  "dimension_labels": {},
+  "part_count": 23
+ },
+ {
+  "series_code": "5200",
+  "slug": "5200-series-double-row-angular-contact-ball-bearings",
+  "name": "5200 Series Double Row Angular Contact Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Angular Contact Ball Bearings",
+  "summary": "Double row ball bearings in the light series that carry radial load and thrust in both directions. Common in pumps, clutches and blowers.",
+  "dimension_labels": {},
+  "part_count": 23
+ },
+ {
+  "series_code": "5300",
+  "slug": "5300-series-double-row-angular-contact-ball-bearings",
+  "name": "5300 Series Double Row Angular Contact Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Angular Contact Ball Bearings",
+  "summary": "Double row ball bearings in the medium series that carry radial load and thrust in both directions. Common in pumps, clutches and blowers.",
+  "dimension_labels": {},
+  "part_count": 22
+ },
+ {
+  "series_code": "1200",
+  "slug": "1200-series-self-aligning-ball-bearings",
+  "name": "1200 Series Self-Aligning Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Self-Aligning Ball Bearings",
+  "summary": "Double row self-aligning ball bearings in the light series. They tolerate shaft misalignment and run cool, which suits long shafts, fans and textile machinery.",
+  "dimension_labels": {},
+  "part_count": 37
+ },
+ {
+  "series_code": "1300",
+  "slug": "1300-series-self-aligning-ball-bearings",
+  "name": "1300 Series Self-Aligning Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Self-Aligning Ball Bearings",
+  "summary": "Double row self-aligning ball bearings in the medium series. They tolerate shaft misalignment and run cool, which suits long shafts, fans and textile machinery.",
+  "dimension_labels": {},
+  "part_count": 36
+ },
+ {
+  "series_code": "2200",
+  "slug": "2200-series-self-aligning-ball-bearings",
+  "name": "2200 Series Self-Aligning Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Self-Aligning Ball Bearings",
+  "summary": "Double row self-aligning ball bearings in the light, wide series. They tolerate shaft misalignment and run cool, which suits long shafts, fans and textile machinery.",
+  "dimension_labels": {},
+  "part_count": 36
+ },
+ {
+  "series_code": "2300",
+  "slug": "2300-series-self-aligning-ball-bearings",
+  "name": "2300 Series Self-Aligning Ball Bearings",
+  "category": "Ball Bearings",
+  "subcategory": "Self-Aligning Ball Bearings",
+  "summary": "Double row self-aligning ball bearings in the medium, wide series. They tolerate shaft misalignment and run cool, which suits long shafts, fans and textile machinery.",
+  "dimension_labels": {},
+  "part_count": 35
+ },
+ {
+  "series_code": "NU2",
+  "slug": "nu2-series-cylindrical-roller-bearings",
+  "name": "NU2 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. Two ribs on the outer ring and none on the inner, so the shaft can float axially in both directions. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 15
+ },
+ {
+  "series_code": "NU22",
+  "slug": "nu22-series-cylindrical-roller-bearings",
+  "name": "NU22 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. Two ribs on the outer ring and none on the inner, so the shaft can float axially in both directions. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 15
+ },
+ {
+  "series_code": "NU3",
+  "slug": "nu3-series-cylindrical-roller-bearings",
+  "name": "NU3 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. Two ribs on the outer ring and none on the inner, so the shaft can float axially in both directions. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 12
+ },
+ {
+  "series_code": "NU23",
+  "slug": "nu23-series-cylindrical-roller-bearings",
+  "name": "NU23 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. Two ribs on the outer ring and none on the inner, so the shaft can float axially in both directions. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 12
+ },
+ {
+  "series_code": "NJ2",
+  "slug": "nj2-series-cylindrical-roller-bearings",
+  "name": "NJ2 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. One rib on the inner ring locates the shaft axially in one direction. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 15
+ },
+ {
+  "series_code": "NJ22",
+  "slug": "nj22-series-cylindrical-roller-bearings",
+  "name": "NJ22 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. One rib on the inner ring locates the shaft axially in one direction. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 15
+ },
+ {
+  "series_code": "NJ3",
+  "slug": "nj3-series-cylindrical-roller-bearings",
+  "name": "NJ3 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. One rib on the inner ring locates the shaft axially in one direction. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 12
+ },
+ {
+  "series_code": "NJ23",
+  "slug": "nj23-series-cylindrical-roller-bearings",
+  "name": "NJ23 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. One rib on the inner ring locates the shaft axially in one direction. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 12
+ },
+ {
+  "series_code": "NUP2",
+  "slug": "nup2-series-cylindrical-roller-bearings",
+  "name": "NUP2 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. A fixed rib and a loose rib on the inner ring locate the shaft axially in both directions. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 15
+ },
+ {
+  "series_code": "NUP3",
+  "slug": "nup3-series-cylindrical-roller-bearings",
+  "name": "NUP3 Series Cylindrical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Cylindrical Roller Bearings",
+  "summary": "High capacity single row cylindrical roller bearings for heavy radial loads at speed. A fixed rib and a loose rib on the inner ring locate the shaft axially in both directions. Common in electric motors, gearboxes and pumps.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 12
+ },
+ {
+  "series_code": "213",
+  "slug": "21300-series-spherical-roller-bearings",
+  "name": "21300 Series Spherical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Spherical Roller Bearings",
+  "summary": "Double row spherical roller bearings for heavy radial loads, shock and misalignment. Used in conveyors, crushers, gearboxes, fans and vibrating equipment.",
+  "dimension_labels": {},
+  "part_count": 22
+ },
+ {
+  "series_code": "222",
+  "slug": "22200-series-spherical-roller-bearings",
+  "name": "22200 Series Spherical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Spherical Roller Bearings",
+  "summary": "Double row spherical roller bearings for heavy radial loads, shock and misalignment. Used in conveyors, crushers, gearboxes, fans and vibrating equipment.",
+  "dimension_labels": {},
+  "part_count": 46
+ },
+ {
+  "series_code": "223",
+  "slug": "22300-series-spherical-roller-bearings",
+  "name": "22300 Series Spherical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Spherical Roller Bearings",
+  "summary": "Double row spherical roller bearings for heavy radial loads, shock and misalignment. Used in conveyors, crushers, gearboxes, fans and vibrating equipment.",
+  "dimension_labels": {},
+  "part_count": 40
+ },
+ {
+  "series_code": "230",
+  "slug": "23000-series-spherical-roller-bearings",
+  "name": "23000 Series Spherical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Spherical Roller Bearings",
+  "summary": "Double row spherical roller bearings for heavy radial loads, shock and misalignment. Used in conveyors, crushers, gearboxes, fans and vibrating equipment.",
+  "dimension_labels": {},
+  "part_count": 12
+ },
+ {
+  "series_code": "231",
+  "slug": "23100-series-spherical-roller-bearings",
+  "name": "23100 Series Spherical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Spherical Roller Bearings",
+  "summary": "Double row spherical roller bearings for heavy radial loads, shock and misalignment. Used in conveyors, crushers, gearboxes, fans and vibrating equipment.",
+  "dimension_labels": {},
+  "part_count": 14
+ },
+ {
+  "series_code": "232",
+  "slug": "23200-series-spherical-roller-bearings",
+  "name": "23200 Series Spherical Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Spherical Roller Bearings",
+  "summary": "Double row spherical roller bearings for heavy radial loads, shock and misalignment. Used in conveyors, crushers, gearboxes, fans and vibrating equipment.",
+  "dimension_labels": {},
+  "part_count": 16
+ },
+ {
+  "series_code": "30200",
+  "slug": "30200-series-metric-tapered-roller-bearings",
+  "name": "30200 Series Metric Tapered Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Tapered Roller Bearings",
+  "summary": "Metric single row tapered roller bearings in the light series, supplied as a cone and cup set. They carry radial and one-way thrust load in gearboxes, axles and conveyors.",
+  "dimension_labels": {
+   "B": "Cone (inner ring) width",
+   "C": "Cup (outer ring) width"
+  },
+  "part_count": 18
+ },
+ {
+  "series_code": "30300",
+  "slug": "30300-series-metric-tapered-roller-bearings",
+  "name": "30300 Series Metric Tapered Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Tapered Roller Bearings",
+  "summary": "Metric single row tapered roller bearings in the medium series, supplied as a cone and cup set. They carry radial and one-way thrust load in gearboxes, axles and conveyors.",
+  "dimension_labels": {
+   "B": "Cone (inner ring) width",
+   "C": "Cup (outer ring) width"
+  },
+  "part_count": 14
+ },
+ {
+  "series_code": "32000X",
+  "slug": "32000x-series-metric-tapered-roller-bearings",
+  "name": "32000X Series Metric Tapered Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Tapered Roller Bearings",
+  "summary": "Metric single row tapered roller bearings in the compact series, supplied as a cone and cup set. They carry radial and one-way thrust load in gearboxes, axles and conveyors.",
+  "dimension_labels": {
+   "B": "Cone (inner ring) width",
+   "C": "Cup (outer ring) width"
+  },
+  "part_count": 17
+ },
+ {
+  "series_code": "32200",
+  "slug": "32200-series-metric-tapered-roller-bearings",
+  "name": "32200 Series Metric Tapered Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Tapered Roller Bearings",
+  "summary": "Metric single row tapered roller bearings in the light, wide series, supplied as a cone and cup set. They carry radial and one-way thrust load in gearboxes, axles and conveyors.",
+  "dimension_labels": {
+   "B": "Cone (inner ring) width",
+   "C": "Cup (outer ring) width"
+  },
+  "part_count": 16
+ },
+ {
+  "series_code": "32300",
+  "slug": "32300-series-metric-tapered-roller-bearings",
+  "name": "32300 Series Metric Tapered Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Tapered Roller Bearings",
+  "summary": "Metric single row tapered roller bearings in the medium, wide series, supplied as a cone and cup set. They carry radial and one-way thrust load in gearboxes, axles and conveyors.",
+  "dimension_labels": {
+   "B": "Cone (inner ring) width",
+   "C": "Cup (outer ring) width"
+  },
+  "part_count": 13
+ },
+ {
+  "series_code": "TRB-INCH",
+  "slug": "inch-tapered-roller-bearing-sets",
+  "name": "Inch Tapered Roller Bearing Sets",
+  "category": "Roller Bearings",
+  "subcategory": "Tapered Roller Bearings",
+  "summary": "Inch size cone and cup sets for trailer hubs, axles, gearboxes and farm equipment. Each page lists the cone and cup numbers so they can be matched or ordered separately.",
+  "dimension_labels": {
+   "B": "Cone (inner ring) width",
+   "C": "Cup (outer ring) width"
+  },
+  "part_count": 168
+ },
+ {
+  "series_code": "51100",
+  "slug": "51100-series-thrust-ball-bearings",
+  "name": "51100 Series Thrust Ball Bearings",
+  "category": "Thrust Bearings",
+  "subcategory": "Thrust Ball Bearings",
+  "summary": "Single direction thrust ball bearings in the light series for pure axial load. Used in jacks, vertical shafts, rotary tables and valves.",
+  "dimension_labels": {},
+  "part_count": 25
+ },
+ {
+  "series_code": "51200",
+  "slug": "51200-series-thrust-ball-bearings",
+  "name": "51200 Series Thrust Ball Bearings",
+  "category": "Thrust Bearings",
+  "subcategory": "Thrust Ball Bearings",
+  "summary": "Single direction thrust ball bearings in the medium series for pure axial load. Used in jacks, vertical shafts, rotary tables and valves.",
+  "dimension_labels": {},
+  "part_count": 25
+ },
+ {
+  "series_code": "51300",
+  "slug": "51300-series-thrust-ball-bearings",
+  "name": "51300 Series Thrust Ball Bearings",
+  "category": "Thrust Bearings",
+  "subcategory": "Thrust Ball Bearings",
+  "summary": "Single direction thrust ball bearings in the heavy series for pure axial load. Used in jacks, vertical shafts, rotary tables and valves.",
+  "dimension_labels": {},
+  "part_count": 15
+ },
+ {
+  "series_code": "HK",
+  "slug": "hk-metric-drawn-cup-needle-roller-bearings",
+  "name": "HK Metric Drawn Cup Needle Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Needle Roller Bearings",
+  "summary": "Metric drawn cup needle bearings with open ends. They fit small housings and carry high radial load in gearboxes, hinges and small engines.",
+  "dimension_labels": {},
+  "part_count": 62
+ },
+ {
+  "series_code": "B-INCH",
+  "slug": "b-series-inch-drawn-cup-needle-roller-bearings",
+  "name": "B Series Inch Drawn Cup Needle Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Needle Roller Bearings",
+  "summary": "Inch full complement drawn cup needle bearings for high load at slow to moderate speed. The part number gives the shaft and width in sixteenths of an inch.",
+  "dimension_labels": {},
+  "part_count": 67
+ },
+ {
+  "series_code": "NA",
+  "slug": "na-series-machined-ring-needle-roller-bearings",
+  "name": "NA Series Machined Ring Needle Roller Bearings",
+  "category": "Roller Bearings",
+  "subcategory": "Needle Roller Bearings",
+  "summary": "Needle roller bearings with machined rings and an inner ring, for heavy radial load where the shaft is not hardened. Common in gearboxes, pumps and machine tools.",
+  "dimension_labels": {
+   "Fw": "Diameter under rollers"
+  },
+  "part_count": 33
+ },
+ {
+  "series_code": "CF",
+  "slug": "cf-inch-cam-followers",
+  "name": "CF Inch Cam Followers",
+  "category": "Roller Bearings",
+  "subcategory": "Cam Followers",
+  "summary": "Stud type inch cam followers for conveyors, indexing tables and automation. The part number is the roller diameter in inches.",
+  "dimension_labels": {
+   "stud_diameter": "Stud diameter",
+   "stud_length": "Stud length"
+  },
+  "part_count": 44
+ },
+ {
+  "series_code": "UC",
+  "slug": "uc-insert-ball-bearings",
+  "name": "UC Insert Ball Bearings",
+  "category": "Mounted Bearings",
+  "subcategory": "Insert Bearings",
+  "summary": "Wide inner ring insert bearings with set screw locking and a spherical outer ring. They are the replacement insert for UCP, UCF, UCFL, UCFC and UCT housings.",
+  "dimension_labels": {
+   "S": "Inner ring offset (shorter side)",
+   "C": "Outer ring width",
+   "inner_ring_width": "Inner ring width"
+  },
+  "part_count": 52
+ },
+ {
+  "series_code": "UCP",
+  "slug": "ucp-pillow-block-bearings",
+  "name": "UCP Pillow Block Bearings",
+  "category": "Mounted Bearings",
+  "subcategory": "Pillow Blocks",
+  "summary": "Two-bolt cast iron pillow blocks with a set screw insert. The most common mounted bearing for conveyors, fans and general shafting.",
+  "dimension_labels": {
+   "H": "Shaft center height",
+   "L": "Overall length",
+   "J": "Bolt hole spacing",
+   "A": "Base width",
+   "N": "Bolt slot width",
+   "N1": "Bolt slot length",
+   "H1": "Foot height",
+   "H2": "Overall height",
+   "inner_ring_width": "Inner ring width",
+   "S": "Inner ring offset (shorter side)"
+  },
+  "part_count": 52
+ },
+ {
+  "series_code": "UCF",
+  "slug": "ucf-4-bolt-flange-bearings",
+  "name": "UCF 4-Bolt Flange Bearings",
+  "category": "Mounted Bearings",
+  "subcategory": "Flange Units",
+  "summary": "Square four-bolt cast iron flange units with a set screw insert. They mount to a machine frame at a right angle to the shaft.",
+  "dimension_labels": {
+   "L": "Flange width (square)",
+   "J": "Bolt hole spacing",
+   "A2": "Mounting face to bearing center",
+   "A1": "Flange thickness",
+   "A": "Housing depth",
+   "N": "Bolt hole diameter",
+   "A0": "Overall depth",
+   "inner_ring_width": "Inner ring width",
+   "S": "Inner ring offset (shorter side)"
+  },
+  "part_count": 52
+ },
+ {
+  "series_code": "UCFL",
+  "slug": "ucfl-2-bolt-flange-bearings",
+  "name": "UCFL 2-Bolt Flange Bearings",
+  "category": "Mounted Bearings",
+  "subcategory": "Flange Units",
+  "summary": "Oval two-bolt cast iron flange units with a set screw insert. A good fit where space beside the shaft is limited.",
+  "dimension_labels": {
+   "H": "Overall length",
+   "J": "Bolt hole spacing",
+   "A2": "Mounting face to bearing center",
+   "A1": "Flange thickness",
+   "A": "Housing depth",
+   "N": "Bolt hole diameter",
+   "L": "Flange width",
+   "A0": "Overall depth",
+   "inner_ring_width": "Inner ring width",
+   "S": "Inner ring offset (shorter side)"
+  },
+  "part_count": 52
+ },
+ {
+  "series_code": "UCFC",
+  "slug": "ucfc-piloted-flange-bearings",
+  "name": "UCFC Piloted Flange Bearings",
+  "category": "Mounted Bearings",
+  "subcategory": "Flange Units",
+  "summary": "Round four-bolt flange cartridge units with a machined pilot. The pilot centers the bearing accurately in the frame.",
+  "dimension_labels": {
+   "L": "Flange diameter",
+   "J": "Bolt circle diameter",
+   "J1": "Bolt hole spacing",
+   "A1": "Dimension A1",
+   "A2": "Mounting face to bearing center",
+   "A3": "Dimension A3",
+   "A4": "Overall depth",
+   "H3": "Pilot diameter",
+   "N": "Bolt hole diameter",
+   "inner_ring_width": "Inner ring width",
+   "S": "Inner ring offset (shorter side)"
+  },
+  "part_count": 52
+ },
+ {
+  "series_code": "UCT",
+  "slug": "uct-take-up-bearings",
+  "name": "UCT Take-Up Bearings",
+  "category": "Mounted Bearings",
+  "subcategory": "Take-Up Units",
+  "summary": "Cast iron take-up units that slide in a frame to adjust belt or chain tension. Used at the tail end of conveyors.",
+  "dimension_labels": {
+   "H": "Overall height",
+   "H1": "Distance between guide slots",
+   "L": "Overall length",
+   "L1": "Dimension L1",
+   "L2": "Dimension L2",
+   "L3": "Dimension L3",
+   "A": "Dimension A",
+   "A1": "Guide slot width",
+   "A2": "Dimension A2",
+   "N": "Take-up hole diameter",
+   "N1": "Dimension N1",
+   "N2": "Dimension N2",
+   "H2": "Dimension H2",
+   "inner_ring_width": "Inner ring width",
+   "S": "Inner ring offset (shorter side)"
+  },
+  "part_count": 50
+ },
+ {
+  "series_code": "SAF225",
+  "slug": "saf22500-split-pillow-block-units",
+  "name": "SAF22500 Split Pillow Block Units",
+  "category": "Mounted Bearings",
+  "subcategory": "Split Pillow Blocks",
+  "summary": "Inch split cast iron pillow blocks with a 22200K spherical roller bearing, adapter sleeve and triple ring seals. The cap lifts off, so the bearing can be inspected or changed without moving the shaft.",
+  "dimension_labels": {
+   "A": "Base to shaft center",
+   "B": "Base length",
+   "E_max": "Bolt spacing, maximum",
+   "E_min": "Bolt spacing, minimum",
+   "H": "Overall height",
+   "L": "Overall width"
+  },
+  "part_count": 70
+ },
+ {
+  "series_code": "SAF226",
+  "slug": "saf22600-split-pillow-block-units",
+  "name": "SAF22600 Split Pillow Block Units",
+  "category": "Mounted Bearings",
+  "subcategory": "Split Pillow Blocks",
+  "summary": "Inch split cast iron pillow blocks with a 22300K spherical roller bearing, adapter sleeve and triple ring seals. The cap lifts off, so the bearing can be inspected or changed without moving the shaft.",
+  "dimension_labels": {
+   "A": "Base to shaft center",
+   "B": "Base length",
+   "E_max": "Bolt spacing, maximum",
+   "E_min": "Bolt spacing, minimum",
+   "H": "Overall height",
+   "L": "Overall width"
+  },
+  "part_count": 52
+ },
+ {
+  "series_code": "SNW",
+  "slug": "snw-inch-adapter-sleeve-assemblies",
+  "name": "SNW Inch Adapter Sleeve Assemblies",
+  "category": "Bearing Accessories",
+  "subcategory": "Adapter Sleeves",
+  "summary": "Inch adapter sleeve assemblies that lock a tapered bore spherical roller bearing onto a straight shaft. They are the sleeves used in SAF split pillow blocks.",
+  "dimension_labels": {},
+  "part_count": 122
+ },
+ {
+  "series_code": "SNL",
+  "slug": "snl-500-600-metric-split-pillow-block-housings",
+  "name": "SNL 500-600 Metric Split Pillow Block Housings",
+  "category": "Mounted Bearings",
+  "subcategory": "Split Pillow Blocks",
+  "summary": "Metric two-bolt split housings for tapered bore spherical roller bearings on an adapter sleeve. One housing takes several bearing sizes, so check the fits list for the shaft.",
+  "dimension_labels": {
+   "A": "Dimension A",
+   "A1": "Foot width",
+   "H": "Overall height",
+   "H1": "Base to shaft center",
+   "H2": "Foot height",
+   "J": "Bolt hole spacing",
+   "L": "Base length",
+   "N": "Bolt slot width",
+   "N1": "Bolt slot length"
+  },
+  "part_count": 21
+ },
+ {
+  "series_code": "H200",
+  "slug": "h200-series-adapter-sleeves",
+  "name": "H200 Series Adapter Sleeves",
+  "category": "Bearing Accessories",
+  "subcategory": "Adapter Sleeves",
+  "summary": "Adapter sleeves with locknut and lockwasher that mount tapered bore bearings on a straight shaft. The H200 series is mainly used with 1200 K self-aligning bearings.",
+  "dimension_labels": {
+   "bearing_bore": "Bearing bore",
+   "nut_width": "Locknut width",
+   "nut_od": "Locknut outside diameter"
+  },
+  "part_count": 20
+ },
+ {
+  "series_code": "H300",
+  "slug": "h300-series-adapter-sleeves",
+  "name": "H300 Series Adapter Sleeves",
+  "category": "Bearing Accessories",
+  "subcategory": "Adapter Sleeves",
+  "summary": "Adapter sleeves with locknut and lockwasher that mount tapered bore bearings on a straight shaft. The H300 series is mainly used with 22200 K spherical roller bearings.",
+  "dimension_labels": {
+   "bearing_bore": "Bearing bore",
+   "nut_width": "Locknut width",
+   "nut_od": "Locknut outside diameter"
+  },
+  "part_count": 27
+ },
+ {
+  "series_code": "H2300",
+  "slug": "h2300-series-adapter-sleeves",
+  "name": "H2300 Series Adapter Sleeves",
+  "category": "Bearing Accessories",
+  "subcategory": "Adapter Sleeves",
+  "summary": "Adapter sleeves with locknut and lockwasher that mount tapered bore bearings on a straight shaft. The H2300 series is mainly used with 22300 K and 23200 K spherical roller bearings.",
+  "dimension_labels": {
+   "bearing_bore": "Bearing bore",
+   "nut_width": "Locknut width",
+   "nut_od": "Locknut outside diameter"
+  },
+  "part_count": 77
+ },
+ {
+  "series_code": "H3000",
+  "slug": "h3000-series-adapter-sleeves",
+  "name": "H3000 Series Adapter Sleeves",
+  "category": "Bearing Accessories",
+  "subcategory": "Adapter Sleeves",
+  "summary": "Adapter sleeves with locknut and lockwasher that mount tapered bore bearings on a straight shaft. The H3000 series is mainly used with 23000 K spherical roller bearings.",
+  "dimension_labels": {
+   "bearing_bore": "Bearing bore",
+   "nut_width": "Locknut width",
+   "nut_od": "Locknut outside diameter"
+  },
+  "part_count": 28
+ },
+ {
+  "series_code": "H3100",
+  "slug": "h3100-series-adapter-sleeves",
+  "name": "H3100 Series Adapter Sleeves",
+  "category": "Bearing Accessories",
+  "subcategory": "Adapter Sleeves",
+  "summary": "Adapter sleeves with locknut and lockwasher that mount tapered bore bearings on a straight shaft. The H3100 series is mainly used with 22200 K and 23100 K spherical roller bearings.",
+  "dimension_labels": {
+   "bearing_bore": "Bearing bore",
+   "nut_width": "Locknut width",
+   "nut_od": "Locknut outside diameter"
+  },
+  "part_count": 32
+ },
+ {
+  "series_code": "SA",
+  "slug": "sa-eccentric-collar-insert-ball-bearings",
+  "name": "SA Eccentric Collar Insert Ball Bearings",
+  "category": "Mounted Bearings",
+  "subcategory": "Insert Bearings",
+  "summary": "Narrow insert bearings locked to the shaft with an eccentric collar instead of set screws. Common in light duty pillow blocks, fans and farm equipment.",
+  "dimension_labels": {
+   "C": "Outer ring width"
+  },
+  "part_count": 39
+ },
+ {
+  "series_code": "HC",
+  "slug": "hc-eccentric-collar-insert-ball-bearings-wide-inner-ring",
+  "name": "HC Eccentric Collar Insert Ball Bearings, Wide Inner Ring",
+  "category": "Mounted Bearings",
+  "subcategory": "Insert Bearings",
+  "summary": "Wide inner ring insert bearings with an eccentric locking collar and relubricatable outer ring. They suit shafts that turn in one direction in standard duty housings.",
+  "dimension_labels": {
+   "C": "Outer ring width"
+  },
+  "part_count": 50
+ },
+ {
+  "series_code": "RE-M-INCH",
+  "slug": "inch-male-rod-ends",
+  "name": "Inch Male Rod Ends",
+  "category": "Rod Ends",
+  "subcategory": "Male Rod Ends",
+  "summary": "Inch general purpose spherical rod ends with an external thread, in right and left hand. Used on linkages, control rods, cylinders and packaging machinery.",
+  "dimension_labels": {
+   "A": "Center of ball to end",
+   "H": "Head width",
+   "C": "Thread length"
+  },
+  "part_count": 16
+ },
+ {
+  "series_code": "RE-F-INCH",
+  "slug": "inch-female-rod-ends",
+  "name": "Inch Female Rod Ends",
+  "category": "Rod Ends",
+  "subcategory": "Female Rod Ends",
+  "summary": "Inch general purpose spherical rod ends with an internal thread, in right and left hand. Used on linkages, control rods, cylinders and packaging machinery.",
+  "dimension_labels": {
+   "A": "Center of ball to end",
+   "H": "Head width",
+   "C": "Thread length"
+  },
+  "part_count": 16
+ },
+ {
+  "series_code": "RE-M-METRIC",
+  "slug": "metric-male-rod-ends",
+  "name": "Metric Male Rod Ends",
+  "category": "Rod Ends",
+  "subcategory": "Male Rod Ends",
+  "summary": "Metric general purpose spherical rod ends with an external thread, in right and left hand. Used on linkages, control rods, cylinders and packaging machinery.",
+  "dimension_labels": {
+   "A": "Center of ball to end",
+   "H": "Head width",
+   "C": "Thread length"
+  },
+  "part_count": 20
+ },
+ {
+  "series_code": "RE-F-METRIC",
+  "slug": "metric-female-rod-ends",
+  "name": "Metric Female Rod Ends",
+  "category": "Rod Ends",
+  "subcategory": "Female Rod Ends",
+  "summary": "Metric general purpose spherical rod ends with an internal thread, in right and left hand. Used on linkages, control rods, cylinders and packaging machinery.",
+  "dimension_labels": {
+   "A": "Center of ball to end",
+   "H": "Head width",
+   "C": "Thread length"
+  },
+  "part_count": 20
+ },
+ {
+  "series_code": "LM",
+  "slug": "lm-metric-linear-ball-bearings",
+  "name": "LM Metric Linear Ball Bearings",
+  "category": "Linear Bearings",
+  "subcategory": "Linear Ball Bushings",
+  "summary": "Metric linear ball bearings with seals for round shafts. Used in automation, 3D printers, packaging and machine slides.",
+  "dimension_labels": {},
+  "part_count": 17
+ },
+ {
+  "series_code": "LM-OP",
+  "slug": "lm-open-metric-linear-ball-bearings",
+  "name": "LM Open Metric Linear Ball Bearings",
+  "category": "Linear Bearings",
+  "subcategory": "Linear Ball Bushings",
+  "summary": "Metric linear ball bearings with an open slot, for shafts supported along their length on a rail.",
+  "dimension_labels": {},
+  "part_count": 10
+ },
+ {
+  "series_code": "LMK",
+  "slug": "lmk-square-flange-linear-ball-bearings",
+  "name": "LMK Square Flange Linear Ball Bearings",
+  "category": "Linear Bearings",
+  "subcategory": "Flanged Linear Bearings",
+  "summary": "Metric linear ball bearings with a square flange that bolts straight to a plate, so no housing is needed.",
+  "dimension_labels": {
+   "D1": "Flange diameter",
+   "K": "Flange width (square)",
+   "H": "Flange thickness",
+   "PCD": "Bolt circle diameter"
+  },
+  "part_count": 13
+ },
+ {
+  "series_code": "LMK-L",
+  "slug": "lmk-l-long-square-flange-linear-ball-bearings",
+  "name": "LMK-L Long Square Flange Linear Ball Bearings",
+  "category": "Linear Bearings",
+  "subcategory": "Flanged Linear Bearings",
+  "summary": "Double length square flange linear bearings for higher load and better resistance to tipping.",
+  "dimension_labels": {
+   "D1": "Flange diameter",
+   "K": "Flange width (square)",
+   "H": "Flange thickness",
+   "PCD": "Bolt circle diameter"
+  },
+  "part_count": 13
+ },
+ {
+  "series_code": "LMF-L",
+  "slug": "lmf-l-long-round-flange-linear-ball-bearings",
+  "name": "LMF-L Long Round Flange Linear Ball Bearings",
+  "category": "Linear Bearings",
+  "subcategory": "Flanged Linear Bearings",
+  "summary": "Double length round flange linear bearings for higher load and better resistance to tipping.",
+  "dimension_labels": {
+   "D1": "Flange diameter",
+   "K": "Flange width (square)",
+   "H": "Flange thickness",
+   "PCD": "Bolt circle diameter"
+  },
+  "part_count": 13
+ },
+ {
+  "series_code": "SUPER",
+  "slug": "inch-self-aligning-linear-ball-bearings",
+  "name": "Inch Self-Aligning Linear Ball Bearings",
+  "category": "Linear Bearings",
+  "subcategory": "Linear Ball Bushings",
+  "summary": "Inch self-aligning linear ball bearings for round shafts, in the widely stocked Super style.",
+  "dimension_labels": {},
+  "part_count": 10
+ },
+ {
+  "series_code": "SUPER-OPN",
+  "slug": "inch-open-self-aligning-linear-ball-bearings",
+  "name": "Inch Open Self-Aligning Linear Ball Bearings",
+  "category": "Linear Bearings",
+  "subcategory": "Linear Ball Bushings",
+  "summary": "Inch self-aligning linear ball bearings with an open slot for shafts supported along their length.",
+  "dimension_labels": {},
+  "part_count": 7
+ }
+]

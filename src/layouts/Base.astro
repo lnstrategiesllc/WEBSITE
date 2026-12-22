@@ -1,0 +1,98 @@
+---
+import '@fontsource/syne/latin-600.css';
+import '@fontsource/syne/latin-700.css';
+import '@fontsource/syne/latin-800.css';
+import '@fontsource-variable/dm-sans/index.css';
+import '../styles/global.css';
+import '../styles/brand.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site.js';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs?: Crumb[];
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  ogType?: string;
+  hideCta?: boolean;
+}
+
+const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', hideCta = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+
+const breadcrumbSchema = breadcrumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', href: '/' }, ...breadcrumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: new URL(c.href, SITE.url).href,
+      })),
+    }
+  : null;
+const allSchema = [...schema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#12161c" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/logo.png', SITE.url).href} />
+    <meta name="twitter:card" content="summary" />
+
+    {SITE.ga4Id && (
+      <script is:inline define:vars={{ id: SITE.ga4Id }}>
+        // GA4 loads only on the live domain, so preview and local visits are not counted.
+        // Add ?ga_debug=1 to any preview URL to load it in debug mode (shows in GA DebugView only).
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        var live = /(^|\.)lncoresupply\.com$/.test(location.hostname);
+        var debug = /[?&]ga_debug=1/.test(location.search);
+        if (live || debug) {
+          window.gtag = gtag;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          gtag('config', id, debug && !live ? { debug_mode: true } : {});
+        }
+      </script>
+    )}
+    {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer hideCta={hideCta} />
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script>
+      import '../scripts/analytics.ts';
+      import '../scripts/quote-cart.ts';
+      import '../scripts/search.ts';
+      import '../scripts/ui.ts';
+    </script>
+  </body>
+</html>

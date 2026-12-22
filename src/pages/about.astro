@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../data/site.js';
+import { orgSchema } from '../data/helpers.js';
+---
+<Base
+  title="About LN Core Supply"
+  description={`LN Core Supply is a ${SITE.city}-based industrial supplier of bearings, power transmission and MRO products from all major brands, serving clients nationwide.`}
+  breadcrumbs={[{ name: 'About', href: '/about/' }]}
+  schema={[orgSchema()]}
+>
+  <PageHead eyebrow="About us" crumbs={[{ name: 'About', href: '/about/' }]}>
+    <h1>A new generation <span class="accent">supply partner.</span></h1>
+    <p class="lead">LN Core Supply is an industrial and commercial supplier based in {SITE.city}, {SITE.region}, serving small businesses and growing enterprises nationwide.</p>
+  </PageHead>
+  <section class="section">
+    <div class="wrap prose">
+      <p>We supply bearings, power transmission components, motors and drives, material handling parts and MRO supplies from all major brands. Every request is handled by a real person who knows the parts, not an automated system.</p>
+      <h2>What we stand for</h2>
+      <ul>
+        <li><strong>Transparent quotes.</strong> Clear pricing for your exact order, with no hidden fees.</li>
+        <li><strong>Speed.</strong> Quotes within one business day, with clear lead times on every line.</li>
+        <li><strong>Accuracy.</strong> The right part the first time, confirmed against your specs.</li>
+        <li><strong>Dedicated account managers</strong> for bulk and recurring orders.</li>
+      </ul>
+      <p><a class="btn" href="/contact/">Talk to our team</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,275 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { SITE } from '../../data/site.js';
+---
+<Base
+  title="Your Quote Request"
+  description="Review the parts in your quote, add notes and submit your Request for Quote. No payment required."
+  breadcrumbs={[{ name: 'Quote', href: '/quote/' }]}
+  noindex
+>
+  <PageHead eyebrow="Request for quote" crumbs={[{ name: 'Quote', href: '/quote/' }]}>
+    <h1>Your <span class="accent">quote</span></h1>
+    <p class="lead">Review your parts, add any notes, and send. No payment or account needed. We reply within one business day.</p>
+  </PageHead>
+  <section class="section">
+    <div class="wrap">
+
+      <div class="cart-empty" data-cart-empty hidden>
+        <h2>Your quote is empty</h2>
+        <p>Search a part number or browse bearings to start your list.</p>
+        <a class="btn" href="/bearings/">Browse bearings</a>
+      </div>
+
+      <div class="cart-layout" data-cart-full hidden>
+        <div>
+          <h2 style="font-size:1.5rem">Items <span class="muted" data-cart-lines></span></h2>
+          <div data-cart-items></div>
+          <p style="margin-top: 16px"><a href="/bearings/">+ Add more parts</a></p>
+          <h2 style="margin-top: 24px; font-size: 1.3rem">Need something not listed?</h2>
+          <div class="atq" data-custom>
+            <label class="visually-hidden" for="custom-pn">Part number or description</label>
+            <input type="text" id="custom-pn" placeholder="Part number or description" />
+            <button class="btn btn--ghost" type="button" data-custom-add>Add</button>
+          </div>
+        </div>
+
+        <form class="form" id="rfq-form" action={SITE.formEndpoint} method="POST" novalidate>
+          <h2 style="font-size: 1.5rem; margin: 0">Your details</h2>
+          <div class="form-row">
+            <div><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required /></div>
+            <div><label for="f-company">Company <span class="req">*</span></label><input id="f-company" name="company" type="text" autocomplete="organization" required /></div>
+          </div>
+          <div><label for="f-title">Job title</label><input id="f-title" name="job_title" type="text" autocomplete="organization-title" /></div>
+          <div class="form-row">
+            <div><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+            <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+          </div>
+          <div class="form-row">
+            <div><label for="f-zip">Ship-to ZIP code</label><input id="f-zip" name="ship_zip" type="text" inputmode="numeric" autocomplete="postal-code" /></div>
+            <div><label for="f-date">Needed by</label><input id="f-date" name="needed_by" type="date" /></div>
+          </div>
+          <div>
+            <label for="f-brand">Brand preference</label>
+            <select id="f-brand" name="brand_preference">
+              <option>Any brand, best value</option>
+              <option>Premium brand only</option>
+              <option>Specific brand (say which in notes)</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-hear">How did you hear about us?</label>
+            <select id="f-hear" name="heard_about">
+              <option value="">Select one</option>
+              <option>Google or another search engine</option>
+              <option>LinkedIn</option>
+              <option>Referral from a colleague</option>
+              <option>Trade show or event</option>
+              <option>Industry publication</option>
+              <option>Existing customer</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" placeholder="Application, delivery instructions, alternate part numbers..."></textarea></div>
+          <label class="check"><input type="checkbox" id="f-equiv" checked /> Equivalent brands are OK</label>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="New quote request from lncoresupply.com" />
+          <input type="hidden" name="items" data-items-field />
+          <input type="hidden" name="rfq_id" data-field="rfq_id" />
+          <input type="hidden" name="line_count" data-field="line_count" />
+          <input type="hidden" name="unit_count" data-field="unit_count" />
+          <input type="hidden" name="items_json" data-field="items_json" />
+          <input type="hidden" name="utm_source" data-field="utm_source" />
+          <input type="hidden" name="utm_medium" data-field="utm_medium" />
+          <input type="hidden" name="utm_campaign" data-field="utm_campaign" />
+          <input type="hidden" name="utm_term" data-field="utm_term" />
+          <input type="hidden" name="gclid" data-field="gclid" />
+          <input type="hidden" name="referrer" data-field="referrer" />
+          <input type="hidden" name="landing_page" data-field="landing_page" />
+          <input type="hidden" name="first_visit" data-field="first_visit" />
+          <input type="hidden" name="submitted_at" data-field="submitted_at" />
+          <input type="hidden" name="equivalents_ok" data-field="equivalents_ok" />
+          <input type="hidden" name="channel" data-field="channel" />
+          <input type="hidden" name="form_page" data-field="form_page" />
+          <div class="form-status error" data-form-error role="alert" hidden></div>
+          <button class="btn btn--block" type="submit">Submit Request for Quote</button>
+          <p class="small muted" style="margin: 0">By submitting you agree to be contacted about this request. See our <a href="/privacy/">privacy policy</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { getCart, updateItem, removeItem, addItem, clearCart, type QuoteItem } from '../../scripts/quote-cart';
+  import { track, getAttribution, newRfqId, centralNow, channelOf } from '../../scripts/analytics';
+
+  const totals = () => {
+    const items = getCart();
+    return { lines: items.length, units: items.reduce((n, i) => n + i.qty, 0) };
+  };
+  const setField = (name: string, value: unknown) => {
+    const el = form.querySelector<HTMLInputElement>(`[data-field="${name}"]`);
+    if (el) el.value = value == null ? '' : String(value);
+  };
+
+  const empty = document.querySelector<HTMLElement>('[data-cart-empty]')!;
+  const full = document.querySelector<HTMLElement>('[data-cart-full]')!;
+  const list = document.querySelector<HTMLElement>('[data-cart-items]')!;
+  const lines = document.querySelector<HTMLElement>('[data-cart-lines]')!;
+  const form = document.getElementById('rfq-form') as HTMLFormElement;
+  const error = document.querySelector<HTMLElement>('[data-form-error]')!;
+
+  function row(item: QuoteItem) {
+    const wrap = document.createElement('div');
+    wrap.className = 'cart-item';
+
+    const info = document.createElement('div');
+    const pn = document.createElement(item.url ? 'a' : 'span');
+    pn.className = 'pn';
+    pn.textContent = item.pn;
+    if (item.url) (pn as HTMLAnchorElement).href = item.url;
+    const name = document.createElement('div');
+    name.className = 'small muted';
+    name.textContent = item.name;
+    info.append(pn, name);
+
+    const controls = document.createElement('div');
+    controls.style.textAlign = 'right';
+    const qtyLabel = document.createElement('label');
+    qtyLabel.className = 'visually-hidden';
+    qtyLabel.textContent = `Quantity of ${item.pn}`;
+    const qty = document.createElement('input');
+    qty.type = 'number';
+    qty.min = '1';
+    qty.value = String(item.qty);
+    qty.style.cssText = 'width: 90px; min-height: 40px; padding: 6px 8px; border: 1px solid #c4cad2; border-radius: 8px; font: inherit; text-align: center';
+    qty.id = qtyLabel.htmlFor = `cq-${item.pn.replace(/[^a-z0-9]/gi, '')}`;
+    qty.addEventListener('change', () => updateItem(item.pn, { qty: Number(qty.value) }));
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove';
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label', `Remove ${item.pn}`);
+    remove.addEventListener('click', () => { removeItem(item.pn); render(); });
+    controls.append(qtyLabel, qty, document.createElement('br'), remove);
+
+    const note = document.createElement('textarea');
+    note.placeholder = 'Note for this item (optional)';
+    note.setAttribute('aria-label', `Note for ${item.pn}`);
+    note.value = item.note ?? '';
+    note.style.minHeight = '44px';
+    note.addEventListener('change', () => updateItem(item.pn, { note: note.value.trim() }));
+
+    const brand = document.createElement('input');
+    brand.type = 'text';
+    brand.placeholder = 'Brand (optional)';
+    brand.setAttribute('aria-label', `Preferred brand for ${item.pn}`);
+    brand.value = item.brand ?? '';
+    brand.style.gridColumn = '1 / -1';
+    brand.addEventListener('change', () => updateItem(item.pn, { brand: brand.value.trim().slice(0, 40) }));
+
+    wrap.append(info, controls, brand, note);
+    return wrap;
+  }
+
+  function render() {
+    const items = getCart();
+    empty.hidden = items.length > 0;
+    full.hidden = items.length === 0;
+    lines.textContent = `(${items.length} ${items.length === 1 ? 'line' : 'lines'})`;
+    list.replaceChildren(...items.map(row));
+  }
+
+  // Free-text line for parts that aren't in the catalog.
+  const customInput = document.getElementById('custom-pn') as HTMLInputElement;
+  const addCustom = () => {
+    const v = customInput.value.trim();
+    if (!v) return;
+    addItem({ pn: v.toUpperCase().slice(0, 60), name: 'Requested part (not in catalog)', url: '' }, 1);
+    track('custom_part_request', { item_id: v.slice(0, 60) });
+    customInput.value = '';
+    render();
+  };
+  document.querySelector('[data-custom-add]')?.addEventListener('click', addCustom);
+  customInput.addEventListener('keydown', (e) => e.key === 'Enter' && (e.preventDefault(), addCustom()));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const items = getCart();
+    if (!items.length) return;
+    const summary = items
+      .map((i, n) => `${n + 1}. ${i.pn} | Qty ${i.qty} | Brand: ${i.brand || 'Any'} | ${i.name}${i.note ? ` | Note: ${i.note}` : ''}`)
+      .join('\n');
+    (form.querySelector('[data-items-field]') as HTMLInputElement).value = summary;
+    const rfqId = newRfqId();
+    const t = totals();
+    setField('rfq_id', rfqId);
+    setField('line_count', t.lines);
+    setField('unit_count', t.units);
+    setField('items_json', JSON.stringify(items.map(({ pn, qty, brand, note }) => ({ pn, qty, brand: brand || undefined, note: note || undefined }))));
+    setField('submitted_at', centralNow().stamp);
+    setField('equivalents_ok', (document.getElementById('f-equiv') as HTMLInputElement).checked ? 'Yes' : 'No');
+    setField('form_page', sessionStorage.getItem('lncs.lastProductPage') || location.pathname);
+    const attr = getAttribution();
+    setField('channel', channelOf(attr));
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'referrer', 'landing_page', 'first_visit'] as const) setField(k, attr[k]);
+    (form.querySelector('input[name=_subject]') as HTMLInputElement).value = `Quote request ${rfqId}: ${t.lines} lines, ${t.units} units`;
+
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      track('generate_lead', { rfq_id: rfqId, lines: t.lines, units: t.units, form: 'rfq' });
+      // Buyer's confirmation email. Best effort: the RFQ is already delivered, so a failure here is ignored.
+      let emailed = false;
+      try {
+        const confirm = await fetch('/api/rfq-confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            rfq_id: rfqId,
+            name: (form.elements.namedItem('name') as HTMLInputElement).value,
+            email: (form.elements.namedItem('email') as HTMLInputElement).value,
+            items: items.map(({ pn, qty, brand, note }) => ({ pn, qty, brand, note })),
+            _gotcha: (form.elements.namedItem('_gotcha') as HTMLInputElement).value,
+          }),
+          keepalive: true,
+        });
+        // 200 means the email was sent. 204 means email isn't set up yet.
+        emailed = confirm.status === 200;
+      } catch { /* ignore */ }
+      sessionStorage.setItem('lncs.lastQuote', JSON.stringify({ rfqId, items, emailed, email: (form.elements.namedItem('email') as HTMLInputElement).value }));
+      clearCart();
+      location.href = '/quote/thank-you/';
+    } catch (err) {
+      track('rfq_error', { status: String(err) });
+      error.textContent = 'Something went wrong sending your request. Please try again, or email or call us and we will help right away.';
+      error.hidden = false;
+      button.disabled = false;
+      button.textContent = 'Submit Request for Quote';
+    }
+  });
+
+  document.addEventListener('quote:change', () => {
+    if (getCart().length === 0) render();
+  });
+  render();
+  if (getCart().length) track('view_quote', totals());
+  let began = false;
+  form.addEventListener('focusin', () => {
+    if (!began) { began = true; track('begin_quote', totals()); }
+  });
+</script>

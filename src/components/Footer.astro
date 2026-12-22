@@ -1,0 +1,41 @@
+---
+// Closing call to action and footer, styled like the original site.
+import Logo from './Logo.astro';
+import { SITE } from '../data/site.js';
+const year = new Date().getFullYear();
+const { hideCta = false } = Astro.props;
+---
+{!hideCta && (
+  <section id="cta">
+    <div class="cta-bg" aria-hidden="true"></div>
+    <p class="section-label" style="position: relative">Ready to Start?</p>
+    <h2>Can't find your part?<br /><span style="color: var(--marine)">We'll source it.</span></h2>
+    <p>Send us any part number and we'll get back to you within one business day with a custom quote. All major brands.</p>
+    <div class="cta-actions">
+      <a href="/quote/" class="btn-primary">
+        Request a Quote
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href={SITE.phoneHref} class="btn-outline">Call Us</a>
+    </div>
+  </section>
+)}
+<footer class="site-foot">
+  <div class="footer-logo"><Logo /></div>
+  <ul class="footer-links">
+    <li><a href="/bearings/">Bearings</a></li>
+    <li><a href="/power-transmission/">Power Transmission</a></li>
+    <li><a href="/electric-motors/">Motors</a></li>
+    <li><a href="/material-handling/">Material Handling</a></li>
+    <li><a href="/mro-supplies/">MRO</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/privacy/">Privacy Policy</a></li>
+    <li><a href="/terms/">Terms of Use</a></li>
+  </ul>
+  <p class="footer-copy">© {year} {SITE.name}. All rights reserved.</p>
+  <div class="footer-contact">
+    <span><a href={SITE.phoneHref}>{SITE.phone}</a> · <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · {SITE.hours} · {SITE.city}, {SITE.region}</span>
+    <span>Brand names and part numbers are used for identification and interchange reference only.</span>
+  </div>
+</footer>

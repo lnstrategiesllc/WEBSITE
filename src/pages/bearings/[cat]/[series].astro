@@ -1,0 +1,141 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AddToQuote from '../../../components/AddToQuote.astro';
+import Faq from '../../../components/Faq.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { SERIES, partsInSeries, seriesUrl, seriesColumns, seriesInCategory, brandEquivalents } from '../../../data/bearings.js';
+import { SITE } from '../../../data/site.js';
+import { faqSchema } from '../../../data/helpers.js';
+
+export function getStaticPaths() {
+  return SERIES.map((series) => ({ params: { cat: series.cat.slug, series: series.slug }, props: { series } }));
+}
+
+const { series } = Astro.props;
+const cat = series.cat;
+const parts = partsInSeries(series.series_code);
+const url = seriesUrl(series);
+const cols = seriesColumns(series, parts);
+const hasLoad = parts.some((p) => p.dynamic_load_kn != null);
+const units = [...new Set(parts.map((p) => (p.bore_mm != null && /in\b/.test(p.bore_label ?? '') ? 'inch' : 'metric')))];
+const unitOf = (p) => (/in\b/.test(p.bore_label ?? '') ? 'inch' : 'metric');
+const brands = [...new Set(parts.flatMap((p) => brandEquivalents(p.sku).filter((b) => b.confirmed).map((b) => b.brand)))].slice(0, 5);
+const crumbs = [
+  { name: 'Bearings', href: '/bearings/' },
+  { name: cat.name, href: `/bearings/${cat.slug}/` },
+  { name: series.name, href: url },
+];
+const first = parts[0];
+const last = parts[parts.length - 1];
+const range = first?.bore_label && last?.bore_label && first !== last ? `${first.bore_label} to ${last.bore_label} bore` : null;
+const title = `${series.name}: ${parts.length} Sizes`;
+const description = `${series.name} from all major brands${brands.length ? ` (${brands.slice(0, 3).join(', ')} equivalents)` : ''}: ${parts.length} sizes${range ? `, ${range}` : ''}. Compare dimensions and request a quote in one list.`;
+
+const faqs = [
+  {
+    q: `Are ${series.series_code} bearings interchangeable between brands?`,
+    a: `Yes. These part numbers follow standard ISO and ABMA interchange dimensions, so the same size from any major brand fits the same shaft and housing. Load ratings, seals and internal clearance can differ slightly by brand, and we confirm them with your quote.`,
+  },
+  {
+    q: 'Can I order in bulk?',
+    a: `Yes. Add the sizes and quantities you need to one quote and we reply within one business day with volume pricing. For urgent needs call ${SITE.phone}.`,
+  },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: series.name,
+  numberOfItems: parts.length,
+  itemListElement: parts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(p.url, SITE.url).href, name: p.sku })),
+};
+const fmt = (v) => (v == null ? '—' : `${Number(v.toFixed(2))}`);
+---
+<Base title={title} description={description} breadcrumbs={crumbs} schema={[itemList, faqSchema(faqs)]}>
+  <PageHead eyebrow={series.subcategory} crumbs={crumbs}>
+    <h1><span class="accent">{series.series_code === 'TRB-INCH' ? 'Inch' : series.series_code}</span> {series.name.replace(/^(\S+) /, (m, w) => (w === series.series_code || (series.series_code === 'TRB-INCH' && w === 'Inch') ? '' : m))}</h1>
+    <p class="lead">{series.summary}</p>
+    <div class="pills">
+      <span class="pill">{parts.length} part numbers</span>
+      {range && <span class="pill">{range}</span>}
+      {brands.length > 0 && <span class="pill">Equivalents: {brands.join(', ')}</span>}
+    </div>
+  </PageHead>
+  <section class="section">
+    <div class="wrap">
+      <div class="search-inline">
+        <label class="visually-hidden" for="series-filter">Filter part numbers</label>
+        <input id="series-filter" type="search" placeholder={`Filter ${parts.length} part numbers, e.g. ${parts[Math.floor(parts.length / 2)].sku}`} data-row-filter autocomplete="off" />
+      </div>
+      {units.length > 1 && (
+        <fieldset class="chips" data-filter>
+          <legend>Bore</legend>
+          <label class="chip"><input type="radio" name="unit" value="all" checked /><span>All</span></label>
+          <label class="chip"><input type="radio" name="unit" value="metric" /><span>Metric bore</span></label>
+          <label class="chip"><input type="radio" name="unit" value="inch" /><span>Inch bore</span></label>
+        </fieldset>
+      )}
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Part number</th>
+              <th>Bore</th>
+              {cols.map((c) => <th class="num col-dim">{c.label} (mm)</th>)}
+              {hasLoad && <th class="num col-dim">Dynamic load (kN)</th>}
+              <th class="num"><span class="visually-hidden">Add to quote</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {parts.map((p) => (
+              <tr data-unit={unitOf(p)} data-keys={[p.sku, ...(p.aliases ?? []), p.bore_label].join(' ').toLowerCase()}>
+                <td><a href={p.url}><strong>{p.sku}</strong></a></td>
+                <td class="nowrap">{p.bore_label ?? "—"}</td>
+                {cols.map((c) => <td class="num col-dim">{fmt(c.get(p))}</td>)}
+                {hasLoad && <td class="num col-dim">{fmt(p.dynamic_load_kn)}</td>}
+                <td class="num"><AddToQuote size="sm" pn={p.sku} name={p.name} url={p.url} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top: 8px" data-empty hidden>No part numbers match. <a href="/contact/">Ask us for it</a>.</p>
+      <p class="small muted" style="margin-top: 8px">Nominal dimensions. Load ratings are typical values{first?.ratings_basis && <> from {first.ratings_basis}'s catalog</>}. Open a part number for the full specification and brand equivalents.</p>
+
+      <div style="margin-top: 48px" class="grid grid--2">
+        <div><Faq faqs={faqs} /></div>
+        <div>
+          <h2>More {cat.name.toLowerCase()}</h2>
+          <div class="tiles">
+            {seriesInCategory(cat).filter((s) => s !== series && s.subcategory === series.subcategory).concat(seriesInCategory(cat).filter((s) => s.subcategory !== series.subcategory)).slice(0, 4).map((s) => (
+              <a class="tile" href={seriesUrl(s)}><h3>{s.name}</h3><p>{s.part_count} sizes</p><span class="more">View sizes <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('tr[data-unit]')];
+  const text = document.querySelector<HTMLInputElement>('[data-row-filter]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  let unit = 'all';
+  const apply = () => {
+    const q = (text?.value ?? '').toLowerCase().replace(/\s+/g, '');
+    let shown = 0;
+    for (const row of rows) {
+      const ok = (unit === 'all' || row.dataset.unit === unit) && (!q || (row.dataset.keys ?? '').replace(/\s+/g, '').includes(q));
+      row.hidden = !ok;
+      if (ok) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+  };
+  document.querySelector('[data-filter]')?.addEventListener('change', (e) => {
+    unit = (e.target as HTMLInputElement).value;
+    apply();
+  });
+  text?.addEventListener('input', apply);
+</script>

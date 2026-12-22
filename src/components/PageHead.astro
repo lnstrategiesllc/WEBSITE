@@ -1,0 +1,13 @@
+---
+// Blueprint-grid page header used by inner pages. Breadcrumbs render inside it.
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { eyebrow?: string; crumbs?: { name: string; href: string }[] }
+const { eyebrow, crumbs = [] } = Astro.props;
+---
+<section class="page-head grid-bg">
+  {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
+  <div class="wrap rise">
+    {eyebrow && <p class="eyebrow" style="margin: 32px 0 0">{eyebrow}</p>}
+    <slot />
+  </div>
+</section>

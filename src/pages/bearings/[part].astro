@@ -1,0 +1,279 @@
+---
+import Base from '../../layouts/Base.astro';
+import AddToQuote from '../../components/AddToQuote.astro';
+import Faq from '../../components/Faq.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { PARTS, specRows, brandEquivalents, relatedParts, seriesUrl, shortType, RATING_FIELDS, ratingValues, ratingLabel } from '../../data/bearings.js';
+import { SITE } from '../../data/site.js';
+import { faqSchema } from '../../data/helpers.js';
+
+export function getStaticPaths() {
+  return PARTS.map((part) => ({ params: { part: part.slug }, props: { part } }));
+}
+
+const { part } = Astro.props;
+const series = part.seriesInfo;
+const cat = series.cat;
+const url = part.url;
+const type = shortType(part);
+const specs = specRows(part);
+const brands = brandEquivalents(part.sku).filter((b, i, all) => all.findIndex((x) => x.brand === b.brand) === i);
+// Typical ratings: one published set for the size. Shown under "Any brand" only, never under another brand's name.
+const typical = ratingValues(part);
+const ratingKeys = RATING_FIELDS.map(([k]) => k).filter((k) => typical?.[k] != null || brands.some((b) => ratingValues(b.specs)?.[k] != null));
+const hasRatings = ratingKeys.length > 0;
+const brandData = brands.map((b) => ({ brand: b.brand, mpn: b.manufacturer_part_number, confirmed: b.confirmed, values: ratingValues(b.specs), speedType: b.specs?.speed_type ?? null, source: b.specs?.source ?? null, notes: b.specs?.notes ?? null }));
+// Compare table only where at least two brands publish their own figures; otherwise a plain equivalents list.
+const canCompare = brandData.filter((b) => b.values).length >= 2;
+const hasSpeedType = brandData.some((b) => b.speedType);
+const confirmedBrands = brands.filter((b) => b.confirmed);
+const { neighbors, sharing } = relatedParts(part);
+const arrow = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const crumbs = [
+  { name: 'Bearings', href: '/bearings/' },
+  { name: cat.name, href: `/bearings/${cat.slug}/` },
+  { name: series.name, href: seriesUrl(series) },
+  { name: part.sku, href: url },
+];
+
+const brandList = confirmedBrands.slice(0, 4).map((b) => b.brand).join(', ');
+const facts = [
+  part.bore_label && `${part.bore_label} bore`,
+  part.od_mm != null && `${part.od_mm} mm OD`,
+  part.dynamic_load_kn != null && `${part.dynamic_load_kn} kN dynamic rating`,
+].filter(Boolean).join(', ');
+const title = part.name;
+const description = `${part.sku} ${type.toLowerCase()}${facts ? `: ${facts}` : ''}. ${brandList ? `Equivalents from ${brandList} and more. ` : ''}Request a quote, reply within one business day.`;
+
+const faqs = [
+  {
+    q: `Which brands make the ${part.sku}?`,
+    a: `${part.sku} is an industry-standard part number.${brandList ? ` Equivalents are made by ${brandList}${confirmedBrands.length > 4 ? ' and others' : ''}.` : ''} Tell us your preferred brand on the quote, or let us recommend the best value for your application.`,
+  },
+  {
+    q: 'Are the load ratings the same for every brand?',
+    a: 'No. Each brand rates the same size a little differently. Pick a brand on this page to see its own published figures where available, and we confirm the exact figures for the brand you choose.',
+  },
+  {
+    q: `How fast can I get a ${part.sku}?`,
+    a: `Add it to your quote and we reply within one business day with pricing and lead time. For urgent needs call ${SITE.phone}.`,
+  },
+];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: title,
+  sku: part.sku,
+  mpn: part.sku,
+  category: `Bearings > ${cat.name} > ${part.subcategory}`,
+  description,
+  url: new URL(url, SITE.url).href,
+  additionalProperty: specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+  ...(part.aliases?.length ? { alternateName: part.aliases } : {}),
+};
+---
+<Base title={title} description={description} ogType="product" breadcrumbs={crumbs} schema={[productSchema, faqSchema(faqs)]}>
+  <div class="grid-bg">
+    <Breadcrumbs items={crumbs} />
+    <div class="wrap">
+      <div class="product">
+        <div class="product-intro rise">
+          <p class="eyebrow" style="margin: 24px 0 0">{part.subcategory}</p>
+          <h1><span class="accent">{part.sku}</span> {title.replace(part.sku, '').trim()}</h1>
+          <p class="lead">{series.summary}</p>
+          <div class="pills" style="margin-top: 0">
+            {part.bore_label && <span class="pill">{part.bore_label} bore</span>}
+            {part.od_mm != null && <span class="pill">{part.od_mm} mm OD</span>}
+            {part.seal && <span class="pill">{part.seal}</span>}
+            {confirmedBrands.length > 0 && <span class="pill">{confirmedBrands.length} brand equivalents</span>}
+          </div>
+          {brands.length > 0 && (
+            <div class="brand-pick" data-brand-pick>
+              <p class="brand-pick-label">Choose a brand</p>
+              <div class="brand-chips" role="radiogroup" aria-label="Brand">
+                <button type="button" class="brand-chip" role="radio" aria-checked="true" data-brand="">Any brand</button>
+                {brands.map((b) => <button type="button" class="brand-chip" role="radio" aria-checked="false" data-brand={b.brand}>{b.brand}</button>)}
+              </div>
+              <p class="brand-status" data-brand-status aria-live="polite">Any major brand. We quote the best value, or tell us your preference.</p>
+            </div>
+          )}
+          {part.aliases?.length > 0 && <p class="aliases" style="margin-top: 16px">Also searched as: {part.aliases.join(', ')}</p>}
+        </div>
+
+        <aside class="quote-box rise rise-2" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">Request a quote</h2>
+          <p class="muted small">Pricing and lead time within one business day.</p>
+          <p class="quote-brand">Brand: <strong data-quote-brand>Any brand</strong></p>
+          <AddToQuote pn={part.sku} name={title} url={url} stack />
+          <p style="margin: 16px 0 0" class="small">
+            Prefer to talk? <a href={SITE.phoneHref}><strong>{SITE.phone}</strong></a><br />{SITE.hours}
+          </p>
+          <ul class="meta">
+            {confirmedBrands.length > 0 && <li>Equivalents from {brandList}{confirmedBrands.length > 4 ? ' and more' : ''}</li>}
+            <li>Bulk and volume pricing available</li>
+            <li>Ships nationwide from {SITE.city}, {SITE.region}</li>
+          </ul>
+        </aside>
+
+        <div class="product-details">
+          <span hidden data-view-item={part.sku} data-category={part.subcategory}></span>
+
+          <h2 class="h-sub" style="margin-top: 24px">Specifications</h2>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <tbody>{specs.map(([k, v, href]) => <tr><th scope="row">{k}</th><td>{href ? <a href={href}>{v}</a> : v}</td></tr>)}</tbody>
+            </table>
+          </div>
+          {part.notes && <p class="small muted" style="margin-top: 10px">{part.notes}</p>}
+
+          {hasRatings && (
+            <>
+              <h2 class="h-sub">Load ratings and speeds <span class="h-sub-brand" data-rating-brand></span></h2>
+              <div class="table-wrap">
+                <table class="spec-table">
+                  <tbody>
+                    {ratingKeys.map((k) => <tr><th scope="row">{ratingLabel(part, k)}</th><td data-rating={k}>{typical?.[k] ?? 'On request'}</td></tr>)}
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top: 10px" data-rating-note>
+                Typical values for this size{part.ratings_basis && <> (published by {part.ratings_basis})</>}. Each brand rates the same size a little differently. Pick a brand above to see its own figures, and we confirm exact values with your quote.
+              </p>
+            </>
+          )}
+
+          {canCompare && (
+            <>
+              <h2 class="h-sub" id="compare">Compare brands</h2>
+              <p class="small muted" style="margin: -6px 0 14px">Each brand's own published figures. Speeds are measured differently by each maker, so compare them only within the same speed type.</p>
+              <div class="table-wrap">
+                <table class="compare">
+                  <thead><tr><th scope="col"><span class="visually-hidden">Spec</span></th>{brandData.map((b) => <th scope="col">{b.brand}</th>)}</tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Part number</th>{brandData.map((b) => <td><strong>{b.mpn}</strong></td>)}</tr>
+                    <tr><th scope="row">Match</th>{brandData.map((b) => <td>{b.confirmed ? <span class="pill pill--ok">Direct equivalent</span> : <span class="pill">Confirm before ordering</span>}</td>)}</tr>
+                    {hasSpeedType && <tr><th scope="row">Speed type</th>{brandData.map((b) => <td class:list={{ muted: !b.speedType }}>{b.speedType ?? 'Not published'}</td>)}</tr>}
+                    {ratingKeys.map((k) => <tr><th scope="row">{ratingLabel(part, k)}</th>{brandData.map((b) => <td class:list={{ muted: !b.values?.[k] }}>{b.values?.[k] ?? (b.values ? 'Not published' : 'On request')}</td>)}</tr>)}
+                    <tr><th scope="row">Source</th>{brandData.map((b) => <td>{b.source ? <a href={b.source} rel="nofollow noopener" target="_blank">{b.brand} catalog</a> : <span class="muted">On request</span>}</td>)}</tr>
+                    <tr><th scope="row"><span class="visually-hidden">Add to quote</span></th>{brandData.map((b) => <td><button type="button" class="btn btn--ghost btn--sm" data-pick-brand={b.brand}>Quote {b.brand}</button></td>)}</tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top: 10px">Brand names and part numbers are shown for interchange reference only. Figures come from each brand's published catalog where available. Speeds may be limiting or reference speeds depending on the maker. We confirm the exact part and figures with your quote.</p>
+            </>
+          )}
+
+          {!canCompare && brands.length > 0 && (
+            <>
+              <h2 class="h-sub">Brand equivalents</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Brand</th><th>Part number</th><th>Match</th></tr></thead>
+                  <tbody>
+                    {brandData.map((b) => (
+                      <tr>
+                        <td><strong>{b.brand}</strong></td>
+                        <td>{b.mpn}</td>
+                        <td>{b.confirmed ? <span class="pill pill--ok">Direct equivalent</span> : <span class="pill">Confirm before ordering</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top: 10px">Brand names and part numbers are shown for interchange reference only. We confirm the exact brand part with your quote.</p>
+            </>
+          )}
+
+          {neighbors.length > 0 && (
+            <>
+              <h2 class="h-sub">More in {series.name}</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Part number</th><th>Bore</th><th class="num"><span class="visually-hidden">Add to quote</span></th></tr></thead>
+                  <tbody>
+                    {neighbors.map((p) => (
+                      <tr>
+                        <td><a href={p.url}><strong>{p.sku}</strong></a></td>
+                        <td>{p.bore_label}</td>
+                        <td class="num"><AddToQuote size="sm" pn={p.sku} name={p.name} url={p.url} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-top: 12px"><a class="small" href={seriesUrl(series)}>See all {series.part_count} sizes in this series →</a></p>
+            </>
+          )}
+
+          {sharing.length > 0 && (
+            <>
+              <h2 class="h-sub">Uses the same components</h2>
+              <div class="tiles tiles--2">
+                {sharing.slice(0, 6).map((p) => (
+                  <a class="tile" href={p.url}>
+                    <h3>{p.sku}</h3>
+                    <p>{p.subcategory}{p.bore_label ? `, ${p.bore_label} bore` : ''}</p>
+                    <span class="more">View specs <Fragment set:html={arrow} /></span>
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+
+          <div style="margin-top: 48px"><Faq faqs={faqs} /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script type="application/json" id="brand-data" set:html={JSON.stringify({ typical, brands: brandData })}></script>
+<script>
+  import { track } from '../../scripts/analytics';
+  const el = document.querySelector<HTMLElement>('[data-view-item]');
+  sessionStorage.setItem('lncs.lastProductPage', location.pathname);
+  if (el) track('view_item', { item_id: el.dataset.viewItem, item_category: el.dataset.category });
+
+  // Brand switcher: swaps the brand's part number, ratings and the brand sent with the quote.
+  const dataEl = document.getElementById('brand-data');
+  const data = dataEl ? JSON.parse(dataEl.textContent || '{}') : null;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.brand-chip')];
+  const status = document.querySelector<HTMLElement>('[data-brand-status]');
+  const quoteBrand = document.querySelector<HTMLElement>('[data-quote-brand]');
+  const ratingBrand = document.querySelector<HTMLElement>('[data-rating-brand]');
+  const ratingNote = document.querySelector<HTMLElement>('[data-rating-note]');
+  const defaultNote = ratingNote?.textContent ?? '';
+  const atq = document.querySelector<HTMLElement>('.quote-box [data-atq]');
+
+  function choose(name: string, scroll = false) {
+    const b = data?.brands.find((x: { brand: string }) => x.brand === name);
+    chips.forEach((c) => c.setAttribute('aria-checked', String(c.dataset.brand === (b ? name : ''))));
+    if (atq) atq.dataset.brand = b ? `${b.brand} ${b.mpn}` : '';
+    if (quoteBrand) quoteBrand.textContent = b ? `${b.brand} ${b.mpn}` : 'Any brand';
+    if (status) {
+      status.textContent = b
+        ? `${b.brand} part number: ${b.mpn}. ${b.confirmed ? 'Direct equivalent.' : 'Built from the brand numbering, so we confirm it before quoting.'}`
+        : 'Any major brand. We quote the best value, or tell us your preference.';
+    }
+    document.querySelectorAll<HTMLElement>('[data-rating]').forEach((td) => {
+      const k = td.dataset.rating!;
+      const v = b ? b.values?.[k] : data?.typical?.[k];
+      td.textContent = v ?? (b ? (b.values ? 'Not published' : 'Ratings on request') : 'On request');
+      td.classList.toggle('muted', !v);
+    });
+    if (ratingBrand) ratingBrand.textContent = b ? `· ${b.brand}` : '';
+    if (ratingNote) {
+      ratingNote.textContent = !b
+        ? defaultNote
+        : b.values
+          ? `${b.brand}'s published figures for ${b.mpn}${b.speedType ? ` (speeds: ${b.speedType})` : ''}.${b.notes ? ` ${b.notes}` : ''} We confirm exact values with your quote.`
+          : `${b.brand} hasn't published ratings we can show for ${b.mpn}. We'll include them with your quote.`;
+    }
+    if (b) track('select_brand', { item_id: el?.dataset.viewItem, item_brand: b.brand });
+    if (scroll) document.querySelector('.quote-box')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  chips.forEach((c) => c.addEventListener('click', () => choose(c.dataset.brand || '')));
+  document.querySelectorAll<HTMLButtonElement>('[data-pick-brand]').forEach((b) => b.addEventListener('click', () => choose(b.dataset.pickBrand!, true)));
+</script>

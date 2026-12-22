@@ -1,0 +1,15 @@
+---
+// Quantity stepper + Add to Quote button. Wired up by scripts/quote-cart.ts.
+interface Props { pn: string; name: string; url: string; size?: 'sm' | 'lg'; stack?: boolean }
+const { pn, name, url, size = 'lg', stack = false } = Astro.props;
+const id = `qty-${pn.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+<div class:list={['atq', { 'atq-sm': size === 'sm', 'atq--stack': stack }]} data-atq data-pn={pn} data-name={name} data-url={url}>
+  <div class="qty">
+    <button type="button" data-step="-1" aria-label={`Decrease quantity of ${pn}`}>−</button>
+    <label class="visually-hidden" for={id}>Quantity of {pn}</label>
+    <input id={id} type="number" inputmode="numeric" min="1" max="99999" value="1" />
+    <button type="button" data-step="1" aria-label={`Increase quantity of ${pn}`}>+</button>
+  </div>
+  <button class="btn" type="button" data-atq-add>Add to Quote</button>
+</div>

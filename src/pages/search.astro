@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Search from '../components/Search.astro';
+---
+<Base title="Search" description="Search LN Core Supply products by part number." noindex breadcrumbs={[{ name: 'Search', href: '/search/' }]}>
+  <PageHead eyebrow="Search" crumbs={[{ name: 'Search', href: '/search/' }]}>
+    <h1>Search results</h1>
+    <div style="max-width: 600px"><Search id="search-page" hero /></div>
+  </PageHead>
+  <section class="section">
+    <div class="wrap">
+      <div style="margin-top: 24px" data-results></div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { match, addButton } from '../scripts/search';
+  const q = new URLSearchParams(location.search).get('q') ?? '';
+  const out = document.querySelector('[data-results]')!;
+  const input = document.getElementById('search-page') as HTMLInputElement;
+  input.value = q;
+  fetch('/search-index.json').then((r) => r.json()).then((entries) => {
+    if (!q.trim()) return;
+    const hits = match(entries, q, 100);
+    if (!hits.length) {
+      const p = document.createElement('p');
+      p.append(`No catalog match for "${q}". We source far more than we list. `);
+      const a = document.createElement('a');
+      a.href = '/contact/';
+      a.textContent = 'Send us the part number';
+      p.append(a, ' and we will quote it.');
+      out.append(p);
+      return;
+    }
+    const count = document.createElement('p');
+    count.className = 'muted small';
+    count.textContent = `${hits.length}${hits.length === 100 ? '+' : ''} result${hits.length === 1 ? '' : 's'} for "${q}"`;
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    const table = document.createElement('table');
+    const head = table.createTHead().insertRow();
+    for (const [t, cls] of [['Part number', ''], ['Description', 'col-dim'], ['', 'num']]) {
+      const th = document.createElement('th');
+      th.textContent = t;
+      if (cls) th.className = cls;
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const h of hits) {
+      const row = body.insertRow();
+      const c1 = row.insertCell();
+      const a = document.createElement('a');
+      a.href = h.url;
+      const strong = document.createElement('strong');
+      strong.textContent = h.pn;
+      a.append(strong);
+      const sub = document.createElement('div');
+      sub.className = 'small muted';
+      sub.textContent = h.name;
+      c1.append(a, sub);
+      const c2 = row.insertCell();
+      c2.className = 'col-dim';
+      c2.textContent = h.title ?? h.name;
+      const c3 = row.insertCell();
+      c3.className = 'num';
+      if (h.q) c3.append(addButton(h, 'search_page'));
+    }
+    wrap.append(table);
+    out.append(count, wrap);
+  });
+</script>

@@ -1,0 +1,9 @@
+---
+interface Props { columns?: boolean }
+const { columns = true } = Astro.props;
+---
+<ol class:list={['steps', 'grid', { 'grid--3': columns }]}>
+  <li><h3>Build your list</h3><p>Search by part number and add each item to your quote with the quantity you need.</p></li>
+  <li><h3>Submit your request</h3><p>Add notes like a need-by date or brand preference, then send it. No payment, no account.</p></li>
+  <li><h3>Get your quote</h3><p>A real person replies within one business day with pricing and lead time.</p></li>
+</ol>

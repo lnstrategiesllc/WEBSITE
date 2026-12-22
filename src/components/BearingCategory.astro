@@ -1,0 +1,83 @@
+---
+// Category landing page: subcategories, each with its series tiles. Used by /bearings/<category>/.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import Faq from './Faq.astro';
+import { BEARING_CATEGORIES, subcategories, partsInCategory, seriesUrl } from '../data/bearings.js';
+import { SITE } from '../data/site.js';
+import { faqSchema } from '../data/helpers.js';
+
+interface Props { slug: string }
+const cat = BEARING_CATEGORIES.find((c) => c.slug === Astro.props.slug)!;
+const subs = subcategories(cat);
+const count = partsInCategory(cat).length;
+const url = `/bearings/${cat.slug}/`;
+const crumbs = [
+  { name: 'Bearings', href: '/bearings/' },
+  { name: cat.name, href: url },
+];
+const arrow = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const faqs = [
+  {
+    q: `Which ${cat.name.toLowerCase()} brands do you supply?`,
+    a: `All major brands, including SKF, Timken, NSK, NTN, FAG and Koyo, plus quality import lines. Every part number listed is an industry-standard interchange number, so you can name a brand on your quote or let us recommend one.`,
+  },
+  {
+    q: 'Why are there no prices?',
+    a: 'Pricing depends on brand, quantity and lead time. Add parts to your quote and we reply within one business day with pricing for your exact order, including volume discounts.',
+  },
+  {
+    q: 'What if my part number is not listed?',
+    a: `Send it anyway. We source well beyond what is listed here. Use the custom request on the quote page or call ${SITE.phone}.`,
+  },
+];
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: cat.name,
+  itemListElement: subs.flatMap((s) => s.series).map((s, i) => ({
+    '@type': 'ListItem', position: i + 1, name: s.name, url: new URL(seriesUrl(s), SITE.url).href,
+  })),
+};
+---
+<Base
+  title={`${cat.name}: ${count} Part Numbers, All Major Brands`}
+  description={`${cat.name} from all major brands: ${count} part numbers with full specs. ${cat.blurb} Build a quote list and get pricing within one business day.`}
+  breadcrumbs={crumbs}
+  schema={[itemList, faqSchema(faqs)]}
+>
+  <PageHead eyebrow="Bearings" crumbs={crumbs}>
+    <h1>{cat.name.split(' ')[0]} <span class="accent">{cat.name.split(' ').slice(1).join(' ')}</span></h1>
+    <p class="lead">{cat.intro}</p>
+    <div class="pills">
+      <span class="pill">{count} part numbers</span>
+      <span class="pill">{subs.reduce((n, s) => n + s.series.length, 0)} series</span>
+      <span class="pill">All major brands</span>
+      <span class="pill">Quote in one business day</span>
+    </div>
+  </PageHead>
+
+  {subs.map((sub, j) => (
+    <section class:list={['section', { 'section--alt': j % 2 === 1 }]} id={sub.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">{sub.series.reduce((n, s) => n + s.part_count, 0)} part numbers</p><h2>{sub.name}</h2></div>
+        </div>
+        <div class="tiles tiles--3">
+          {sub.series.map((s) => (
+            <a class="tile" href={seriesUrl(s)}>
+              <h3>{s.name}</h3>
+              <p>{s.summary.split('. ')[0]}.</p>
+              <span class="more">{s.part_count} sizes <Fragment set:html={arrow} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="wrap"><Faq faqs={faqs} /></div>
+  </section>
+</Base>
