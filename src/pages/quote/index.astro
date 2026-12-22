@@ -230,6 +230,21 @@ import { SITE } from '../../data/site.js';
       });
       if (!res.ok) throw new Error(String(res.status));
       track('generate_lead', { rfq_id: rfqId, lines: t.lines, units: t.units, form: 'rfq' });
+      // Buyer's confirmation email. Best effort: the RFQ is already delivered, so a failure here is ignored.
+      try {
+        await fetch('/api/rfq-confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            rfq_id: rfqId,
+            name: (form.elements.namedItem('name') as HTMLInputElement).value,
+            email: (form.elements.namedItem('email') as HTMLInputElement).value,
+            items: items.map(({ pn, qty, brand, note }) => ({ pn, qty, brand, note })),
+            _gotcha: (form.elements.namedItem('_gotcha') as HTMLInputElement).value,
+          }),
+          keepalive: true,
+        });
+      } catch { /* ignore */ }
       sessionStorage.setItem('lncs.lastQuote', JSON.stringify({ rfqId, items, email: (form.elements.namedItem('email') as HTMLInputElement).value }));
       clearCart();
       location.href = '/quote/thank-you/';

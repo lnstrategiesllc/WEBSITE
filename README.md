@@ -48,6 +48,15 @@ public/              logo, favicon, robots.txt, _redirects, _headers
 
 No prices are shown. Buyers add parts to a quote cart and submit a Request for Quote. The form posts to Formspree (`SITE.formEndpoint`), which emails the request. Each RFQ carries a reference number (RFQ-YYYYMMDD-XXXX), contact details, line items, and attribution (landing page, channel, UTM tags).
 
+### Buyer confirmation email
+
+`functions/api/rfq-confirm.ts` is a Cloudflare Pages Function. After a successful submit it emails the buyer their RFQ number and part list through [Resend](https://resend.com). To turn it on:
+
+1. Create a Resend account and verify the `lncoresupply.com` domain (Resend gives DNS records to add in Cloudflare).
+2. In Cloudflare Pages, go to Settings > Variables and Secrets and add the secret `RESEND_API_KEY`. `RFQ_FROM` (default `LN Core Supply <quotes@lncoresupply.com>`) and `RFQ_REPLY_TO` (default `sales@lncoresupply.com`) are optional.
+
+Without the key the endpoint does nothing, and quotes still reach the sales inbox through Formspree.
+
 ## Analytics
 
 Set `ga4Id` in `src/data/site.js` to load Google Analytics 4. Events: `view_item`, `add_to_quote`, `remove_from_quote`, `view_quote`, `begin_quote`, `generate_lead` (the conversion), `rfq_error`, `search`, `custom_part_request`, `click_phone`, `click_email`.
