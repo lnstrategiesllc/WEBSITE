@@ -1,5 +1,5 @@
 ---
-// DRAFT, not reviewed by a lawyer. Sections follow what the site actually does; items marked .todo need Luis's decision.
+// Sections follow what the site actually does. legalName and mailingAddress come from site.js when set.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site.js';
@@ -9,16 +9,14 @@ const email = SITE.confirmationEmail;
 <Base title="Privacy Policy" description="How LN Core Supply collects, uses and protects information submitted through this website." breadcrumbs={[{ name: 'Privacy Policy', href: '/privacy/' }]}>
   <PageHead eyebrow="Legal" crumbs={[{ name: 'Privacy Policy', href: '/privacy/' }]}>
     <h1>Privacy Policy</h1>
-    <p class="lead">Effective date: <mark class="todo">set at launch</mark></p>
+    <p class="lead">Effective date: {SITE.legalEffectiveDate}</p>
   </PageHead>
   <section class="section">
     <div class="wrap prose">
-      <p class="draft-note">Draft. This policy has not been reviewed by a lawyer. Highlighted items are still to be decided.</p>
-
       <p>This policy explains what information {SITE.name} ("we", "us") collects when you use {SITE.url.replace('https://', '')} (the "site"), how we use it, who we share it with and the choices you have. It applies to this site and to quote requests sent through it.</p>
 
       <h2>Who we are</h2>
-      <p>{SITE.name} is an industrial supplier based in {SITE.city}, {SITE.region}. Legal entity name and mailing address: <mark class="todo">to be added</mark>. You can reach us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+      <p>{SITE.legalName ? <>{SITE.legalName}, doing business as {SITE.name},</> : SITE.name} is an industrial supplier based in {SITE.city}, {SITE.region}.{SITE.mailingAddress && <> Mailing address: {SITE.mailingAddress}.</>} You can reach us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
 
       <h2>Information you give us</h2>
       <p>When you request a quote or contact us, we collect what you enter in the form:</p>
@@ -47,7 +45,7 @@ const email = SITE.confirmationEmail;
         <li>To understand and improve the site, our product range and our marketing</li>
         <li>To protect the site and our business, prevent fraud and spam, and meet legal obligations</li>
       </ul>
-      <p>Marketing emails: <mark class="todo">decide whether we send them, and add an opt-out</mark>.</p>
+      <p>We do not send marketing emails. If that changes, we will ask for your consent first and every message will include a way to unsubscribe.</p>
 
       <h2>Who we share it with</h2>
       <p>We do not sell your personal information. We share it only with service providers that help us run the site and our business, under their own privacy terms:</p>
@@ -61,7 +59,7 @@ const email = SITE.confirmationEmail;
       <p>We may also disclose information when required by law, to protect our rights or the safety of others, or as part of a merger, sale or transfer of our business.</p>
 
       <h2>How long we keep it</h2>
-      <p>We keep quote requests and customer records for as long as needed to serve you and to meet tax, accounting and legal requirements. Retention period: <mark class="todo">to be set</mark>.</p>
+      <p>We keep quote requests for three years from the date of the request, and records of orders for as long as tax, accounting and legal requirements call for. After that we delete or anonymize them.</p>
 
       <h2>Your choices and rights</h2>
       <ul>
