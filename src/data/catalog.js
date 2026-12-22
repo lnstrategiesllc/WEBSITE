@@ -34,7 +34,7 @@ export const CATEGORIES = [
     slug: 'bearings',
     name: 'Bearings and Mounted Units',
     short: 'Bearings',
-    blurb: 'UCP pillow blocks, UCF and UCFL flange units, 20 to 50 mm and 3/4" to 2" bores.',
+    blurb: 'Ball, roller, mounted, thrust and linear bearings, rod ends and accessories.',
   },
   {
     slug: 'power-transmission',

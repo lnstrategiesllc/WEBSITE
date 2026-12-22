@@ -82,8 +82,8 @@ const fmt = (v) => (v == null ? '—' : `${Number(v.toFixed(2))}`);
             <tr>
               <th>Part number</th>
               <th>Bore</th>
-              {cols.map((c) => <th class="num">{c.label} (mm)</th>)}
-              {hasLoad && <th class="num">Dynamic load (kN)</th>}
+              {cols.map((c) => <th class="num col-dim">{c.label} (mm)</th>)}
+              {hasLoad && <th class="num col-dim">Dynamic load (kN)</th>}
               <th class="num"><span class="visually-hidden">Add to quote</span></th>
             </tr>
           </thead>
@@ -91,9 +91,9 @@ const fmt = (v) => (v == null ? '—' : `${Number(v.toFixed(2))}`);
             {parts.map((p) => (
               <tr data-unit={unitOf(p)} data-keys={[p.sku, ...(p.aliases ?? []), p.bore_label].join(' ').toLowerCase()}>
                 <td><a href={p.url}><strong>{p.sku}</strong></a></td>
-                <td>{p.bore_label ?? '—'}</td>
-                {cols.map((c) => <td class="num">{fmt(c.get(p))}</td>)}
-                {hasLoad && <td class="num">{fmt(p.dynamic_load_kn)}</td>}
+                <td class="nowrap">{p.bore_label ?? "—"}</td>
+                {cols.map((c) => <td class="num col-dim">{fmt(c.get(p))}</td>)}
+                {hasLoad && <td class="num col-dim">{fmt(p.dynamic_load_kn)}</td>}
                 <td class="num"><AddToQuote size="sm" pn={p.sku} name={p.name} url={p.url} /></td>
               </tr>
             ))}

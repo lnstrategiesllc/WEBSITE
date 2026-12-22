@@ -29,6 +29,21 @@ export const BEARING_CATEGORIES = [
     blurb: 'Single-direction thrust ball bearings for axial loads.',
     intro: 'Thrust ball bearings for pure axial loads in light, medium and heavy series.',
   },
+  {
+    name: 'Linear Bearings', slug: 'linear',
+    blurb: 'Linear ball bushings and flanged linear bearings, metric and inch.',
+    intro: 'Linear ball bushings, open and flanged linear bearings for shafts and guide rails, in metric LM sizes and inch sizes.',
+  },
+  {
+    name: 'Rod Ends', slug: 'rod-ends',
+    blurb: 'Male and female rod ends in inch and metric threads.',
+    intro: 'Male and female rod ends with spherical ball heads for linkages and cylinders, in inch and metric threads, right and left hand.',
+  },
+  {
+    name: 'Bearing Accessories', slug: 'accessories',
+    blurb: 'Adapter sleeves, locknuts and lockwashers for tapered-bore bearings.',
+    intro: 'Adapter sleeve assemblies with locknut and lockwasher for mounting tapered-bore spherical and self-aligning bearings on straight shafts.',
+  },
 ];
 const CAT_BY_NAME = Object.fromEntries(BEARING_CATEGORIES.map((c) => [c.name, c]));
 
@@ -75,14 +90,18 @@ export function brandEquivalents(sku) {
     .sort((a, b) => Number(b.confirmed) - Number(a.confirmed) || brandRank(a.brand) - brandRank(b.brand) || a.brand.localeCompare(b.brand));
 }
 
+// Component fields that name another part (used for "uses the same components" and links).
+const PART_KEYS = ['insert', 'housing', 'cone', 'cup', 'bearing', 'fits_bearing', 'adapter_assembly', 'locknut', 'lockwasher'];
+const linkableComponents = (part) => PART_KEYS.map((k) => part.components?.[k]).filter((v) => typeof v === 'string' && v);
+
 /** Other bores in the same series and size family, and parts sharing a component (insert, cone, cup). */
 export function relatedParts(part, limit = 12) {
   const sameSeries = partsInSeries(part.series);
   const i = sameSeries.indexOf(part);
   const neighbors = sameSeries.slice(Math.max(0, i - 3), i + 4).filter((p) => p !== part);
-  const compValues = Object.values(part.components ?? {}).filter(Boolean);
+  const compValues = linkableComponents(part);
   const sharing = compValues.length
-    ? PARTS.filter((p) => p !== part && p.series !== part.series && Object.values(p.components ?? {}).some((v) => compValues.includes(v)))
+    ? PARTS.filter((p) => p !== part && p.series !== part.series && (compValues.includes(p.sku) || linkableComponents(p).some((v) => compValues.includes(v))))
     : [];
   return { neighbors: neighbors.slice(0, limit), sharing: sharing.slice(0, limit) };
 }
@@ -113,13 +132,18 @@ export function specRows(part) {
     rows.push([`${label} (${key.length <= 3 ? key : titleCase(key)})`.replace(/ \((Inner Ring Width|R Min)\)$/, ''), mmIn(value)]);
   }
   rows.push(['Bolt size', part.bolt_size]);
-  for (const [k, v] of Object.entries(part.components ?? {})) rows.push([k[0].toUpperCase() + k.slice(1).replace(/_/g, ' '), v]);
+  for (const [k, v] of Object.entries(part.components ?? {})) {
+    if (v == null || v === '') continue;
+    // Link a component only when that part number has its own page.
+    const href = PART_KEYS.includes(k) && PART_BY_SKU[v] ? PART_BY_SKU[v].url : undefined;
+    rows.push([k[0].toUpperCase() + k.slice(1).replace(/_/g, ' '), String(v), href]);
+  }
   rows.push(
     ['Seal / closure', part.seal],
     ['Cage', part.cage],
     ['Material', part.material],
     ['Dynamic load rating (Cr)', kN(part.dynamic_load_kn, part.dynamic_load_lbf)],
-    ['Static load rating (C0r)', kN(part.static_load_kn, part.static_load_lbf)],
+    [part.category === 'Rod Ends' ? 'Ultimate radial static load' : 'Static load rating (C0r)', kN(part.static_load_kn, part.static_load_lbf)],
     ['Limiting speed, grease', rpm(part.limiting_speed_grease_rpm)],
     ['Limiting speed, oil', rpm(part.limiting_speed_oil_rpm)],
     ['Weight', kg(part.mass_kg, part.mass_lb)],

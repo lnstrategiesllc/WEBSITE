@@ -106,5 +106,143 @@
   "publisher": "NTN",
   "title": "NTN ULTAGE spherical roller bearing interchange",
   "url": "https://ntnamericas.com/wp-content/uploads/2020/04/NTN_ULTAGE_SRB_ULTAGE_Interchange_18NULTGSRB.pdf"
+ },
+ {
+  "id": "TIMKEN_SAF",
+  "publisher": "Timken",
+  "title": "Timken SAF 225 and SAF 226 split block units (housing dimensions also from the NSK SAF brochure)",
+  "url": "https://cad.timken.com/viewitems/mounted-saf-split-block-spherical-roller-bearings/ng-pillow-block-saf225-and-saf226-series-1"
+ },
+ {
+  "id": "NSK_SAF",
+  "publisher": "NSK",
+  "title": "NSK SAF series split pillow blocks (housing dimensions)",
+  "url": "https://www.nsk.com/content/dam/nsk/am/en_us/documents/bearings-americas/SAF-Series-Split-Pillow-Blocks.pdf"
+ },
+ {
+  "id": "TIMKEN_SAF_X",
+  "publisher": "Timken",
+  "title": "Timken SAF housed unit interchange guide",
+  "url": "https://www.timken.com/resources/timken-saf-housed-unit-interchange-guide_10690/"
+ },
+ {
+  "id": "TIMKEN_SNT",
+  "publisher": "Timken",
+  "title": "Timken SNT split plummer block catalog",
+  "url": "https://engineering.timken.com/wp-content/uploads/2025/03/11438_SNT-Mounted-Split-Plummer-Block-Catalog.pdf"
+ },
+ {
+  "id": "NSK_SNN",
+  "publisher": "NSK",
+  "title": "NSK SNN series pillow blocks",
+  "url": "https://www.nsk.com/content/dam/nsk/am/en_us/documents/bearings-americas/SNN-Series-Pillow-Blocks.pdf"
+ },
+ {
+  "id": "NTN_ADAPTER",
+  "publisher": "NTN",
+  "title": "NTN Bearing Finder, adapter sleeves",
+  "url": "https://bearingfinder.ntnamericas.com/viewitems/parts---accessories/adapter--sleeve-with-lockwasher---lockplate"
+ },
+ {
+  "id": "NSK_ADAPTER",
+  "publisher": "NSK",
+  "title": "NSK adapter product list",
+  "url": "https://www.nsk.com/am-en/engineering/products/bearing-accessories/adapter.html"
+ },
+ {
+  "id": "NTN_ECC",
+  "publisher": "NTN",
+  "title": "NTN Bearing Finder, eccentric locking collar bearings",
+  "url": "https://bearingfinder.ntnamericas.com/viewitems/eccentric-locking-collar-type-bearings/eccentric-locking-collar-type-bearings---spherical"
+ },
+ {
+  "id": "FYH_SA",
+  "publisher": "FYH",
+  "title": "FYH mounted bearing units catalogue, page 150",
+  "url": "https://aimsindustrial.com.au/cdn/shop/files/FYH-Mounted-Bearing-Units-Catalogue-Pages-150.pdf"
+ },
+ {
+  "id": "AURORA_CM",
+  "publisher": "Aurora (Timken)",
+  "title": "Aurora CM and CB inch male rod ends",
+  "url": "https://cad.timken.com/viewitems/al-industrial-rod-ends-spherical-bearings-rod-ends/cm-cb-series-male-rod-ends-general-purpose-economy"
+ },
+ {
+  "id": "AURORA_CW",
+  "publisher": "Aurora (Timken)",
+  "title": "Aurora CW and CG inch female rod ends",
+  "url": "https://cad.timken.com/viewitems/al-industrial-rod-ends-spherical-bearings-rod-ends/-cg-series-female-rod-ends-general-purpose-economy"
+ },
+ {
+  "id": "AURORA_CMM",
+  "publisher": "Aurora (Timken)",
+  "title": "Aurora CM-M and CB-M metric male rod ends",
+  "url": "https://cad.timken.com/viewitems/metric-rod-ends/eries-male-rod-ends-metric-general-purpose-economy"
+ },
+ {
+  "id": "AURORA_CWM",
+  "publisher": "Aurora (Timken)",
+  "title": "Aurora CW-M and CG-M metric female rod ends",
+  "url": "https://cad.timken.com/viewitems/metric-rod-ends/ies-female-rod-ends-metric-general-purpose-economy"
+ },
+ {
+  "id": "HEIM_X",
+  "publisher": "RBC",
+  "title": "RBC Heim rod end interchange",
+  "url": "https://www.rbcbearings.com/literature/pdfs/RBC_Heim_Interchange.pdf"
+ },
+ {
+  "id": "THK_LM",
+  "publisher": "THK",
+  "title": "THK linear bushing model LM",
+  "url": "https://tech.thk.com/en/products/pdfs/en_a04_042.pdf"
+ },
+ {
+  "id": "THK_GEN",
+  "publisher": "THK",
+  "title": "THK linear bushing general catalog (seal suffix UU)",
+  "url": "https://www.thk.com/sites/default/files/documents/us_pdf/products/generalA/en_A_523_lbearing.pdf"
+ },
+ {
+  "id": "THK_LMK",
+  "publisher": "THK",
+  "title": "THK linear bushing model LMK",
+  "url": "https://tech.thk.com/en/products/pdfs/en_a04_052.pdf"
+ },
+ {
+  "id": "THK_LMKL",
+  "publisher": "THK",
+  "title": "THK linear bushing model LMK-L",
+  "url": "https://tech.thk.com/en/products/pdfs/en_a04_060.pdf"
+ },
+ {
+  "id": "THK_LMFL",
+  "publisher": "THK",
+  "title": "THK linear bushing model LMF-L",
+  "url": "https://tech.thk.com/en/products/pdfs/en_a04_056.pdf"
+ },
+ {
+  "id": "THOMSON",
+  "publisher": "Thomson",
+  "title": "Thomson inch Super Ball Bushing bearings",
+  "url": "https://mx.c.misumi-ec.com/es/book/TLN1_USA_01/pdf/0004.pdf"
+ },
+ {
+  "id": "THOMSON_OPN",
+  "publisher": "Thomson",
+  "title": "Thomson inch open Super Ball Bushing bearings",
+  "url": "https://www.qbcbearings.com/BuyRFQ/Thomson_Bearing_SBBB_OT.php"
+ },
+ {
+  "id": "NB_SW",
+  "publisher": "NB",
+  "title": "NB slide bush SW series",
+  "url": "https://nipponbearing.com/english/download/slidebush/pdf/sw.pdf"
+ },
+ {
+  "id": "IKO_LMB",
+  "publisher": "IKO",
+  "title": "IKO LMB16UU listing",
+  "url": "https://www.motion.com/products/sku/08045159"
  }
 ]

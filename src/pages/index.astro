@@ -1,9 +1,8 @@
 ---
+// Home page. Layout and copy follow the original lncoresupply.com home page.
 import Base from '../layouts/Base.astro';
-import Search from '../components/Search.astro';
-import QuoteSteps from '../components/QuoteSteps.astro';
 import { CATEGORIES } from '../data/catalog.js';
-import { BEARING_CATEGORIES, PARTS, partsInCategory } from '../data/bearings.js';
+import { PARTS } from '../data/bearings.js';
 import { SITE } from '../data/site.js';
 import { orgSchema } from '../data/helpers.js';
 
@@ -18,112 +17,82 @@ const website = {
     'query-input': 'required name=search_term_string',
   },
 };
-const popular = ['6205-2RS', 'UCP205-16', '22213', 'LM11949/LM11910', 'UCF208-24'];
-const popularParts = popular.map((sku) => PARTS.find((p) => p.sku === sku)).filter(Boolean);
-const ticker = ['Quotes in 1 business day', 'All major brands', 'Bulk pricing available', 'Ships nationwide', 'Dedicated account managers', 'Real people, real answers'];
-const arrow = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const partCount = (Math.floor(PARTS.length / 100) * 100).toLocaleString('en-US');
+const ticker = ['Fast Fulfillment', 'Bulk Pricing Available', 'All Major Brands', 'Dedicated Account Managers', 'Quality Guaranteed', 'Real People'];
+const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pillars = [
-  { t: 'Search to quote in minutes', d: 'Find any part by number, build a list, and send one request. No account, no phone tag.', i: '<path d="M4 12h10M10 6l6 6-6 6"/><path d="M20 4v16"/>' },
-  { t: 'Transparent quotes', d: 'Clear pricing for your exact order and quantity. No hidden fees, no surprises.', i: '<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>' },
-  { t: 'Every brand, one partner', d: 'Major brands and quality import lines, matched to your application and budget.', i: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
-  { t: 'Humans who know parts', d: 'Real people answer the phone and confirm every spec before your order ships.', i: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>' },
+  { t: 'Premium Products', d: 'Curated catalog of commercial-grade supplies for every need.', i: '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>' },
+  { t: 'Fast Turnaround', d: 'Most orders fulfilled and shipped within 48 hours.', i: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' },
+  { t: 'Expert Support', d: 'Real humans, real answers. No automated runaround.', i: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
+  { t: 'Reliable Delivery', d: 'End-to-end shipping and on-time delivery, every time.', i: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>' },
+];
+const cards = [
+  ...CATEGORIES.map((c, i) => ({
+    name: i === 0 ? 'Bearings & Mounted Units' : c.name,
+    desc: i === 0 ? `${PARTS.length.toLocaleString('en-US')} bearing part numbers, from ball and roller bearings to mounted units, rod ends and linear bearings, with full specs and brand equivalents.` : c.blurb,
+    href: `/${c.slug}/`,
+    badge: i === 0 ? 'Popular' : 'New',
+    link: 'Shop Category',
+  })),
+  { name: 'Bulk & Custom Orders', desc: 'Volume pricing, custom configurations, and dedicated account management for large orders.', href: '/quote/', badge: 'New', link: 'Request Quote' },
+];
+const why = [
+  { t: 'Competitive, Transparent Pricing', d: 'No hidden fees, no surprise markups. Clear quotes for your exact order, with bulk discounts that actually scale.' },
+  { t: 'Modern Order Management', d: 'Search, build your list and request a quote in minutes. Our systems are built for speed and clarity, not legacy software from 2005.' },
+  { t: 'Dedicated Account Support', d: 'Get a real point of contact who knows your business. We build relationships, not just transactions.' },
+  { t: 'Quality-Vetted Catalog', d: "Every product we carry has been evaluated for durability, compliance, and value. We don't stock junk." },
+];
+const badges = [
+  { t: 'Quality Assured', d: 'Every product vetted', i: '<path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>' },
+  { t: 'Fast Shipping', d: '48h average dispatch', i: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>' },
+  { t: 'Real Support', d: 'No bots, just people', i: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+  { t: 'Easy Ordering', d: 'Hassle-free reordering', i: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>' },
 ];
 ---
-<Base
-  title="LN Core Supply | Industrial Bearings and MRO Supplies"
-  description={SITE.description}
-  schema={[orgSchema(), website]}
->
-  <section class="hero grid-bg">
-    <div class="wrap hero-grid">
-      <div class="hero-content">
-        <p class="eyebrow rise">New generation supply chain</p>
-        <h1 class="rise rise-2">
-          <span>Built to</span>
-          <span class="accent">Perform.</span>
-          <span class="stroke">Built to Last.</span>
-        </h1>
-        <p class="lead rise rise-3">
-          Bearings, power transmission and MRO supplies from every major brand. Search a part number, build your list, and
-          get a quote within one business day.
-        </p>
-        <div class="rise rise-4">
-          <Search id="search-hero" hero />
-          <p class="popular">Popular: {popularParts.map((p) => <a href={p.url}>{p.sku}</a>)}</p>
-        </div>
+<Base title="LN Core Supply | Industrial Bearings and MRO Supplies" description={SITE.description} schema={[orgSchema(), website]} hideCta>
+  <section id="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-glow-2" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Generation Supply Chain</p>
+      <h1>Built to<br /><span class="accent">Perform.</span><br /><span class="stroke">Built to Last.</span></h1>
+      <p class="hero-sub">
+        LN Core Supply delivers premium commercial and industrial products backed by modern logistics, transparent
+        pricing, and a team that doesn't settle for average.
+      </p>
+      <div class="hero-actions">
+        <a href="/bearings/" class="btn-primary">Browse Products <Fragment set:html={arrow} /></a>
+        <a href="/quote/" class="btn-outline">Request a Quote</a>
       </div>
-      <div class="stats rise rise-4" aria-label="At a glance">
-        <div><div class="stat-num">{(Math.floor(PARTS.length / 100) * 100).toLocaleString('en-US')}<span>+</span></div><div class="stat-label">Bearing part numbers</div></div>
-        <div><div class="stat-num">48<span>h</span></div><div class="stat-label">Avg. fulfillment</div></div>
-        <div><div class="stat-num">99<span>%</span></div><div class="stat-label">Order accuracy</div></div>
-      </div>
+    </div>
+    <div class="hero-stats" aria-label="Key statistics">
+      <div class="stat"><div class="stat-num">{partCount}<span>+</span></div><div class="stat-label">Bearing part numbers</div></div>
+      <div class="stat"><div class="stat-num">48<span>h</span></div><div class="stat-label">Avg. Fulfillment</div></div>
+      <div class="stat"><div class="stat-num">99<span>%</span></div><div class="stat-label">Order Accuracy</div></div>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      {[...ticker, ...ticker].map((t) => <span class="ticker-item">{t}</span>)}
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-inner">
+      {[...ticker, ...ticker].map((t) => <span class="ticker-item"><span class="ticker-dot"></span>{t}</span>)}
     </div>
   </div>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Bearings</p>
-          <h2>Ready to quote, <span class="accent">every size.</span></h2>
-        </div>
-        <p>Full specs and brand equivalents for every part number. Pick a type, then your size.</p>
-      </div>
-      <div class="tiles tiles--4">
-        {BEARING_CATEGORIES.map((c, i) => (
-          <a class="tile" href={`/bearings/${c.slug}/`}>
-            <span class="num" aria-hidden="true" data-n={`0${i + 1}`}></span>
-            {i === 0 && <span class="badge badge--solid">Most popular</span>}
-            <h3>{c.name}</h3>
-            <p>{c.blurb}</p>
-            <span class="more">{partsInCategory(c).length} part numbers <Fragment set:html={arrow} /></span>
-          </a>
-        ))}
-      </div>
+  <section id="about">
+    <div class="about-text reveal">
+      <p class="section-label">Who We Are</p>
+      <h2>Modern Management.<br />Proven Reliability.</h2>
+      <p>LN Core Supply was built from the ground up with a new standard in mind: agile operations, transparent communication, and products that hold up under real-world demands.</p>
+      <p>We combine the responsiveness of a modern company with the dependability of an established supplier. Whether you're a small business or a growing enterprise, we scale with you.</p>
+      <a href="/contact/" class="btn-primary" style="margin-top: 0.8rem; display: inline-flex">Work With Us <Fragment set:html={arrow} /></a>
     </div>
-  </section>
-
-  <section class="section section--alt">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Catalog</p>
-          <h2>Everything that keeps<br />your line <span class="accent">moving.</span></h2>
-        </div>
-        <a class="btn btn--ghost" href="/contact/">Request any part <Fragment set:html={arrow} /></a>
-      </div>
-      <div class="tiles tiles--4">
-        {CATEGORIES.filter((c) => c.csv).map((c) => (
-          <a class="tile" href={`/${c.slug}/`}>
-            <h3>{c.name}</h3>
-            <p>{c.blurb}</p>
-            <span class="more">View products <Fragment set:html={arrow} /></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Why LN Core</p>
-          <h2>Not just another <span class="accent">distributor.</span></h2>
-        </div>
-        <p>Modern logistics, transparent pricing, and a team that doesn't settle for average.</p>
-      </div>
-      <div class="tiles tiles--4">
+    <div class="about-visual reveal">
+      <div class="pillars">
         {pillars.map((p) => (
-          <div class="tile">
-            <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.i} /></span>
-            <h3>{p.t}</h3>
+          <div class="pillar">
+            <div class="pillar-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" set:html={p.i} /></div>
+            <h3 class="h4">{p.t}</h3>
             <p>{p.d}</p>
           </div>
         ))}
@@ -131,16 +100,73 @@ const pillars = [
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">How it works</p>
-          <h2>Three steps. <span class="accent">One business day.</span></h2>
-        </div>
-        <a class="btn" href="/bearings/">Start your quote <Fragment set:html={arrow} /></a>
+  <section id="products">
+    <div class="products-header reveal">
+      <div>
+        <p class="section-label">Our Catalog</p>
+        <h2>What We Supply</h2>
       </div>
-      <QuoteSteps />
+      <a href="/bearings/" class="btn-outline">View Full Catalog</a>
+    </div>
+    <div class="product-grid reveal">
+      {cards.map((c, i) => (
+        <article class="product-card">
+          <span class:list={['product-badge', c.badge === 'Popular' ? 'badge-popular' : 'badge-new']}>{c.badge}</span>
+          <div class="product-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+          <h3>{c.name}</h3>
+          <p>{c.desc}</p>
+          <a href={c.href} class="product-link">{c.link} →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="why-bg" aria-hidden="true"></div>
+    <div class="why-grid">
+      <div class="reveal">
+        <p class="section-label">Our Advantage</p>
+        <h2>Why LN Core?</h2>
+        <p style="color: var(--gray); font-size: 0.9rem; line-height: 1.8; margin-top: 1rem">
+          We're not just another distributor. We're a new kind of supply partner built on accountability, speed, and relationships.
+        </p>
+      </div>
+      <ul class="why-list reveal">
+        {why.map((w, i) => (
+          <li class="why-item">
+            <span class="why-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3 class="h4">{w.t}</h3><p>{w.d}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="trust-quote reveal">
+      <p class="section-label">Built on Trust</p>
+      <blockquote>"Send us your list. Get pricing and lead times within one business day, from people who know parts."</blockquote>
+      <p class="quote-attr"><strong>The LN Core Supply promise</strong> · {SITE.city}, {SITE.region}</p>
+    </div>
+    <div class="trust-badges reveal">
+      {badges.map((b) => (
+        <div class="trust-badge">
+          <span class="trust-badge-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="margin: 0 auto" set:html={b.i} /></span>
+          <h3 class="h5">{b.t}</h3>
+          <p>{b.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="cta-bg" aria-hidden="true"></div>
+    <p class="section-label" style="position: relative">Ready to Start?</p>
+    <h2>Let's Build Something<br /><span style="color: var(--marine)">Reliable.</span></h2>
+    <p>Tell us what you need and we'll get back to you within one business day with a custom quote and product recommendations.</p>
+    <div class="cta-actions">
+      <a href="/quote/" class="btn-primary">Request a Quote <Fragment set:html={arrow} /></a>
+      <a href={SITE.phoneHref} class="btn-outline">Call Us</a>
     </div>
   </section>
 </Base>

@@ -17,6 +17,7 @@ const cat = series.cat;
 const url = part.url;
 const type = shortType(part);
 const specs = specRows(part);
+const hasRatings = [part.dynamic_load_kn, part.static_load_kn, part.limiting_speed_grease_rpm, part.limiting_speed_oil_rpm, part.mass_kg].some((v) => v != null);
 const brands = brandEquivalents(part.sku);
 const confirmedBrands = brands.filter((b) => b.confirmed);
 const { neighbors, sharing } = relatedParts(part);
@@ -104,13 +105,15 @@ const productSchema = {
           <h2 class="h-sub" style="margin-top: 24px">Specifications</h2>
           <div class="table-wrap">
             <table class="spec-table">
-              <tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+              <tbody>{specs.map(([k, v, href]) => <tr><th scope="row">{k}</th><td>{href ? <a href={href}>{v}</a> : v}</td></tr>)}</tbody>
             </table>
           </div>
-          <p class="small muted" style="margin-top: 10px">
-            Ratings, speeds and weight are typical values{part.ratings_basis && <> from {part.ratings_basis}'s published catalog</>}. Other brands rate the same size slightly differently, and we confirm exact figures with your quote.
-            {part.notes && <> {part.notes}</>}
-          </p>
+          {(hasRatings || part.notes) && (
+            <p class="small muted" style="margin-top: 10px">
+              {hasRatings && <>Ratings, speeds and weight are typical values{part.ratings_basis && <> from {part.ratings_basis}'s published catalog</>}. Other brands rate the same size slightly differently, and we confirm exact figures with your quote.</>}
+              {part.notes && <> {part.notes}</>}
+            </p>
+          )}
 
           {brands.length > 0 && (
             <>

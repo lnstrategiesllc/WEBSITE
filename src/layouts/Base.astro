@@ -1,8 +1,10 @@
 ---
+import '@fontsource/syne/latin-600.css';
 import '@fontsource/syne/latin-700.css';
 import '@fontsource/syne/latin-800.css';
 import '@fontsource-variable/dm-sans/index.css';
 import '../styles/global.css';
+import '../styles/brand.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site.js';
@@ -15,9 +17,10 @@ interface Props {
   schema?: Record<string, unknown>[];
   noindex?: boolean;
   ogType?: string;
+  hideCta?: boolean;
 }
 
-const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website' } = Astro.props;
+const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', hideCta = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 
@@ -38,6 +41,7 @@ const allSchema = [...schema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
@@ -75,7 +79,7 @@ const allSchema = [...schema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer hideCta={hideCta} />
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <script>
       import '../scripts/analytics.ts';
