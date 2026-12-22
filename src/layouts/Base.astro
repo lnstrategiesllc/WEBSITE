@@ -60,16 +60,23 @@ const allSchema = [...schema, ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
     <meta name="twitter:card" content="summary" />
 
     {SITE.ga4Id && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
-        <script is:inline define:vars={{ id: SITE.ga4Id }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() { dataLayer.push(arguments); }
+      <script is:inline define:vars={{ id: SITE.ga4Id }}>
+        // GA4 loads only on the live domain, so preview and local visits are not counted.
+        // Add ?ga_debug=1 to any preview URL to load it in debug mode (shows in GA DebugView only).
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        var live = /(^|\.)lncoresupply\.com$/.test(location.hostname);
+        var debug = /[?&]ga_debug=1/.test(location.search);
+        if (live || debug) {
           window.gtag = gtag;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+          document.head.appendChild(s);
           gtag('js', new Date());
-          gtag('config', id);
-        </script>
-      </>
+          gtag('config', id, debug && !live ? { debug_mode: true } : {});
+        }
+      </script>
     )}
     {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
