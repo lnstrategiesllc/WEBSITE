@@ -1,8 +1,9 @@
 ---
 // Home page. Layout and copy follow the original lncoresupply.com home page.
 import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
 import { CATEGORIES } from '../data/catalog.js';
-import { PARTS } from '../data/bearings.js';
+import { PARTS, partBySku } from '../data/bearings.js';
 import { SITE } from '../data/site.js';
 import { orgSchema } from '../data/helpers.js';
 
@@ -17,6 +18,7 @@ const website = {
     'query-input': 'required name=search_term_string',
   },
 };
+const popular = ['6205-2RS', 'UCP205-16', '22213', 'LM11949/LM11910', 'UCF208-24'].map(partBySku).filter(Boolean);
 const partCount = (Math.floor(PARTS.length / 100) * 100).toLocaleString('en-US');
 const ticker = ['Fast Fulfillment', 'Bulk Pricing Available', 'All Major Brands', 'Dedicated Account Managers', 'Quality Guaranteed', 'Real People'];
 const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -64,6 +66,10 @@ const badges = [
       <div class="hero-actions">
         <a href="/bearings/" class="btn-primary">Browse Products <Fragment set:html={arrow} /></a>
         <a href="/quote/" class="btn-outline">Request a Quote</a>
+      </div>
+      <div class="hero-search">
+        <Search id="search-hero" hero placeholder="Search any part number, e.g. 6205-2RS" />
+        <p class="popular">Popular: {popular.map((p) => <a href={p.url}>{p.sku}</a>)}</p>
       </div>
     </div>
     <div class="hero-stats" aria-label="Key statistics">

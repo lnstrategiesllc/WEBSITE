@@ -126,6 +126,11 @@ p { margin: 0 0 1em; }
   list-style: none; margin: 0; padding: 6px; max-height: 380px; overflow: auto;
 }
 .search-results[hidden] { display: none; }
+.search-results li { display: flex; align-items: center; gap: 8px; }
+.search-results li > a { flex: 1; min-width: 0; }
+.result-add { flex: none; margin-right: 6px; padding: 6px 14px; border: 0; border-radius: 6px; background: var(--marine); color: #fff; font: 600 .78rem var(--font-body); letter-spacing: .03em; cursor: pointer; }
+.result-add:hover { background: var(--marine-light); }
+.result-add.added { background: var(--ok); }
 .search-results a { display: block; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--black); text-decoration: none; }
 .search-results a:hover, .search-results a[aria-selected='true'] { background: var(--marine-tint); }
 .search-results .pn { font-family: var(--font-display); font-weight: 700; }
@@ -326,3 +331,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--marine); outline
   .col-dim { display: none; }
   .nowrap { white-space: nowrap; }
 }
+
+/* Category tiles that list their series as direct links */
+.tile--links h3 a { color: var(--black); text-decoration: none; }
+.tile--links h3 a:hover { color: var(--marine); }
+.series-links { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .35rem; }
+.series-links a { font-size: .86rem; color: var(--marine); text-decoration: none; }
+.series-links a:hover { text-decoration: underline; }
+@media (min-width: 1000px) { .tiles--3 > :last-child:nth-child(3n+1) { grid-column: 1 / -1; } }

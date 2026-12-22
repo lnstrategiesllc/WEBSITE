@@ -59,7 +59,7 @@ const itemList = {
   </PageHead>
 
   {subs.map((sub, j) => (
-    <section class:list={['section', { 'section--alt': j % 2 === 1 }]}>
+    <section class:list={['section', { 'section--alt': j % 2 === 1 }]} id={sub.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
       <div class="wrap">
         <div class="section-head">
           <div><p class="eyebrow">{sub.series.reduce((n, s) => n + s.part_count, 0)} part numbers</p><h2>{sub.name}</h2></div>

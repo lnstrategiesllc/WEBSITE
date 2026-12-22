@@ -64,6 +64,13 @@ function renderCount() {
   });
 }
 
+/** Add one line from anywhere (search results, tables) with tracking and the toast. */
+export function quickAdd(item: Omit<QuoteItem, 'qty'>, qty = 1, where = 'search') {
+  addItem(item, qty);
+  track('add_to_quote', { item_id: item.pn, quantity: qty, location: where, page: location.pathname });
+  toast(`${qty} × ${item.pn} added to your quote.`);
+}
+
 function toast(message: string) {
   const el = document.getElementById('toast');
   if (!el) return;

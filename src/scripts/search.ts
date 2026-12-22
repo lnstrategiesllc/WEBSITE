@@ -1,6 +1,7 @@
 // Part-number search with keyboard support. Loads /search-index.json on first use.
 import { track } from './analytics';
-interface Entry { pn: string; name: string; url: string; keys: string }
+import { quickAdd } from './quote-cart';
+interface Entry { pn: string; name: string; url: string; keys: string; title?: string; q?: boolean }
 
 let index: Promise<Entry[]> | null = null;
 const load = () => (index ??= fetch('/search-index.json').then((r) => r.json()).catch(() => []));
@@ -21,6 +22,22 @@ export function match(entries: Entry[], q: string, limit = 8): Entry[] {
     if (score >= 0) scored.push([score, e]);
   }
   return scored.sort((a, b) => a[0] - b[0]).slice(0, limit).map(([, e]) => e);
+}
+
+export function addButton(r: Entry, where: string) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'result-add';
+  b.textContent = 'Add';
+  b.setAttribute('aria-label', `Add ${r.pn} to quote`);
+  b.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    quickAdd({ pn: r.pn, name: r.title ?? `${r.pn} ${r.name}`, url: r.url }, 1, where);
+    b.textContent = 'Added ✓';
+    b.classList.add('added');
+  });
+  return b;
 }
 
 document.querySelectorAll<HTMLFormElement>('[data-search]').forEach((form) => {
@@ -59,6 +76,8 @@ document.querySelectorAll<HTMLFormElement>('[data-search]').forEach((form) => {
       name.textContent = ` ${r.name}`;
       a.append(pn, name);
       li.append(a);
+      // Quotable parts get an Add button right in the results, so buyers can build a list without leaving the page.
+      if (r.q) li.append(addButton(r, 'search_dropdown'));
       list.append(li);
     });
     list.hidden = false;

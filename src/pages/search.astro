@@ -15,13 +15,14 @@ import Search from '../components/Search.astro';
   </section>
 </Base>
 <script>
-  import { match } from '../scripts/search';
+  import { match, addButton } from '../scripts/search';
   const q = new URLSearchParams(location.search).get('q') ?? '';
   const out = document.querySelector('[data-results]')!;
   const input = document.getElementById('search-page') as HTMLInputElement;
   input.value = q;
   fetch('/search-index.json').then((r) => r.json()).then((entries) => {
-    const hits = match(entries, q, 50);
+    if (!q.trim()) return;
+    const hits = match(entries, q, 100);
     if (!hits.length) {
       const p = document.createElement('p');
       p.append(`No catalog match for "${q}". We source far more than we list. `);
@@ -32,15 +33,40 @@ import Search from '../components/Search.astro';
       out.append(p);
       return;
     }
-    const ul = document.createElement('ul');
+    const count = document.createElement('p');
+    count.className = 'muted small';
+    count.textContent = `${hits.length}${hits.length === 100 ? '+' : ''} result${hits.length === 1 ? '' : 's'} for "${q}"`;
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    const table = document.createElement('table');
+    const head = table.createTHead().insertRow();
+    for (const [t, cls] of [['Part number', ''], ['Description', 'col-dim'], ['', 'num']]) {
+      const th = document.createElement('th');
+      th.textContent = t;
+      if (cls) th.className = cls;
+      head.append(th);
+    }
+    const body = table.createTBody();
     for (const h of hits) {
-      const li = document.createElement('li');
+      const row = body.insertRow();
+      const c1 = row.insertCell();
       const a = document.createElement('a');
       a.href = h.url;
-      a.textContent = h.pn;
-      li.append(a, ` ${h.name}`);
-      ul.append(li);
+      const strong = document.createElement('strong');
+      strong.textContent = h.pn;
+      a.append(strong);
+      const sub = document.createElement('div');
+      sub.className = 'small muted';
+      sub.textContent = h.name;
+      c1.append(a, sub);
+      const c2 = row.insertCell();
+      c2.className = 'col-dim';
+      c2.textContent = h.title ?? h.name;
+      const c3 = row.insertCell();
+      c3.className = 'num';
+      if (h.q) c3.append(addButton(h, 'search_page'));
     }
-    out.append(ul);
+    wrap.append(table);
+    out.append(count, wrap);
   });
 </script>

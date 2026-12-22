@@ -655,7 +655,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav-search { display: inline-flex; align-items: center; color: var(--gray); }
 .nav-search:hover { color: var(--black); }
 .menu-toggle { display: none; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--black); cursor: pointer; }
-.mobile-nav { position: sticky; top: 64px; z-index: 99; border-bottom: 1px solid var(--border); padding: .75rem var(--pad) 1.25rem; background: #fff; }
+.mobile-nav { position: relative; z-index: 99; border-bottom: 1px solid var(--border); padding: .75rem var(--pad) 1.25rem; background: #fff; }
 .mobile-nav[hidden] { display: none; }
 .mobile-nav a { display: block; padding: .8rem 0; color: var(--black); text-decoration: none; border-bottom: 1px solid var(--border); font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
 .mobile-nav .search { margin-bottom: .5rem; }
@@ -702,4 +702,45 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 580px) {
   .hero-actions { flex-direction: column; }
   .hero-actions .btn-primary, .hero-actions .btn-outline { width: 100%; justify-content: center; text-align: center; }
+}
+
+/* Search in the nav: inline box on wide screens, icon on mid widths, full-width bar on phones and tablets. */
+.nav-search-box { width: 260px; }
+.nav-search-box .search input { min-height: 38px; font-size: .85rem; }
+.nav-search-icon { display: none; }
+.nav-mobile-search { display: none; }
+@media (max-width: 1250px) { .nav-search-box { display: none; } .nav-search-icon { display: list-item; } }
+@media (max-width: 900px) {
+  #navbar { flex-wrap: wrap; row-gap: .7rem; }
+  .nav-search-icon { display: none !important; }
+  .nav-mobile-search { display: block; width: 100%; order: 3; }
+  .nav-mobile-search .search input { min-height: 42px; font-size: 16px; }
+}
+.hero-search { margin-top: 2rem; max-width: 560px; animation: fadeUp 0.9s 0.45s ease both; }
+.hero-search .popular { margin-top: .8rem; font-size: .8rem; color: var(--gray); }
+.hero-search .popular a { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; border: 1px solid var(--border); border-radius: 100px; background: #fff; color: var(--black); text-decoration: none; font-weight: 500; }
+.hero-search .popular a:hover { border-color: var(--marine); color: var(--marine); }
+
+/* Bearings mega menu (desktop). Opens on hover or keyboard focus. */
+.has-mega { position: static; }
+.has-mega .caret { font-size: .7em; margin-left: .2rem; }
+.mega { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 24px 48px rgba(8, 45, 82, 0.10); padding: 2rem var(--pad) 2.2rem; }
+.has-mega:hover .mega, .has-mega:focus-within .mega { display: block; }
+.mega-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem 2.5rem; max-width: 1300px; }
+.mega-cat { display: block; font: 700 .9rem var(--font-display); color: var(--black) !important; text-transform: none !important; letter-spacing: -0.01em !important; margin-bottom: .6rem; text-decoration: none; }
+a.mega-cat:hover { color: var(--marine) !important; }
+.mega ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.mega ul a { font-size: .85rem !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--gray) !important; font-weight: 400 !important; }
+.mega ul a:hover { color: var(--marine) !important; }
+@media (max-width: 900px) { .mega { display: none !important; } }
+@media (max-width: 900px) { .hero-search .search { display: none; } .hero-search { margin-top: 1.5rem; } }
+.nav-links .search-results a { text-transform: none; letter-spacing: 0; font-size: .9rem; color: var(--black); font-weight: 400; }
+.nav-links .search-results .pn { font-weight: 700; }
+.nav-search-box .search-results { left: auto; width: 400px; }
+@media (max-width: 420px) {
+  #navbar { flex-wrap: wrap; }
+  .logo { font-size: .74rem; letter-spacing: -0.03em; }
+  .nav-links { gap: .4rem; }
+  .nav-cta { padding: .45rem .7rem !important; }
+  .menu-toggle { width: 36px; height: 36px; }
 }

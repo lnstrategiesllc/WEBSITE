@@ -10,6 +10,8 @@ export function GET() {
     pn: p.sku,
     name: `${p.subcategory}${p.bore_label ? `, ${p.bore_label} bore` : ''}`,
     url: p.url,
+    title: p.name,
+    q: true,
     keys: [
       ...new Set(
         [p.sku, ...(p.aliases ?? []), ...brandEquivalents(p.sku).map((b) => b.manufacturer_part_number), ...Object.values(p.components ?? {}), p.subcategory, p.series]
@@ -23,6 +25,8 @@ export function GET() {
       pn: p.sku,
       name: p.name,
       url: `/${c.slug}/`,
+      title: p.name,
+      q: true,
       keys: [p.sku, p.name, c.name].map(norm).join(' '),
     })),
   );

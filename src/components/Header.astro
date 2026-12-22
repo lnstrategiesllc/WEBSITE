@@ -3,6 +3,10 @@
 import Search from './Search.astro';
 import Logo from './Logo.astro';
 import { SITE } from '../data/site.js';
+import { BEARING_CATEGORIES, subcategories, seriesUrl } from '../data/bearings.js';
+
+// Mega menu: every bearing category and subcategory, one click from any page.
+const menu = BEARING_CATEGORIES.map((c) => ({ c, subs: subcategories(c) }));
 
 const path = Astro.url.pathname;
 const links = [
@@ -16,8 +20,35 @@ const current = (href: string) => (href !== '/#products' && path.startsWith(href
 <nav id="navbar" aria-label="Main">
   <Logo />
   <ul class="nav-links">
-    {links.map((l) => <li class={l.cls}><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
-    <li>
+    <li class="has-mega">
+      <a href="/bearings/" aria-current={current('/bearings/')} aria-haspopup="true">Bearings <span aria-hidden="true" class="caret">▾</span></a>
+      <div class="mega" role="region" aria-label="Bearing categories">
+        <div class="mega-grid">
+          {menu.map(({ c, subs }) => (
+            <div class="mega-col">
+              <a class="mega-cat" href={`/bearings/${c.slug}/`}>{c.name}</a>
+              <ul>
+                {subs.map((sub) => (
+                  <li><a href={sub.series.length === 1 ? seriesUrl(sub.series[0]) : `/bearings/${c.slug}/#${sub.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{sub.name}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div class="mega-col mega-more">
+            <span class="mega-cat">More products</span>
+            <ul>
+              <li><a href="/power-transmission/">Power Transmission</a></li>
+              <li><a href="/electric-motors/">Electric Motors</a></li>
+              <li><a href="/material-handling/">Material Handling</a></li>
+              <li><a href="/mro-supplies/">MRO Supplies</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+    {links.filter((l) => l.href !== '/bearings/').map((l) => <li class={l.cls}><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+    <li class="nav-search-box"><Search id="search-header" placeholder="Search part number" /></li>
+    <li class="nav-search-icon">
       <a class="nav-search" href="/search/" aria-label="Search part numbers">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
@@ -35,9 +66,9 @@ const current = (href: string) => (href !== '/#products' && path.startsWith(href
       </a>
     </li>
   </ul>
+  <div class="nav-mobile-search"><Search id="search-bar" placeholder="Search part number, e.g. 6205-2RS" /></div>
 </nav>
 <div class="mobile-nav" id="mobile-nav" hidden>
-  <Search id="search-mobile" />
   <a href="/bearings/">Bearings</a>
   <a href="/power-transmission/">Power Transmission</a>
   <a href="/electric-motors/">Electric Motors</a>

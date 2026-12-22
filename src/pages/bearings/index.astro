@@ -3,7 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import PageHead from '../../components/PageHead.astro';
 import QuoteSteps from '../../components/QuoteSteps.astro';
-import { BEARING_CATEGORIES, PARTS, SERIES, partsInCategory, subcategories } from '../../data/bearings.js';
+import AddToQuote from '../../components/AddToQuote.astro';
+import { BEARING_CATEGORIES, PARTS, SERIES, partsInCategory, seriesInCategory, seriesUrl, partBySku } from '../../data/bearings.js';
+
+const popular = ['6205-2RS', '6203-2RS', '6204-2RS', '6206-2RS', 'UCP205-16', 'UCP206-20', 'UCF205-16', 'UCFL204-12', '22213', '30205', 'LM11949/LM11910', 'LM67048/LM67010', 'NU206', '51105', 'LM20UU', 'CM-8'].map(partBySku).filter(Boolean);
 import { faqSchema } from '../../data/helpers.js';
 
 const faqs = [
@@ -47,21 +50,45 @@ const faqs = [
         <div><p class="eyebrow">Shop by type</p><h2>Choose a bearing type</h2></div>
         <p>Every part number is an industry-standard interchange number, so you can quote any brand.</p>
       </div>
-      <div class="tiles tiles--2">
-        {BEARING_CATEGORIES.map((c, i) => (
-          <a class="tile" href={`/bearings/${c.slug}/`}>
-            <span class="num" aria-hidden="true" data-n={`0${i + 1}`}></span>
-            <h3>{c.name}</h3>
-            <p>{c.blurb} {partsInCategory(c).length} part numbers.</p>
-            <p class="small muted">{subcategories(c).map((s) => s.name).join(' · ')}</p>
-            <span class="more">Browse {c.name.toLowerCase()} <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
+      <div class="tiles tiles--3">
+        {BEARING_CATEGORIES.map((c) => (
+          <div class="tile tile--links">
+            <h3><a href={`/bearings/${c.slug}/`}>{c.name}</a></h3>
+            <p>{partsInCategory(c).length} part numbers</p>
+            <ul class="series-links">
+              {seriesInCategory(c).map((s) => <li><a href={seriesUrl(s)}>{s.name}</a></li>)}
+            </ul>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
   <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Quick order</p><h2>Popular part numbers</h2></div>
+        <p>Add straight to your quote. Not here? Use the search bar at the top of any page.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Part number</th><th class="col-dim">Type</th><th>Bore</th><th class="num"><span class="visually-hidden">Add to quote</span></th></tr></thead>
+          <tbody>
+            {popular.map((p) => (
+              <tr>
+                <td><a href={p.url}><strong>{p.sku}</strong></a></td>
+                <td class="col-dim">{p.subcategory}</td>
+                <td class="nowrap">{p.bore_label}</td>
+                <td class="num"><AddToQuote size="sm" pn={p.sku} name={p.name} url={p.url} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap grid grid--2" style="align-items: start">
       <div>
         <p class="eyebrow">Quick guide</p>
