@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+---
+<Base title="Privacy Policy" description="How LN Core Supply collects and uses information." breadcrumbs={[{ name: 'Privacy Policy', href: '/privacy/' }]}>
+  <section class="section" style="padding-top: 24px">
+    <div class="wrap prose">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Draft for review. Have this checked before launch.</p>
+      <h2>What we collect</h2>
+      <p>When you request a quote or contact us, we collect the details you enter: name, company, email, phone, ship-to ZIP code, the parts you request and any notes. Your quote list is stored in your own browser until you submit it.</p>
+      <h2>How we use it</h2>
+      <p>We use this information only to respond to your request, prepare quotes, fulfill orders and keep in touch about your account. We do not sell your information.</p>
+      <h2>Service providers</h2>
+      <p>Form submissions are processed by our form provider and delivered to our team by email. Our website is hosted by Cloudflare.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>

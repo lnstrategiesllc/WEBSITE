@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import AddToQuote from '../../components/AddToQuote.astro';
+import { CATEGORIES, productsFor } from '../../data/catalog.js';
+import { SITE } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return CATEGORIES.filter((c) => c.csv).map((category) => ({
+    params: { category: category.slug },
+    props: { category, products: productsFor(category) },
+  }));
+}
+
+const { category, products } = Astro.props;
+const url = `/${category.slug}/`;
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: category.name,
+  numberOfItems: products.length,
+  itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name })),
+};
+---
+<Base
+  title={`${category.name} Supplier`}
+  description={`${category.name} from all major brands: ${category.blurb.replace(/\.$/, '')}. Build a quote list and get pricing within one business day.`}
+  breadcrumbs={[{ name: category.name, href: url }]}
+  schema={[itemList]}
+>
+  <section class="section" style="padding-top: 24px">
+    <div class="wrap">
+      <h1>{category.name}</h1>
+      <p class="lead">{category.intro} Don't see your part? We source all major brands, so send us the part number.</p>
+      <div class="grid grid--3">
+        {products.map((p) => (
+          <article class="card">
+            <span class="small muted">{p.sku}</span>
+            <h2 style="font-size: 1.35rem; margin: 0">{p.name}</h2>
+            <p class="small">{p.description}</p>
+            {p.specs.length > 0 && <ul class="small" style="margin: 0; padding-left: 18px">{p.specs.map((s) => <li>{s}</li>)}</ul>}
+            <div style="margin-top: auto; padding-top: 12px">
+              <AddToQuote size="sm" pn={p.sku} name={p.name} url={url} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top: 32px">
+        Looking for something specific? <a href="/contact/">Send a request</a> or call <a href={SITE.phoneHref}>{SITE.phone}</a>.
+      </p>
+    </div>
+  </section>
+</Base>

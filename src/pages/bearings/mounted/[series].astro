@@ -1,0 +1,121 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AddToQuote from '../../../components/AddToQuote.astro';
+import Faq from '../../../components/Faq.astro';
+import { SERIES, partsInSeries } from '../../../data/bearings.js';
+import { SITE } from '../../../data/site.js';
+import { faqSchema } from '../../../data/helpers.js';
+
+export function getStaticPaths() {
+  return SERIES.map((series) => ({ params: { series: series.slug }, props: { series } }));
+}
+
+const { series } = Astro.props;
+const parts = partsInSeries(series.slug);
+const url = `/bearings/mounted/${series.slug}/`;
+const sizes = [...new Set(parts.map((p) => p.size))];
+const first = parts[0], last = parts[parts.length - 1];
+
+const title = `${series.name}: All Sizes, 204 to 210`;
+const description = `${series.name} from all major brands, ${parts.length} sizes from ${first.bore} to 2" bore. Compare dimensions and request a quote in one list.`;
+
+const faqs = [
+  {
+    q: `Are ${series.prefix} bearings interchangeable between brands?`,
+    a: `Yes. ${series.prefix} units follow standard ISO/JIS interchange dimensions, so a ${series.prefix}205-16 from one major brand fits the same mounting holes and shaft as another. Load ratings and seals can differ slightly by brand.`,
+  },
+  {
+    q: 'How do I choose between metric and inch bores?',
+    a: 'Match the shaft. A part number with no dash suffix has a metric bore (205 = 25 mm). A dash suffix is the bore in sixteenths of an inch (-16 = 1").',
+  },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: series.name,
+  numberOfItems: parts.length,
+  itemListElement: parts.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/bearings/${p.slug}/`, SITE.url).href,
+    name: p.partNumber,
+  })),
+};
+---
+<Base
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Bearings', href: '/bearings/' },
+    { name: 'Mounted Bearings', href: '/bearings/mounted/' },
+    { name: series.name, href: url },
+  ]}
+  schema={[itemList, faqSchema(faqs)]}
+>
+  <section class="section" style="padding-top: 24px">
+    <div class="wrap">
+      <h1>{series.name}</h1>
+      <p class="lead">{series.summary}</p>
+      <p class="muted">{parts.length} part numbers, sizes {sizes[0]} to {sizes[sizes.length - 1]}, metric and inch bores. Add any size to your quote with the quantity you need.</p>
+
+      <fieldset class="chips" data-filter>
+        <legend>Filter by size</legend>
+        <label class="chip"><input type="radio" name="size" value="all" checked /><span>All sizes</span></label>
+        {sizes.map((s) => (
+          <label class="chip"><input type="radio" name="size" value={String(s)} /><span>{series.prefix}{s}</span></label>
+        ))}
+        <label class="chip"><input type="radio" name="size" value="metric" /><span>Metric bore</span></label>
+        <label class="chip"><input type="radio" name="size" value="inch" /><span>Inch bore</span></label>
+      </fieldset>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Part number</th>
+              <th>Bore</th>
+              {series.columns.slice(0, 2).map(([k, name]) => <th class="num">{name} ({k})</th>)}
+              <th class="num">Dynamic load</th>
+              <th class="num"><span class="visually-hidden">Add to quote</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {parts.map((p) => (
+              <tr data-size={String(p.size)} data-unit={p.unit}>
+                <td><a href={`/bearings/${p.slug}/`}><strong>{p.partNumber}</strong></a></td>
+                <td>{p.bore}</td>
+                {series.columns.slice(0, 2).map(([k]) => <td class="num">{p.dims[k]} mm</td>)}
+                <td class="num">{p.insert.Cr} kN</td>
+                <td class="num"><AddToQuote size="sm" pn={p.partNumber} name={`${p.partNumber} ${series.noun} bearing, ${p.bore} bore`} url={`/bearings/${p.slug}/`} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top: 8px">Nominal dimensions. Open a part number for the full specification.</p>
+
+      <div style="margin-top: 48px" class="grid grid--2">
+        <div><Faq faqs={faqs} /></div>
+        <div>
+          <h2>Other mounted bearing styles</h2>
+          <div class="grid">
+            {SERIES.filter((s) => s !== series).map((s) => (
+              <a class="card" href={`/bearings/mounted/${s.slug}/`}><h3>{s.name}</h3><p>{s.type}</p></a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const filter = document.querySelector('[data-filter]');
+  filter?.addEventListener('change', (e) => {
+    const v = (e.target as HTMLInputElement).value;
+    document.querySelectorAll<HTMLTableRowElement>('tr[data-size]').forEach((row) => {
+      row.hidden = !(v === 'all' || row.dataset.size === v || row.dataset.unit === v);
+    });
+  });
+</script>

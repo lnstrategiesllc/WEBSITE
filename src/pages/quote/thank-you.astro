@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site.js';
+---
+<Base title="Quote Request Received" description="Thanks for your quote request." noindex>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Thanks, your request is in</h1>
+      <p class="lead">We reply within one business day with pricing and lead times. A copy of your list is below.</p>
+      <p data-ref hidden>Your reference number is <strong data-ref-id></strong>.</p>
+      <ol data-summary></ol>
+      <p>Need it sooner? Call <a href={SITE.phoneHref}>{SITE.phone}</a> ({SITE.hours}) and mention your request.</p>
+      <a class="btn" href="/bearings/">Continue browsing</a>
+    </div>
+  </section>
+</Base>
+<script>
+  const data = JSON.parse(sessionStorage.getItem('lncs.lastQuote') || 'null');
+  const list = document.querySelector('[data-summary]');
+  if (data?.rfqId) {
+    document.querySelector('[data-ref-id]')!.textContent = data.rfqId;
+    (document.querySelector('[data-ref]') as HTMLElement).hidden = false;
+  }
+  if (data && list) {
+    for (const i of data.items) {
+      const li = document.createElement('li');
+      li.textContent = `${i.pn}, qty ${i.qty}`;
+      list.append(li);
+    }
+  }
+</script>

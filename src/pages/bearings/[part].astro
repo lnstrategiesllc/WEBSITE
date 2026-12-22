@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import AddToQuote from '../../components/AddToQuote.astro';
+import Faq from '../../components/Faq.astro';
+import { PARTS, relatedParts } from '../../data/bearings.js';
+import { SITE } from '../../data/site.js';
+import { faqSchema, mmIn, kN } from '../../data/helpers.js';
+
+export function getStaticPaths() {
+  return PARTS.map((part) => ({ params: { part: part.slug }, props: { part } }));
+}
+
+const { part } = Astro.props;
+const { series, insert, dims } = part;
+const url = `/bearings/${part.slug}/`;
+const seriesUrl = `/bearings/mounted/${series.slug}/`;
+const label = `${part.partNumber} ${series.noun} bearing`;
+
+const title = `${part.partNumber} ${series.noun} Bearing, ${part.bore} Bore`;
+const description = `${part.partNumber} ${series.type.toLowerCase()} mounted bearing with ${part.bore} bore and ${insert.Cr} kN dynamic rating. All major brands. Request a quote, reply within one business day.`;
+
+const specs: [string, string][] = [
+  ['Part number', part.partNumber],
+  ['Bore', part.unit === 'inch' ? `${part.bore} (${part.boreMm} mm)` : `${part.bore} (${(part.boreMm / 25.4).toFixed(3)}")`],
+  ['Unit type', series.type],
+  ['Insert', `${part.insertNumber} (set screw locking)`],
+  ['Housing', `${part.housingNumber}, cast iron`],
+  ...series.columns.map(([k, name]): [string, string] => [
+    `${name} (${k === 'bolt' ? 'bolt' : k})`,
+    k === 'bolt' ? String(dims[k]) : mmIn(dims[k]),
+  ]),
+  ['Insert width (B)', mmIn(insert.B)],
+  ['Dynamic load rating (Cr)', kN(insert.Cr)],
+  ['Static load rating (C0r)', kN(insert.C0r)],
+  ['Lubrication', 'Pre-greased, relubricatable through grease fitting'],
+];
+
+const related = relatedParts(part);
+const sameSize = related.filter((p) => p.series === series);
+const otherHousings = related.filter((p) => p.series !== series);
+
+const faqs = [
+  {
+    q: `What does ${part.partNumber} mean?`,
+    a: part.unit === 'inch'
+      ? `${series.prefix} is the housing style (${series.type.toLowerCase()}), ${part.size} is the bearing size, and -${part.partNumber.split('-')[1]} is the bore in sixteenths of an inch, so ${part.partNumber} fits a ${part.bore} shaft.`
+      : `${series.prefix} is the housing style (${series.type.toLowerCase()}) and ${part.size} is the bearing size. With no dash suffix the bore is metric: ${part.bore}.`,
+  },
+  {
+    q: `Which brands of ${part.partNumber} can you supply?`,
+    a: `${part.partNumber} is an industry-standard interchange number. We supply it from all major brands and quality import lines. Tell us your preferred brand on the quote, or let us recommend the best option for your application.`,
+  },
+  {
+    q: `Can I buy just the ${part.insertNumber} insert?`,
+    a: `Yes. Add a note to your quote request and we will quote the ${part.insertNumber} insert or the ${part.housingNumber} housing on its own.`,
+  },
+];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: title,
+  sku: part.partNumber,
+  mpn: part.partNumber,
+  category: `Bearings > Mounted Bearings > ${series.name}`,
+  description,
+  url: new URL(url, SITE.url).href,
+  additionalProperty: specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+};
+---
+<Base
+  title={title}
+  description={description}
+  ogType="product"
+  breadcrumbs={[
+    { name: 'Bearings', href: '/bearings/' },
+    { name: 'Mounted Bearings', href: '/bearings/mounted/' },
+    { name: series.name, href: seriesUrl },
+    { name: part.partNumber, href: url },
+  ]}
+  schema={[productSchema, faqSchema(faqs)]}
+>
+  <div class="wrap">
+    <div class="product">
+      <div class="product-intro">
+        <span class="pill">{series.shortName}</span>
+        <h1>{title}</h1>
+        <p class="lead">
+          {part.partNumber} is a {series.type.toLowerCase()} mounted ball bearing for a {part.bore} shaft. It pairs the
+          {' '}{part.insertNumber} set-screw insert with a cast iron {part.housingNumber} housing. {series.summary.split('. ').slice(1).join('. ')}
+        </p>
+        {part.aliases.length > 0 && <p class="aliases">Also searched as: {part.aliases.join(', ')}</p>}
+      </div>
+
+      <aside class="quote-box" aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Request a quote</h2>
+        <p class="muted small">Pricing and lead time within one business day. All major brands available.</p>
+        <AddToQuote pn={part.partNumber} name={label + `, ${part.bore} bore`} url={url} stack />
+        <p style="margin: 16px 0 0" class="small">
+          Prefer to talk? <a href={SITE.phoneHref}><strong>{SITE.phone}</strong></a><br />{SITE.hours}
+        </p>
+        <hr style="border: 0; border-top: 1px solid var(--line); margin: 16px 0" />
+        <ul class="small" style="margin: 0; padding-left: 18px">
+          <li>Interchangeable with major brand {series.prefix}{part.size} units</li>
+          <li>Bulk and volume pricing available</li>
+          <li>Ships nationwide from {SITE.city}, {SITE.region}</li>
+        </ul>
+      </aside>
+
+      <div class="product-details">
+
+        <div class="product-media" aria-hidden="true">Image coming soon</div>
+        <span hidden data-view-item={part.partNumber} data-category={series.name}></span>
+
+        <h2 style="margin-top: 32px">Specifications</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top: 8px">
+          Dimensions are nominal ISO/JIS interchange values and can vary slightly by brand. We confirm exact dimensions with your quote.
+        </p>
+
+        {sameSize.length > 0 && (
+          <>
+            <h2 style="margin-top: 32px">Other bore sizes for {series.prefix}{part.size}</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Part number</th><th>Bore</th><th class="num">Quote</th></tr></thead>
+                <tbody>
+                  {sameSize.map((p) => (
+                    <tr>
+                      <td><a href={`/bearings/${p.slug}/`}>{p.partNumber}</a></td>
+                      <td>{p.bore}</td>
+                      <td class="num"><AddToQuote size="sm" pn={p.partNumber} name={`${p.partNumber} ${series.noun} bearing, ${p.bore} bore`} url={`/bearings/${p.slug}/`} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {otherHousings.length > 0 && (
+          <>
+            <h2 style="margin-top: 32px">Same {part.insertNumber} insert, other housings</h2>
+            <div class="grid grid--2">
+              {otherHousings.map((p) => (
+                <a class="card" href={`/bearings/${p.slug}/`}>
+                  <h3>{p.partNumber}</h3>
+                  <p>{p.series.type}, {p.bore} bore</p>
+                  <span class="more">View specs →</span>
+                </a>
+              ))}
+            </div>
+          </>
+        )}
+
+        <div style="margin-top: 40px"><Faq faqs={faqs} /></div>
+      </div>
+
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { track } from '../../scripts/analytics';
+  const el = document.querySelector<HTMLElement>('[data-view-item]');
+  sessionStorage.setItem('lncs.lastProductPage', location.pathname);
+  if (el) track('view_item', { item_id: el.dataset.viewItem, item_category: el.dataset.category });
+</script>

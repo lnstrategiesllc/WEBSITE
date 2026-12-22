@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import QuoteSteps from '../../components/QuoteSteps.astro';
+import { SERIES, PARTS, partsInSeries } from '../../data/bearings.js';
+import { faqSchema } from '../../data/helpers.js';
+
+const faqs = [
+  {
+    q: 'Which bearing brands do you carry?',
+    a: 'We supply all major bearing brands and quality import lines. Mounted bearing part numbers like UCP205-16 are industry-standard interchange numbers, so you can request a specific brand or let us recommend one.',
+  },
+  {
+    q: 'Why are there no prices on the site?',
+    a: 'Pricing depends on brand, quantity and lead time. Add parts to your quote and we reply within one business day with current pricing for your exact order, including volume discounts.',
+  },
+  {
+    q: 'What if the bearing I need is not listed?',
+    a: 'Send us the part number from the old bearing or the equipment manual. We source bearings well beyond what is listed here.',
+  },
+];
+---
+<Base
+  title="Industrial Bearings Supplier: Pillow Block and Flange Bearings"
+  description={`Mounted bearings from all major brands: ${PARTS.length} UCP, UCF and UCFL part numbers with full specs. Build a quote list and get pricing within one business day.`}
+  breadcrumbs={[{ name: 'Bearings', href: '/bearings/' }]}
+  schema={[faqSchema(faqs)]}
+>
+  <section class="section" style="padding-top: 24px">
+    <div class="wrap">
+      <h1>Industrial Bearings</h1>
+      <p class="lead">
+        Mounted ball bearings from all major brands, with full specifications for every part number. Build your list, submit
+        one request, and get pricing and lead times within one business day.
+      </p>
+
+      <h2 style="margin-top: 32px">Mounted bearings</h2>
+      <div class="grid grid--3">
+        {SERIES.map((s) => (
+          <a class="card" href={`/bearings/mounted/${s.slug}/`}>
+            <h3>{s.name}</h3>
+            <p>{s.type}. {partsInSeries(s.slug).length} part numbers, 20 to 50 mm and 3/4" to 2" bores.</p>
+            <span class="more">Compare sizes →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap grid grid--2" style="align-items: start">
+      <div>
+        <h2>How to read a mounted bearing part number</h2>
+        <p>Take <strong>UCP205-16</strong> as an example:</p>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th scope="row">UC</th><td>Insert type: ball bearing with set-screw locking</td></tr>
+              <tr><th scope="row">P</th><td>Housing style: P = pillow block, F = 4-bolt flange, FL = 2-bolt flange</td></tr>
+              <tr><th scope="row">2</th><td>Series: 200 light series</td></tr>
+              <tr><th scope="row">05</th><td>Size code: 05 × 5 = 25 mm metric bore</td></tr>
+              <tr><th scope="row">-16</th><td>Inch bore in sixteenths: 16/16 = 1". No suffix means metric.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>How quoting works</h2>
+        <QuoteSteps columns={false} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><Faq faqs={faqs} /></div>
+  </section>
+</Base>

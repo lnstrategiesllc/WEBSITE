@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Search from '../components/Search.astro';
+---
+<Base title="Search" description="Search LN Core Supply products by part number." noindex breadcrumbs={[{ name: 'Search', href: '/search/' }]}>
+  <section class="section" style="padding-top: 24px">
+    <div class="wrap">
+      <h1>Search results</h1>
+      <Search id="search-page" />
+      <div style="margin-top: 24px" data-results></div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { match } from '../scripts/search';
+  const q = new URLSearchParams(location.search).get('q') ?? '';
+  const out = document.querySelector('[data-results]')!;
+  const input = document.getElementById('search-page') as HTMLInputElement;
+  input.value = q;
+  fetch('/search-index.json').then((r) => r.json()).then((entries) => {
+    const hits = match(entries, q, 50);
+    if (!hits.length) {
+      const p = document.createElement('p');
+      p.append(`No catalog match for "${q}". We source far more than we list. `);
+      const a = document.createElement('a');
+      a.href = '/contact/';
+      a.textContent = 'Send us the part number';
+      p.append(a, ' and we will quote it.');
+      out.append(p);
+      return;
+    }
+    const ul = document.createElement('ul');
+    for (const h of hits) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = h.url;
+      a.textContent = h.pn;
+      li.append(a, ` ${h.name}`);
+      ul.append(li);
+    }
+    out.append(ul);
+  });
+</script>

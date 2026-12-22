@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SERIES, partsInSeries } from '../../../data/bearings.js';
+---
+<Base
+  title="Mounted Bearings: Pillow Block and Flange Units"
+  description="Mounted ball bearing units from all major brands: UCP pillow blocks, UCF 4-bolt and UCFL 2-bolt flange bearings in 20 to 50 mm and 3/4 to 2 inch bores. Request a quote."
+  breadcrumbs={[
+    { name: 'Bearings', href: '/bearings/' },
+    { name: 'Mounted Bearings', href: '/bearings/mounted/' },
+  ]}
+>
+  <section class="section" style="padding-top: 24px">
+    <div class="wrap">
+      <h1>Mounted Bearings</h1>
+      <p class="lead">
+        A mounted bearing is a ball bearing insert already fitted in a cast iron housing, ready to bolt in place. Choose the housing
+        style that matches your mounting surface, then the size that matches your shaft.
+      </p>
+      <div class="grid grid--3">
+        {SERIES.map((s) => (
+          <a class="card" href={`/bearings/mounted/${s.slug}/`}>
+            <h2 style="font-size: 1.5rem; margin: 0">{s.name}</h2>
+            <p>{s.summary}</p>
+            <p class="small muted">{partsInSeries(s.slug).length} part numbers</p>
+            <span class="more">Compare sizes →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

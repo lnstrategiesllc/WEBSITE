@@ -1,0 +1,56 @@
+---
+import { SITE } from '../data/site.js';
+import { CATEGORIES } from '../data/catalog.js';
+const year = new Date().getFullYear();
+---
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2>Need a part that isn't listed?</h2>
+      <p>We source all major brands. Send us the part number and quantity.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn--light" href="/contact/">Request a quote</a>
+      <a class="btn btn--light" href={SITE.phoneHref}>Call {SITE.phone}</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="/"><img src="/logo.png" alt={SITE.name} width="575" height="105" loading="lazy" /></a>
+        <p>{SITE.tagline} Industrial bearings and MRO supplies for commercial and industrial clients, shipped nationwide from {SITE.city}, {SITE.region}.</p>
+      </div>
+      <nav aria-label="Products">
+        <h2>Products</h2>
+        <ul>{CATEGORIES.map((c) => <li><a href={`/${c.slug}/`}>{c.short}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/quote/">Quote cart</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <address style="font-style: normal">
+          <ul>
+            <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li>{SITE.hours}</li>
+            <li>{SITE.city}, {SITE.region} · Serving clients nationwide</li>
+          </ul>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {SITE.name}. All rights reserved.</span>
+      <span>Brand names and part numbers are used for identification and interchange reference only.</span>
+    </div>
+  </div>
+</footer>

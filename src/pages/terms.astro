@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site.js';
+---
+<Base title="Terms" description="Terms for using the LN Core Supply website and quote service." breadcrumbs={[{ name: 'Terms', href: '/terms/' }]}>
+  <section class="section" style="padding-top: 24px">
+    <div class="wrap prose">
+      <h1>Terms</h1>
+      <p class="muted">Draft for review. Have this checked before launch.</p>
+      <h2>Quotes</h2>
+      <p>Submitting a quote request does not create an order or obligation. Quotes state their own pricing, lead time and validity period.</p>
+      <h2>Product information</h2>
+      <p>Specifications on this site are nominal industry values provided for reference. Exact dimensions and ratings vary by manufacturer and are confirmed with each quote.</p>
+      <h2>Trademarks</h2>
+      <p>Brand names and part numbers are the property of their owners and are used only to identify products and interchanges.</p>
+      <h2>Contact</h2>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+// Part-number search. Results come from /search-index.json, built from the catalog.
+interface Props { id: string; placeholder?: string; label?: string }
+const { id, placeholder = 'Search part number, e.g. UCP205-16', label = 'Search products by part number' } = Astro.props;
+---
+<form class="search" role="search" action="/search/" method="get" data-search>
+  <label class="visually-hidden" for={id}>{label}</label>
+  <input
+    id={id}
+    name="q"
+    type="search"
+    placeholder={placeholder}
+    autocomplete="off"
+    spellcheck="false"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-expanded="false"
+    aria-controls={`${id}-results`}
+  />
+  <ul class="search-results" id={`${id}-results`} role="listbox" hidden></ul>
+</form>
