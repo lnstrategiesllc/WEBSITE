@@ -1,5 +1,77 @@
 [
  {
+  "id": "TIMKEN_DGBB",
+  "publisher": "Timken",
+  "title": "Timken Deep Groove Ball Bearing Catalog 10857",
+  "url": "https://timken.com/wp-content/uploads/2022/05/Deep-Groove-Ball-Bearing-Catalog_10857.pdf"
+ },
+ {
+  "id": "SKF_DGBB",
+  "publisher": "SKF",
+  "title": "SKF single row deep groove ball bearings (catalogue extract hosted by RS)",
+  "url": "https://docs.rs-online.com/8ddc/0900766b8155d5a6.pdf"
+ },
+ {
+  "id": "KOYO_DGBB",
+  "publisher": "Koyo",
+  "title": "Koyo deep groove ball bearings, catalogue pages 180-189",
+  "url": "https://aimsindustrial.com.au/cdn/shop/files/Koyo-Deep-Groove-Ball-Bearings-Shielded-and-Sealed-Catalogue-Cover-and-Pages-180-to-189-Selected.pdf"
+ },
+ {
+  "id": "NTN_SRB",
+  "publisher": "NTN",
+  "title": "NTN ULTAGE spherical roller bearing catalog A-1908",
+  "url": "https://ntnamericas.com/wp-content/uploads/2026/08/UPDATED-NTN-SRB-Catalog-Prod-ULTAGE-A-1908.pdf"
+ },
+ {
+  "id": "SKF_SRB_20",
+  "publisher": "SKF",
+  "title": "SKF spherical roller bearings, 20 to 55 mm bore",
+  "url": "https://baoanjsc.com.vn/TaiLieu/spherical-roller-bearings-d20-55mm-skf-Type-2-CATALOG-11782.pdf"
+ },
+ {
+  "id": "SKF_SRB_60",
+  "publisher": "SKF",
+  "title": "SKF spherical roller bearings, 60 to 80 mm bore",
+  "url": "https://baoanjsc.com.vn/TaiLieu/spherical-roller-bearings-d60-80mm-skf-Type-2-CATALOG-11805.pdf"
+ },
+ {
+  "id": "SKF_SRB_85",
+  "publisher": "SKF",
+  "title": "SKF spherical roller bearings, 85 to 100 mm bore",
+  "url": "https://baoanjsc.com.vn/TaiLieu/spherical-roller-bearings-d85-100mm-skf-Type-2-CATALOG-11806.pdf"
+ },
+ {
+  "id": "SKF_SRB_110",
+  "publisher": "SKF",
+  "title": "SKF spherical roller bearings, 110 to 120 mm bore",
+  "url": "https://baa.vn/document/type-2-skf-vong-bi-tang-trong-d110-120mm-11810-catalog.pdf"
+ },
+ {
+  "id": "FAG_22210",
+  "publisher": "FAG",
+  "title": "FAG 22210-E1-XL data sheet",
+  "url": "https://uk.misumi-ec.com/pdf/ds/FAG1/FAG1_F4033150505_EN.pdf"
+ },
+ {
+  "id": "SKF_UC",
+  "publisher": "SKF",
+  "title": "SKF UC range insert bearings and housed units",
+  "url": "https://cdn.skfmediahub.skf.com/api/public/0901d19680bd1e86/pdf_preview_medium/0901d19680bd1e86_pdf_preview_medium.pdf%20-%20cid-568178"
+ },
+ {
+  "id": "FYH_UC",
+  "publisher": "FYH",
+  "title": "FYH insert ball bearings",
+  "url": "https://rodavigo.net/catalogos/FYH/Rodamientos%20y%20soportes/FYH%2023%20Insertos%20de%20rodamientos%20de%20bolas.pdf"
+ },
+ {
+  "id": "NTN_UC",
+  "publisher": "NTN",
+  "title": "NTN Bearing Units catalog A-21000-I",
+  "url": "https://ntnamericas.com/wp-content/uploads/2020/04/bearing-units-catalog-a-21000-i.pdf"
+ },
+ {
   "id": "NTN_A1000",
   "publisher": "NTN",
   "title": "NTN Ball and Roller Bearings, catalog A-1000-XI",

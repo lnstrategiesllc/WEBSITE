@@ -17,5 +17,7 @@ export const SITE = {
   // Quote requests are posted here. The Formspree form decides which inbox gets them.
   // Google Analytics 4 measurement ID (G-XXXXXXX). Leave empty to load no tracking tag.
   ga4Id: '',
+  // Set to true once Resend is set up and buyers get a confirmation email (the privacy policy then lists it).
+  confirmationEmail: false,
   formEndpoint: 'https://formspree.io/f/xwvjbvgl',
 };

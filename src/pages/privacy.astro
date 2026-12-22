@@ -1,23 +1,89 @@
 ---
+// DRAFT, not reviewed by a lawyer. Sections follow what the site actually does; items marked .todo need Luis's decision.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site.js';
+const ga = Boolean(SITE.ga4Id);
+const email = SITE.confirmationEmail;
 ---
-<Base title="Privacy Policy" description="How LN Core Supply collects and uses information." breadcrumbs={[{ name: 'Privacy Policy', href: '/privacy/' }]}>
+<Base title="Privacy Policy" description="How LN Core Supply collects, uses and protects information submitted through this website." breadcrumbs={[{ name: 'Privacy Policy', href: '/privacy/' }]}>
   <PageHead eyebrow="Legal" crumbs={[{ name: 'Privacy Policy', href: '/privacy/' }]}>
     <h1>Privacy Policy</h1>
+    <p class="lead">Effective date: <mark class="todo">set at launch</mark></p>
   </PageHead>
   <section class="section">
     <div class="wrap prose">
-      <p class="muted">Draft for review. Have this checked before launch.</p>
-      <h2>What we collect</h2>
-      <p>When you request a quote or contact us, we collect the details you enter: name, company, email, phone, ship-to ZIP code, the parts you request and any notes. Your quote list is stored in your own browser until you submit it.</p>
-      <h2>How we use it</h2>
-      <p>We use this information only to respond to your request, prepare quotes, fulfill orders and keep in touch about your account. We do not sell your information.</p>
-      <h2>Service providers</h2>
-      <p>Form submissions are processed by our form provider and delivered to our team by email. Our website is hosted by Cloudflare.</p>
+      <p class="draft-note">Draft. This policy has not been reviewed by a lawyer. Highlighted items are still to be decided.</p>
+
+      <p>This policy explains what information {SITE.name} ("we", "us") collects when you use {SITE.url.replace('https://', '')} (the "site"), how we use it, who we share it with and the choices you have. It applies to this site and to quote requests sent through it.</p>
+
+      <h2>Who we are</h2>
+      <p>{SITE.name} is an industrial supplier based in {SITE.city}, {SITE.region}. Legal entity name and mailing address: <mark class="todo">to be added</mark>. You can reach us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+
+      <h2>Information you give us</h2>
+      <p>When you request a quote or contact us, we collect what you enter in the form:</p>
+      <ul>
+        <li>Name, company, job title, email address and phone number</li>
+        <li>Ship-to ZIP code, need-by date, brand preference and how you heard about us</li>
+        <li>The parts, quantities, brands and notes on your quote list, and any message you write</li>
+      </ul>
+      <p>Your quote list is saved in your own browser (local storage) until you submit it or clear it. It is not sent to us until you submit the form.</p>
+
+      <h2>Information collected automatically</h2>
+      <ul>
+        <li><strong>How you found us.</strong> On your first visit, the site saves in your browser the page you landed on, the referring website, the date, and any campaign tags in the link (such as utm_source or gclid). This is sent to us only with a quote request, so we know which channels bring in requests.</li>
+        <li><strong>Hosting logs.</strong> Our host, Cloudflare, processes technical data such as IP address, browser type and request time to deliver the site and protect it from abuse.</li>
+        {ga && <li><strong>Analytics.</strong> We use Google Analytics to understand how visitors use the site, for example which pages are viewed, searches made and items added to a quote. Google Analytics uses cookies and similar technology and collects device and usage data, including an approximate location based on IP address.</li>}
+      </ul>
+
+      <h2>Cookies and browser storage</h2>
+      <p>The site uses your browser's local and session storage to keep your quote list, remember how you found us, and show your reference number after you submit.{ga ? ' Google Analytics sets cookies to tell visits apart.' : ' The site does not set advertising cookies.'} You can clear this data at any time in your browser settings. Clearing it empties your quote list.</p>
+
+      <h2>How we use information</h2>
+      <ul>
+        <li>To respond to quote requests and questions, prepare quotes, and process and deliver orders</li>
+        {email && <li>To email you a confirmation of your quote request with its reference number</li>}
+        <li>To manage our customer relationship, including follow-up on quotes you requested</li>
+        <li>To understand and improve the site, our product range and our marketing</li>
+        <li>To protect the site and our business, prevent fraud and spam, and meet legal obligations</li>
+      </ul>
+      <p>Marketing emails: <mark class="todo">decide whether we send them, and add an opt-out</mark>.</p>
+
+      <h2>Who we share it with</h2>
+      <p>We do not sell your personal information. We share it only with service providers that help us run the site and our business, under their own privacy terms:</p>
+      <ul>
+        <li><strong>Formspree</strong>, which receives quote and contact form submissions and delivers them to our team</li>
+        <li><strong>Cloudflare</strong>, which hosts and secures the site</li>
+        {ga && <li><strong>Google</strong> (Google Analytics), which provides site analytics</li>}
+        {email && <li><strong>Resend</strong>, which sends quote confirmation emails</li>}
+        <li>Shipping carriers, payment processors and manufacturers, when needed to fulfill an order you place</li>
+      </ul>
+      <p>We may also disclose information when required by law, to protect our rights or the safety of others, or as part of a merger, sale or transfer of our business.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep quote requests and customer records for as long as needed to serve you and to meet tax, accounting and legal requirements. Retention period: <mark class="todo">to be set</mark>.</p>
+
+      <h2>Your choices and rights</h2>
+      <ul>
+        <li>You can ask to see, correct or delete the personal information we hold about you by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We may need to verify your identity, and we may keep some records where the law requires it.</li>
+        <li>Depending on where you live, you may have additional rights under state or national privacy laws. Contact us to use them, and we will respond as those laws require.</li>
+        {ga && <li>You can block Google Analytics with Google's opt-out browser add-on or your browser's privacy settings.</li>}
+      </ul>
+
+      <h2>Security</h2>
+      <p>The site is served over HTTPS, and form data travels encrypted to our form provider. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
+
+      <h2>Children</h2>
+      <p>This site is for business buyers. It is not directed to children under 13, and we do not knowingly collect their information.</p>
+
+      <h2>Links to other sites</h2>
+      <p>Links to manufacturer or other websites are provided for reference. Their privacy practices are their own.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy as the site or the law changes. The effective date above shows when it last changed.</p>
+
       <h2>Contact</h2>
-      <p>Questions about this policy: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p>Questions about this policy or your information: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
     </div>
   </section>
 </Base>

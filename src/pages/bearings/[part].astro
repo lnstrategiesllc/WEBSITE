@@ -22,7 +22,10 @@ const brands = brandEquivalents(part.sku).filter((b, i, all) => all.findIndex((x
 const typical = ratingValues(part);
 const ratingKeys = RATING_FIELDS.map(([k]) => k).filter((k) => typical?.[k] != null || brands.some((b) => ratingValues(b.specs)?.[k] != null));
 const hasRatings = ratingKeys.length > 0;
-const brandData = brands.map((b) => ({ brand: b.brand, mpn: b.manufacturer_part_number, confirmed: b.confirmed, values: ratingValues(b.specs), source: b.specs?.source ?? null, notes: b.specs?.notes ?? null }));
+const brandData = brands.map((b) => ({ brand: b.brand, mpn: b.manufacturer_part_number, confirmed: b.confirmed, values: ratingValues(b.specs), speedType: b.specs?.speed_type ?? null, source: b.specs?.source ?? null, notes: b.specs?.notes ?? null }));
+// Compare table only where at least two brands publish their own figures; otherwise a plain equivalents list.
+const canCompare = brandData.filter((b) => b.values).length >= 2;
+const hasSpeedType = brandData.some((b) => b.speedType);
 const confirmedBrands = brands.filter((b) => b.confirmed);
 const { neighbors, sharing } = relatedParts(part);
 const arrow = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -141,21 +144,45 @@ const productSchema = {
             </>
           )}
 
-          {brands.length > 1 && (
+          {canCompare && (
             <>
               <h2 class="h-sub" id="compare">Compare brands</h2>
+              <p class="small muted" style="margin: -6px 0 14px">Each brand's own published figures. Speeds are measured differently by each maker, so compare them only within the same speed type.</p>
               <div class="table-wrap">
                 <table class="compare">
                   <thead><tr><th scope="col"><span class="visually-hidden">Spec</span></th>{brandData.map((b) => <th scope="col">{b.brand}</th>)}</tr></thead>
                   <tbody>
                     <tr><th scope="row">Part number</th>{brandData.map((b) => <td><strong>{b.mpn}</strong></td>)}</tr>
                     <tr><th scope="row">Match</th>{brandData.map((b) => <td>{b.confirmed ? <span class="pill pill--ok">Direct equivalent</span> : <span class="pill">Confirm before ordering</span>}</td>)}</tr>
-                    {ratingKeys.map((k) => <tr><th scope="row">{ratingLabel(part, k)}</th>{brandData.map((b) => <td class:list={{ muted: !b.values?.[k] }}>{b.values?.[k] ?? 'On request'}</td>)}</tr>)}
+                    {hasSpeedType && <tr><th scope="row">Speed type</th>{brandData.map((b) => <td class:list={{ muted: !b.speedType }}>{b.speedType ?? 'Not published'}</td>)}</tr>}
+                    {ratingKeys.map((k) => <tr><th scope="row">{ratingLabel(part, k)}</th>{brandData.map((b) => <td class:list={{ muted: !b.values?.[k] }}>{b.values?.[k] ?? (b.values ? 'Not published' : 'On request')}</td>)}</tr>)}
+                    <tr><th scope="row">Source</th>{brandData.map((b) => <td>{b.source ? <a href={b.source} rel="nofollow noopener" target="_blank">{b.brand} catalog</a> : <span class="muted">On request</span>}</td>)}</tr>
                     <tr><th scope="row"><span class="visually-hidden">Add to quote</span></th>{brandData.map((b) => <td><button type="button" class="btn btn--ghost btn--sm" data-pick-brand={b.brand}>Quote {b.brand}</button></td>)}</tr>
                   </tbody>
                 </table>
               </div>
               <p class="small muted" style="margin-top: 10px">Brand names and part numbers are shown for interchange reference only. Figures come from each brand's published catalog where available. Speeds may be limiting or reference speeds depending on the maker. We confirm the exact part and figures with your quote.</p>
+            </>
+          )}
+
+          {!canCompare && brands.length > 0 && (
+            <>
+              <h2 class="h-sub">Brand equivalents</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Brand</th><th>Part number</th><th>Match</th></tr></thead>
+                  <tbody>
+                    {brandData.map((b) => (
+                      <tr>
+                        <td><strong>{b.brand}</strong></td>
+                        <td>{b.mpn}</td>
+                        <td>{b.confirmed ? <span class="pill pill--ok">Direct equivalent</span> : <span class="pill">Confirm before ordering</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top: 10px">Brand names and part numbers are shown for interchange reference only. We confirm the exact brand part with your quote.</p>
             </>
           )}
 
@@ -233,7 +260,7 @@ const productSchema = {
     document.querySelectorAll<HTMLElement>('[data-rating]').forEach((td) => {
       const k = td.dataset.rating!;
       const v = b ? b.values?.[k] : data?.typical?.[k];
-      td.textContent = v ?? (b ? 'Ratings on request' : 'On request');
+      td.textContent = v ?? (b ? (b.values ? 'Not published' : 'Ratings on request') : 'On request');
       td.classList.toggle('muted', !v);
     });
     if (ratingBrand) ratingBrand.textContent = b ? `· ${b.brand}` : '';
@@ -241,7 +268,7 @@ const productSchema = {
       ratingNote.textContent = !b
         ? defaultNote
         : b.values
-          ? `${b.brand}'s published figures for ${b.mpn}.${b.notes ? ` ${b.notes}` : ''} We confirm exact values with your quote.`
+          ? `${b.brand}'s published figures for ${b.mpn}${b.speedType ? ` (speeds: ${b.speedType})` : ''}.${b.notes ? ` ${b.notes}` : ''} We confirm exact values with your quote.`
           : `${b.brand} hasn't published ratings we can show for ${b.mpn}. We'll include them with your quote.`;
     }
     if (b) track('select_brand', { item_id: el?.dataset.viewItem, item_brand: b.brand });

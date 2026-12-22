@@ -1,23 +1,68 @@
 ---
+// DRAFT, not reviewed by a lawyer. Items marked .todo need Luis's decision. No sales commitments (returns, warranty, payment) are made here.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site.js';
+const host = SITE.url.replace('https://', '');
 ---
-<Base title="Terms" description="Terms for using the LN Core Supply website and quote service." breadcrumbs={[{ name: 'Terms', href: '/terms/' }]}>
+<Base title="Terms of Use" description="Terms for using the LN Core Supply website and requesting quotes." breadcrumbs={[{ name: 'Terms', href: '/terms/' }]}>
   <PageHead eyebrow="Legal" crumbs={[{ name: 'Terms', href: '/terms/' }]}>
-    <h1>Terms</h1>
+    <h1>Terms of Use</h1>
+    <p class="lead">Effective date: <mark class="todo">set at launch</mark></p>
   </PageHead>
   <section class="section">
     <div class="wrap prose">
-      <p class="muted">Draft for review. Have this checked before launch.</p>
-      <h2>Quotes</h2>
-      <p>Submitting a quote request does not create an order or obligation. Quotes state their own pricing, lead time and validity period.</p>
+      <p class="draft-note">Draft. These terms have not been reviewed by a lawyer. Highlighted items are still to be decided.</p>
+
+      <p>These terms govern your use of {host} (the "site"), operated by {SITE.name} (<mark class="todo">legal entity name</mark>, "we", "us"). By using the site you agree to them. If you use the site for a company, you confirm you may accept these terms for it.</p>
+
+      <h2>Quote requests</h2>
+      <ul>
+        <li>The site shows products for reference and does not display prices. Adding items to a quote list and submitting a request asks us for a quote. It does not place an order or create an obligation for you or for us.</li>
+        <li>A quote we send states its own pricing, quantities, lead time, validity period and conditions. A quote is not binding until you accept it and we confirm the order in writing.</li>
+        <li>We may decline any request, and we may correct errors in a quote before an order is confirmed.</li>
+      </ul>
+
+      <h2>Orders and terms of sale</h2>
+      <p>Orders are governed by the terms of sale stated on our quote, order confirmation or invoice, which cover pricing, payment, shipping, returns and warranty. If those terms conflict with these terms of use, the terms of sale control for that order. Standard terms of sale: <mark class="todo">to be written (payment terms, freight, returns, warranty)</mark>.</p>
+
       <h2>Product information</h2>
-      <p>Specifications on this site are nominal industry values provided for reference. Exact dimensions and ratings vary by manufacturer and are confirmed with each quote.</p>
-      <h2>Trademarks</h2>
-      <p>Brand names and part numbers are the property of their owners and are used only to identify products and interchanges.</p>
+      <ul>
+        <li>Dimensions, load ratings, speeds and weights on the site are typical or nominal values for reference, taken from published manufacturer catalogs where noted. Figures for the same size vary by manufacturer, so we confirm the exact part and specifications with each quote.</li>
+        <li>You are responsible for choosing parts suited to your application, including loads, speeds, temperatures and safety requirements. Consult the manufacturer or a qualified engineer for critical uses.</li>
+        <li>We work to keep the site accurate but do not guarantee that all information is complete, current or free of errors.</li>
+        <li>The site does not show stock status. Availability is confirmed with each quote.</li>
+      </ul>
+
+      <h2>Brands and interchange references</h2>
+      <p>Brand names, logos and part numbers belong to their owners. We use them only to identify products and show interchange equivalents. Their use does not mean a brand endorses us or that we are an authorized distributor for that brand unless we say so. Interchange numbers marked "confirm before ordering" are built from a brand's numbering pattern and must be confirmed before purchase.</p>
+
+      <h2>Acceptable use</h2>
+      <p>You agree not to misuse the site, including by submitting false or fraudulent requests, interfering with its operation or security, copying or scraping its catalog by automated means, or using it in violation of any law.</p>
+
+      <h2>Our content</h2>
+      <p>The site's design, text, catalog compilation and code belong to {SITE.name} or its licensors. You may view and print pages for your own business purchasing. Any other use needs our written permission.</p>
+
+      <h2>Links</h2>
+      <p>Links to other websites are provided for convenience. We are not responsible for their content or practices.</p>
+
+      <h2>Disclaimer</h2>
+      <p>The site and its content are provided "as is" and "as available", without warranties of any kind, express or implied, including fitness for a particular purpose, to the extent the law allows. Warranties for products you buy come only from the terms of sale for your order and from the manufacturer.</p>
+
+      <h2>Limitation of liability</h2>
+      <p>To the extent the law allows, we are not liable for indirect, incidental, special or consequential damages, or for lost profits or downtime, arising from your use of the site or reliance on its content.</p>
+
+      <h2>Privacy</h2>
+      <p>Our <a href="/privacy/">Privacy Policy</a> explains how we handle information you submit.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of <mark class="todo">state to be confirmed</mark>, without regard to conflict-of-law rules. Venue for disputes: <mark class="todo">to be confirmed</mark>.</p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms. The effective date above shows when they last changed. Continued use of the site means you accept the updated terms.</p>
+
       <h2>Contact</h2>
-      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href={SITE.phoneHref}>{SITE.phone}</a> · {SITE.city}, {SITE.region}</p>
     </div>
   </section>
 </Base>

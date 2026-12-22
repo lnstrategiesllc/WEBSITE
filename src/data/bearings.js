@@ -174,6 +174,8 @@ export const RATING_FIELDS = [
   ['static', 'Static load rating (C0r)'],
   ['grease', 'Speed, grease'],
   ['oil', 'Speed, oil'],
+  ['reference', 'Reference speed'],
+  ['limiting', 'Limiting speed'],
   ['weight', 'Weight'],
 ];
 export function ratingValues(r) {
@@ -183,6 +185,8 @@ export function ratingValues(r) {
     static: kN(r.static_load_kn, r.static_load_lbf),
     grease: rpm(r.limiting_speed_grease_rpm),
     oil: rpm(r.limiting_speed_oil_rpm),
+    reference: rpm(r.reference_speed_rpm),
+    limiting: rpm(r.limiting_speed_rpm),
     weight: kg(r.mass_kg, r.mass_lb),
   };
 }
