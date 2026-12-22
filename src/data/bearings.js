@@ -7,6 +7,11 @@ import products from './bearing-data/products.json';
 import seriesList from './bearing-data/series.json';
 import brandSkus from './bearing-data/brand_skus.json';
 
+// Per-brand ratings, added by the dataset project. Optional: the site builds without it.
+const specFiles = import.meta.glob('./bearing-data/brand_specs.json', { eager: true, import: 'default' });
+const brandSpecs = Object.values(specFiles)[0] ?? [];
+const SPECS_BY_KEY = Object.fromEntries(brandSpecs.map((r) => [`${r.sku}|${r.brand}`, r]));
+
 /** Top-level bearing categories, in menu order. `slug` is the URL segment under /bearings/. */
 export const BEARING_CATEGORIES = [
   {
@@ -86,7 +91,7 @@ export function subcategories(cat) {
 /** Brand equivalents, best-known brands first. `confirmed` is false for pattern-built numbers. */
 export function brandEquivalents(sku) {
   return (BRANDS_BY_SKU[sku] ?? [])
-    .map((b) => ({ ...b, confirmed: b.match_basis !== 'pattern' }))
+    .map((b) => ({ ...b, confirmed: b.match_basis !== 'pattern', specs: SPECS_BY_KEY[`${sku}|${b.brand}`] ?? null }))
     .sort((a, b) => Number(b.confirmed) - Number(a.confirmed) || brandRank(a.brand) - brandRank(b.brand) || a.brand.localeCompare(b.brand));
 }
 
@@ -142,11 +147,6 @@ export function specRows(part) {
     ['Seal / closure', part.seal],
     ['Cage', part.cage],
     ['Material', part.material],
-    ['Dynamic load rating (Cr)', kN(part.dynamic_load_kn, part.dynamic_load_lbf)],
-    [part.category === 'Rod Ends' ? 'Ultimate radial static load' : 'Static load rating (C0r)', kN(part.static_load_kn, part.static_load_lbf)],
-    ['Limiting speed, grease', rpm(part.limiting_speed_grease_rpm)],
-    ['Limiting speed, oil', rpm(part.limiting_speed_oil_rpm)],
-    ['Weight', kg(part.mass_kg, part.mass_lb)],
     ['Common options', part.options?.length ? part.options.join(', ') : null],
   );
   return rows.filter(([, v]) => v != null && v !== '');
@@ -167,3 +167,23 @@ export function seriesColumns(series, parts) {
 
 /** Short buyer-facing name, e.g. "Pillow Block Bearing". */
 export const shortType = (part) => part.name.replace(part.sku, '').replace(/,.*$/, '').trim();
+
+/** Rating rows for one set of values (the typical set on products.json, or one brand's row in brand_specs.json). */
+export const RATING_FIELDS = [
+  ['dynamic', 'Dynamic load rating (Cr)'],
+  ['static', 'Static load rating (C0r)'],
+  ['grease', 'Speed, grease'],
+  ['oil', 'Speed, oil'],
+  ['weight', 'Weight'],
+];
+export function ratingValues(r) {
+  if (!r) return null;
+  return {
+    dynamic: kN(r.dynamic_load_kn, r.dynamic_load_lbf),
+    static: kN(r.static_load_kn, r.static_load_lbf),
+    grease: rpm(r.limiting_speed_grease_rpm),
+    oil: rpm(r.limiting_speed_oil_rpm),
+    weight: kg(r.mass_kg, r.mass_lb),
+  };
+}
+export const ratingLabel = (part, key) => (key === 'static' && part.category === 'Rod Ends' ? 'Ultimate radial static load' : RATING_FIELDS.find(([k]) => k === key)[1]);

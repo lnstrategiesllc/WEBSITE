@@ -36,7 +36,10 @@ export function saveCart(items: QuoteItem[]) {
 export function addItem(item: Omit<QuoteItem, 'qty'>, qty: number) {
   const items = getCart();
   const existing = items.find((i) => i.pn === item.pn);
-  if (existing) existing.qty = clampQty(existing.qty + qty);
+  if (existing) {
+    existing.qty = clampQty(existing.qty + qty);
+    if (item.brand) existing.brand = item.brand;
+  }
   else items.push({ ...item, qty: clampQty(qty) });
   saveCart(items);
 }
@@ -98,7 +101,8 @@ function initAddToQuote() {
     );
     button?.addEventListener('click', () => {
       const qty = clampQty(input?.value ?? 1);
-      addItem({ pn: root.dataset.pn!, name: root.dataset.name!, url: root.dataset.url! }, qty);
+      const brand = root.dataset.brand || undefined;
+      addItem({ pn: root.dataset.pn!, name: root.dataset.name!, url: root.dataset.url!, ...(brand ? { brand } : {}) }, qty);
       const label = button.textContent;
       button.classList.add('added');
       button.textContent = 'Added ✓';
@@ -106,8 +110,8 @@ function initAddToQuote() {
         button.classList.remove('added');
         button.textContent = label;
       }, 1600);
-      track('add_to_quote', { item_id: root.dataset.pn, quantity: qty, location: root.closest('aside') ? 'product_box' : root.closest('table') ? 'table' : 'card', page: location.pathname });
-      toast(`${qty} × ${root.dataset.pn} added to your quote.`);
+      track('add_to_quote', { item_id: root.dataset.pn, item_brand: root.dataset.brand || 'Any', quantity: qty, location: root.closest('aside') ? 'product_box' : root.closest('table') ? 'table' : 'card', page: location.pathname });
+      toast(`${qty} × ${root.dataset.pn}${root.dataset.brand ? ` (${root.dataset.brand})` : ''} added to your quote.`);
     });
   });
 }

@@ -339,3 +339,18 @@ input:focus, select:focus, textarea:focus { border-color: var(--marine); outline
 .series-links a { font-size: .86rem; color: var(--marine); text-decoration: none; }
 .series-links a:hover { text-decoration: underline; }
 @media (min-width: 1000px) { .tiles--3 > :last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
+
+/* Brand switcher and compare table */
+.brand-pick { margin-top: 1.6rem; padding: 1.2rem 1.3rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.brand-pick-label { margin: 0 0 .7rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--marine); }
+.brand-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.brand-chip { padding: .5rem 1rem; border: 1px solid var(--border-strong); border-radius: 8px; background: #fff; color: var(--black); font: 600 .85rem var(--font-body); letter-spacing: .02em; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.brand-chip:hover { border-color: var(--marine); color: var(--marine); }
+.brand-chip[aria-checked='true'] { background: var(--marine); border-color: var(--marine); color: #fff; }
+.brand-status { margin: .8rem 0 0; font-size: .88rem; color: var(--ink-2); }
+.quote-brand { margin: 0 0 14px; font-size: .88rem; color: var(--gray); }
+.quote-brand strong { color: var(--black); }
+.h-sub-brand { color: var(--marine); }
+.compare th[scope='row'] { position: sticky; left: 0; background: #fff; z-index: 1; white-space: nowrap; }
+.compare td { white-space: nowrap; }
+.btn--sm { min-height: 34px; padding: .45rem .9rem; font-size: .78rem; }
