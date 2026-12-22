@@ -3,13 +3,13 @@ import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import PageHead from '../../components/PageHead.astro';
 import QuoteSteps from '../../components/QuoteSteps.astro';
-import { SERIES, PARTS, partsInSeries } from '../../data/bearings.js';
+import { BEARING_CATEGORIES, PARTS, SERIES, partsInCategory, subcategories } from '../../data/bearings.js';
 import { faqSchema } from '../../data/helpers.js';
 
 const faqs = [
   {
     q: 'Which bearing brands do you carry?',
-    a: 'We supply all major bearing brands and quality import lines. Mounted bearing part numbers like UCP205-16 are industry-standard interchange numbers, so you can request a specific brand or let us recommend one.',
+    a: 'We supply all major bearing brands and quality import lines. Part numbers like 6205 or UCP205-16 are industry-standard interchange numbers, so you can request a specific brand or let us recommend one.',
   },
   {
     q: 'Why are there no prices on the site?',
@@ -22,38 +22,39 @@ const faqs = [
 ];
 ---
 <Base
-  title="Industrial Bearings Supplier: Pillow Block and Flange Bearings"
-  description={`Mounted bearings from all major brands: ${PARTS.length} UCP, UCF and UCFL part numbers with full specs. Build a quote list and get pricing within one business day.`}
+  title="Industrial Bearings Supplier: Ball, Roller, Mounted and Thrust"
+  description={`Industrial bearings from all major brands: ${PARTS.length.toLocaleString('en-US')} ball, roller, mounted and thrust part numbers with full specs and brand equivalents. Get pricing within one business day.`}
   breadcrumbs={[{ name: 'Bearings', href: '/bearings/' }]}
   schema={[faqSchema(faqs)]}
 >
   <PageHead eyebrow="Product catalog" crumbs={[{ name: 'Bearings', href: '/bearings/' }]}>
     <h1>Industrial <span class="accent">Bearings</span></h1>
     <p class="lead">
-      Mounted ball bearings from every major brand, with full specifications for each part number. Build your list,
-      submit one request, and get pricing and lead times within one business day.
+      Ball, roller, mounted and thrust bearings from every major brand, with full specifications and brand equivalents
+      for each part number. Build your list, submit one request, and get pricing and lead times within one business day.
     </p>
     <div class="pills">
-      <span class="pill">{PARTS.length} part numbers</span>
+      <span class="pill">{PARTS.length.toLocaleString('en-US')} part numbers</span>
+      <span class="pill">{SERIES.length} series</span>
       <span class="pill">All major brands</span>
       <span class="pill">Metric and inch bores</span>
-      <span class="pill">Bulk pricing available</span>
     </div>
   </PageHead>
 
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow">Mounted bearings</p><h2>Choose a housing style</h2></div>
-        <p>Every unit uses a standard UC set-screw insert, interchangeable across brands.</p>
+        <div><p class="eyebrow">Shop by type</p><h2>Choose a bearing type</h2></div>
+        <p>Every part number is an industry-standard interchange number, so you can quote any brand.</p>
       </div>
-      <div class="tiles tiles--3">
-        {SERIES.map((s, i) => (
-          <a class="tile" href={`/bearings/mounted/${s.slug}/`}>
+      <div class="tiles tiles--2">
+        {BEARING_CATEGORIES.map((c, i) => (
+          <a class="tile" href={`/bearings/${c.slug}/`}>
             <span class="num" aria-hidden="true" data-n={`0${i + 1}`}></span>
-            <h3>{s.name}</h3>
-            <p>{s.type}. {partsInSeries(s.slug).length} part numbers, 20 to 50 mm and 3/4" to 2" bores.</p>
-            <span class="more">Compare sizes <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <h3>{c.name}</h3>
+            <p>{c.blurb} {partsInCategory(c).length} part numbers.</p>
+            <p class="small muted">{subcategories(c).map((s) => s.name).join(' · ')}</p>
+            <span class="more">Browse {c.name.toLowerCase()} <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         ))}
       </div>

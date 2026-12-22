@@ -14,6 +14,7 @@ export function match(entries: Entry[], q: string, limit = 8): Entry[] {
     const pn = norm(e.pn);
     let score = -1;
     if (pn === n) score = 0;
+    else if (e.keys.split(' ').includes(n)) score = 0.5;
     else if (pn.startsWith(n)) score = 1 + pn.length / 100;
     else if (e.keys.includes(n)) score = 3;
     else if (q.trim().split(/\s+/).every((w) => e.keys.includes(norm(w)))) score = 4;

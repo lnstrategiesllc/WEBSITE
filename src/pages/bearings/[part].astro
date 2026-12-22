@@ -3,63 +3,53 @@ import Base from '../../layouts/Base.astro';
 import AddToQuote from '../../components/AddToQuote.astro';
 import Faq from '../../components/Faq.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { PARTS, relatedParts } from '../../data/bearings.js';
+import { PARTS, specRows, brandEquivalents, relatedParts, seriesUrl, shortType } from '../../data/bearings.js';
 import { SITE } from '../../data/site.js';
-import { faqSchema, mmIn, kN } from '../../data/helpers.js';
+import { faqSchema } from '../../data/helpers.js';
 
 export function getStaticPaths() {
   return PARTS.map((part) => ({ params: { part: part.slug }, props: { part } }));
 }
 
 const { part } = Astro.props;
-const { series, insert, dims } = part;
-const url = `/bearings/${part.slug}/`;
-const seriesUrl = `/bearings/mounted/${series.slug}/`;
-const label = `${part.partNumber} ${series.noun} bearing`;
+const series = part.seriesInfo;
+const cat = series.cat;
+const url = part.url;
+const type = shortType(part);
+const specs = specRows(part);
+const brands = brandEquivalents(part.sku);
+const confirmedBrands = brands.filter((b) => b.confirmed);
+const { neighbors, sharing } = relatedParts(part);
+const arrow = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
 const crumbs = [
   { name: 'Bearings', href: '/bearings/' },
-  { name: 'Mounted Bearings', href: '/bearings/mounted/' },
-  { name: series.name, href: `/bearings/mounted/${series.slug}/` },
-  { name: part.partNumber, href: `/bearings/${part.slug}/` },
+  { name: cat.name, href: `/bearings/${cat.slug}/` },
+  { name: series.name, href: seriesUrl(series) },
+  { name: part.sku, href: url },
 ];
 
-const title = `${part.partNumber} ${series.noun} Bearing, ${part.bore} Bore`;
-const description = `${part.partNumber} ${series.type.toLowerCase()} mounted bearing with ${part.bore} bore and ${insert.Cr} kN dynamic rating. All major brands. Request a quote, reply within one business day.`;
-
-const specs: [string, string][] = [
-  ['Part number', part.partNumber],
-  ['Bore', part.unit === 'inch' ? `${part.bore} (${part.boreMm} mm)` : `${part.bore} (${(part.boreMm / 25.4).toFixed(3)}")`],
-  ['Unit type', series.type],
-  ['Insert', `${part.insertNumber} (set screw locking)`],
-  ['Housing', `${part.housingNumber}, cast iron`],
-  ...series.columns.map(([k, name]): [string, string] => [
-    `${name} (${k === 'bolt' ? 'bolt' : k})`,
-    k === 'bolt' ? String(dims[k]) : mmIn(dims[k]),
-  ]),
-  ['Insert width (B)', mmIn(insert.B)],
-  ['Dynamic load rating (Cr)', kN(insert.Cr)],
-  ['Static load rating (C0r)', kN(insert.C0r)],
-  ['Lubrication', 'Pre-greased, relubricatable through grease fitting'],
-];
-
-const related = relatedParts(part);
-const sameSize = related.filter((p) => p.series === series);
-const otherHousings = related.filter((p) => p.series !== series);
+const brandList = confirmedBrands.slice(0, 4).map((b) => b.brand).join(', ');
+const facts = [
+  part.bore_label && `${part.bore_label} bore`,
+  part.od_mm != null && `${part.od_mm} mm OD`,
+  part.dynamic_load_kn != null && `${part.dynamic_load_kn} kN dynamic rating`,
+].filter(Boolean).join(', ');
+const title = part.name;
+const description = `${part.sku} ${type.toLowerCase()}${facts ? `: ${facts}` : ''}. ${brandList ? `Equivalents from ${brandList} and more. ` : ''}Request a quote, reply within one business day.`;
 
 const faqs = [
   {
-    q: `What does ${part.partNumber} mean?`,
-    a: part.unit === 'inch'
-      ? `${series.prefix} is the housing style (${series.type.toLowerCase()}), ${part.size} is the bearing size, and -${part.partNumber.split('-')[1]} is the bore in sixteenths of an inch, so ${part.partNumber} fits a ${part.bore} shaft.`
-      : `${series.prefix} is the housing style (${series.type.toLowerCase()}) and ${part.size} is the bearing size. With no dash suffix the bore is metric: ${part.bore}.`,
+    q: `Which brands make the ${part.sku}?`,
+    a: `${part.sku} is an industry-standard part number.${brandList ? ` Equivalents are made by ${brandList}${confirmedBrands.length > 4 ? ' and others' : ''}.` : ''} Tell us your preferred brand on the quote, or let us recommend the best value for your application.`,
   },
   {
-    q: `Which brands of ${part.partNumber} can you supply?`,
-    a: `${part.partNumber} is an industry-standard interchange number. We supply it from all major brands and quality import lines. Tell us your preferred brand on the quote, or let us recommend the best option for your application.`,
+    q: 'Are the load ratings the same for every brand?',
+    a: `No. The ratings shown are typical values${part.ratings_basis ? ` from ${part.ratings_basis}'s catalog` : ''}. Other brands rate the same size slightly differently, and we confirm the exact figures for the brand you choose.`,
   },
   {
-    q: `Can I buy just the ${part.insertNumber} insert?`,
-    a: `Yes. Add a note to your quote request and we will quote the ${part.insertNumber} insert or the ${part.housingNumber} housing on its own.`,
+    q: `How fast can I get a ${part.sku}?`,
+    a: `Add it to your quote and we reply within one business day with pricing and lead time. For urgent needs call ${SITE.phone}.`,
   },
 ];
 
@@ -67,109 +57,122 @@ const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: title,
-  sku: part.partNumber,
-  mpn: part.partNumber,
-  category: `Bearings > Mounted Bearings > ${series.name}`,
+  sku: part.sku,
+  mpn: part.sku,
+  category: `Bearings > ${cat.name} > ${part.subcategory}`,
   description,
   url: new URL(url, SITE.url).href,
   additionalProperty: specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+  ...(part.aliases?.length ? { alternateName: part.aliases } : {}),
 };
 ---
-<Base
-  title={title}
-  description={description}
-  ogType="product"
-  breadcrumbs={[
-    { name: 'Bearings', href: '/bearings/' },
-    { name: 'Mounted Bearings', href: '/bearings/mounted/' },
-    { name: series.name, href: seriesUrl },
-    { name: part.partNumber, href: url },
-  ]}
-  schema={[productSchema, faqSchema(faqs)]}
->
+<Base title={title} description={description} ogType="product" breadcrumbs={crumbs} schema={[productSchema, faqSchema(faqs)]}>
   <div class="grid-bg">
-  <Breadcrumbs items={crumbs} />
-  <div class="wrap">
-    <div class="product">
-      <div class="product-intro rise">
-        <p class="eyebrow" style="margin: 24px 0 0">{series.shortName}</p>
-        <h1><span class="accent">{part.partNumber}</span> {series.noun} Bearing, {part.bore} Bore</h1>
-        <p class="lead">
-          {part.partNumber} is a {series.type.toLowerCase()} mounted ball bearing for a {part.bore} shaft. It pairs the
-          {' '}{part.insertNumber} set-screw insert with a cast iron {part.housingNumber} housing. {series.summary.split('. ').slice(1).join('. ')}
-        </p>
-        {part.aliases.length > 0 && <p class="aliases">Also searched as: {part.aliases.join(', ')}</p>}
-      </div>
-
-      <aside class="quote-box rise rise-2" aria-labelledby="quote-heading">
-        <h2 id="quote-heading">Request a quote</h2>
-        <p class="muted small">Pricing and lead time within one business day. All major brands available.</p>
-        <AddToQuote pn={part.partNumber} name={label + `, ${part.bore} bore`} url={url} stack />
-        <p style="margin: 16px 0 0" class="small">
-          Prefer to talk? <a href={SITE.phoneHref}><strong>{SITE.phone}</strong></a><br />{SITE.hours}
-        </p>
-        <ul class="meta">
-          <li>Interchangeable with major brand {series.prefix}{part.size} units</li>
-          <li>Bulk and volume pricing available</li>
-          <li>Ships nationwide from {SITE.city}, {SITE.region}</li>
-        </ul>
-      </aside>
-
-      <div class="product-details">
-
-        <div class="product-media" aria-hidden="true">Image coming soon</div>
-        <span hidden data-view-item={part.partNumber} data-category={series.name}></span>
-
-        <h2 class="h-sub">Specifications</h2>
-        <div class="table-wrap">
-          <table class="spec-table">
-            <tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
-          </table>
+    <Breadcrumbs items={crumbs} />
+    <div class="wrap">
+      <div class="product">
+        <div class="product-intro rise">
+          <p class="eyebrow" style="margin: 24px 0 0">{part.subcategory}</p>
+          <h1><span class="accent">{part.sku}</span> {title.replace(part.sku, '').trim()}</h1>
+          <p class="lead">{series.summary}</p>
+          <div class="pills" style="margin-top: 0">
+            {part.bore_label && <span class="pill">{part.bore_label} bore</span>}
+            {part.od_mm != null && <span class="pill">{part.od_mm} mm OD</span>}
+            {part.seal && <span class="pill">{part.seal}</span>}
+            {confirmedBrands.length > 0 && <span class="pill">{confirmedBrands.length} brand equivalents</span>}
+          </div>
+          {part.aliases?.length > 0 && <p class="aliases" style="margin-top: 16px">Also searched as: {part.aliases.join(', ')}</p>}
         </div>
-        <p class="small muted" style="margin-top: 8px">
-          Dimensions are nominal ISO/JIS interchange values and can vary slightly by brand. We confirm exact dimensions with your quote.
-        </p>
 
-        {sameSize.length > 0 && (
-          <>
-            <h2 class="h-sub">Other bore sizes for {series.prefix}{part.size}</h2>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Part number</th><th>Bore</th><th class="num">Quote</th></tr></thead>
-                <tbody>
-                  {sameSize.map((p) => (
-                    <tr>
-                      <td><a href={`/bearings/${p.slug}/`}>{p.partNumber}</a></td>
-                      <td>{p.bore}</td>
-                      <td class="num"><AddToQuote size="sm" pn={p.partNumber} name={`${p.partNumber} ${series.noun} bearing, ${p.bore} bore`} url={`/bearings/${p.slug}/`} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </>
-        )}
+        <aside class="quote-box rise rise-2" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">Request a quote</h2>
+          <p class="muted small">Pricing and lead time within one business day. All major brands available.</p>
+          <AddToQuote pn={part.sku} name={title} url={url} stack />
+          <p style="margin: 16px 0 0" class="small">
+            Prefer to talk? <a href={SITE.phoneHref}><strong>{SITE.phone}</strong></a><br />{SITE.hours}
+          </p>
+          <ul class="meta">
+            {confirmedBrands.length > 0 && <li>Equivalents from {brandList}{confirmedBrands.length > 4 ? ' and more' : ''}</li>}
+            <li>Bulk and volume pricing available</li>
+            <li>Ships nationwide from {SITE.city}, {SITE.region}</li>
+          </ul>
+        </aside>
 
-        {otherHousings.length > 0 && (
-          <>
-            <h2 class="h-sub">Same {part.insertNumber} insert, other housings</h2>
-            <div class="tiles tiles--2">
-              {otherHousings.map((p) => (
-                <a class="tile" href={`/bearings/${p.slug}/`}>
-                  <h3>{p.partNumber}</h3>
-                  <p>{p.series.type}, {p.bore} bore</p>
-                  <span class="more">View specs <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                </a>
-              ))}
-            </div>
-          </>
-        )}
+        <div class="product-details">
+          <span hidden data-view-item={part.sku} data-category={part.subcategory}></span>
 
-        <div style="margin-top: 48px"><Faq faqs={faqs} /></div>
+          <h2 class="h-sub" style="margin-top: 24px">Specifications</h2>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin-top: 10px">
+            Ratings, speeds and weight are typical values{part.ratings_basis && <> from {part.ratings_basis}'s published catalog</>}. Other brands rate the same size slightly differently, and we confirm exact figures with your quote.
+            {part.notes && <> {part.notes}</>}
+          </p>
+
+          {brands.length > 0 && (
+            <>
+              <h2 class="h-sub">Brand equivalents</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Brand</th><th>Part number</th><th>Match</th></tr></thead>
+                  <tbody>
+                    {brands.map((b) => (
+                      <tr>
+                        <td><strong>{b.brand}</strong></td>
+                        <td>{b.manufacturer_part_number}</td>
+                        <td>{b.confirmed ? <span class="pill pill--ok">Direct equivalent</span> : <span class="pill">Confirm before ordering</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top: 10px">Brand names and part numbers are shown for interchange reference only. We confirm the exact brand part with your quote.</p>
+            </>
+          )}
+
+          {neighbors.length > 0 && (
+            <>
+              <h2 class="h-sub">More in {series.name}</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Part number</th><th>Bore</th><th class="num"><span class="visually-hidden">Add to quote</span></th></tr></thead>
+                  <tbody>
+                    {neighbors.map((p) => (
+                      <tr>
+                        <td><a href={p.url}><strong>{p.sku}</strong></a></td>
+                        <td>{p.bore_label}</td>
+                        <td class="num"><AddToQuote size="sm" pn={p.sku} name={p.name} url={p.url} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-top: 12px"><a class="small" href={seriesUrl(series)}>See all {series.part_count} sizes in this series →</a></p>
+            </>
+          )}
+
+          {sharing.length > 0 && (
+            <>
+              <h2 class="h-sub">Uses the same components</h2>
+              <div class="tiles tiles--2">
+                {sharing.slice(0, 6).map((p) => (
+                  <a class="tile" href={p.url}>
+                    <h3>{p.sku}</h3>
+                    <p>{p.subcategory}{p.bore_label ? `, ${p.bore_label} bore` : ''}</p>
+                    <span class="more">View specs <Fragment set:html={arrow} /></span>
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+
+          <div style="margin-top: 48px"><Faq faqs={faqs} /></div>
+        </div>
       </div>
-
     </div>
-  </div>
   </div>
 </Base>
 

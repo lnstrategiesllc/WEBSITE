@@ -30,7 +30,8 @@ Requires Node 22 or newer.
 src/
   data/
     site.js          business details, form endpoint, GA4 ID
-    bearings.js      mounted bearing catalog (UCP, UCF, UCFL 204-210): one page per part number
+    bearing-data/    bearing dataset: products.json, series.json, brand_skus.json, sources.json
+    bearings.js      loads the dataset; helpers for spec rows, brand equivalents and related parts
     catalog.js       other categories, read from data/csv/*.csv (prices ignored)
     helpers.js       structured data (JSON-LD) and unit formatting helpers
   layouts/Base.astro SEO head, header, footer, breadcrumbs
@@ -63,5 +64,5 @@ Set `ga4Id` in `src/data/site.js` to load Google Analytics 4. Events: `view_item
 
 ## Adding products
 
-- **Bearings:** edit `src/data/bearings.js`. Every part number gets its own page, search entry and sitemap URL automatically.
+- **Bearings:** replace the JSON files in `src/data/bearing-data/` with a new export of the dataset. Every part number gets its own page (`/bearings/<slug>/`), a row on its series page (`/bearings/<category>/<series-slug>/`), a search entry (sku, aliases and brand part numbers) and a sitemap URL automatically. A new category name needs one entry in `BEARING_CATEGORIES` in `bearings.js` and a folder under `src/pages/bearings/`. Empty values are hidden. Brand numbers with `match_basis: pattern` show as "Confirm before ordering". The `sku` is the ID in the cart, the RFQ email and analytics.
 - **Other categories:** edit the CSV files in `src/data/csv/`.

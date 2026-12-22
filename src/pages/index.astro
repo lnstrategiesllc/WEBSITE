@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import QuoteSteps from '../components/QuoteSteps.astro';
 import { CATEGORIES } from '../data/catalog.js';
-import { SERIES, PARTS } from '../data/bearings.js';
+import { BEARING_CATEGORIES, PARTS, partsInCategory } from '../data/bearings.js';
 import { SITE } from '../data/site.js';
 import { orgSchema } from '../data/helpers.js';
 
@@ -18,7 +18,8 @@ const website = {
     'query-input': 'required name=search_term_string',
   },
 };
-const popular = ['UCP205-16', 'UCP206-20', 'UCF205-16', 'UCFL204-12', 'UCP208-24'];
+const popular = ['6205-2RS', 'UCP205-16', '22213', 'LM11949/LM11910', 'UCF208-24'];
+const popularParts = popular.map((sku) => PARTS.find((p) => p.sku === sku)).filter(Boolean);
 const ticker = ['Quotes in 1 business day', 'All major brands', 'Bulk pricing available', 'Ships nationwide', 'Dedicated account managers', 'Real people, real answers'];
 const arrow = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const pillars = [
@@ -48,11 +49,11 @@ const pillars = [
         </p>
         <div class="rise rise-4">
           <Search id="search-hero" hero />
-          <p class="popular">Popular: {popular.map((pn) => <a href={`/bearings/${pn.toLowerCase()}/`}>{pn}</a>)}</p>
+          <p class="popular">Popular: {popularParts.map((p) => <a href={p.url}>{p.sku}</a>)}</p>
         </div>
       </div>
       <div class="stats rise rise-4" aria-label="At a glance">
-        <div><div class="stat-num">{PARTS.length}<span>+</span></div><div class="stat-label">Bearing part numbers</div></div>
+        <div><div class="stat-num">{(Math.floor(PARTS.length / 100) * 100).toLocaleString('en-US')}<span>+</span></div><div class="stat-label">Bearing part numbers</div></div>
         <div><div class="stat-num">48<span>h</span></div><div class="stat-label">Avg. fulfillment</div></div>
         <div><div class="stat-num">99<span>%</span></div><div class="stat-label">Order accuracy</div></div>
       </div>
@@ -69,19 +70,19 @@ const pillars = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Mounted bearings</p>
+          <p class="eyebrow">Bearings</p>
           <h2>Ready to quote, <span class="accent">every size.</span></h2>
         </div>
-        <p>Full specs for UCP, UCF and UCFL units in metric and inch bores. Pick a style, then your shaft size.</p>
+        <p>Full specs and brand equivalents for every part number. Pick a type, then your size.</p>
       </div>
-      <div class="tiles tiles--3">
-        {SERIES.map((s, i) => (
-          <a class="tile" href={`/bearings/mounted/${s.slug}/`}>
+      <div class="tiles tiles--4">
+        {BEARING_CATEGORIES.map((c, i) => (
+          <a class="tile" href={`/bearings/${c.slug}/`}>
             <span class="num" aria-hidden="true" data-n={`0${i + 1}`}></span>
             {i === 0 && <span class="badge badge--solid">Most popular</span>}
-            <h3>{s.name}</h3>
-            <p>{s.type}. {s.summary.split('. ')[1] ?? ''}</p>
-            <span class="more">Compare sizes <Fragment set:html={arrow} /></span>
+            <h3>{c.name}</h3>
+            <p>{c.blurb}</p>
+            <span class="more">{partsInCategory(c).length} part numbers <Fragment set:html={arrow} /></span>
           </a>
         ))}
       </div>

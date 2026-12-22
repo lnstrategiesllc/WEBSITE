@@ -1,174 +1,145 @@
-// Mounted ball bearing catalog: UCP, UCF and UCFL in the 204 to 210 sizes.
-//
-// Every unit uses a standard UC2xx set-screw insert. Part numbers follow the
-// industry convention:
-//   UCP205     -> metric bore (25 mm)
-//   UCP205-16  -> inch bore; the suffix is the bore in sixteenths of an inch (16/16 = 1")
-//
-// Dimensions are nominal ISO/JIS interchange values in millimetres and can vary
-// slightly by brand. Load ratings are typical published values for the UC insert.
+// Bearing catalog, loaded from the dataset in ./bearing-data (built by the bearing dataset project).
+//   products.json   one record per part number (sku is the ID used in the cart, RFQ email and analytics)
+//   series.json     series names, summaries and dimension labels
+//   brand_skus.json brand equivalents per sku, with match_basis: published | standard | pattern
+// Unknown values are null in the data and are hidden on the site. Nothing is estimated.
+import products from './bearing-data/products.json';
+import seriesList from './bearing-data/series.json';
+import brandSkus from './bearing-data/brand_skus.json';
 
-/** Inch bore suffix -> fraction label. */
-export const INCH_BORES = {
-  12: '3/4"', 14: '7/8"', 15: '15/16"', 16: '1"',
-  18: '1-1/8"', 19: '1-3/16"', 20: '1-1/4"', 21: '1-5/16"', 22: '1-3/8"', 23: '1-7/16"',
-  24: '1-1/2"', 25: '1-9/16"', 26: '1-5/8"', 27: '1-11/16"', 28: '1-3/4"',
-  30: '1-7/8"', 31: '1-15/16"', 32: '2"',
-};
-
-/**
- * UC insert data by size.
- * metricBore mm, inch suffixes offered, insert width B (mm), set screw position S (mm),
- * dynamic load rating Cr (kN), static load rating C0r (kN).
- */
-export const INSERTS = {
-  204: { metricBore: 20, inch: [12], B: 31.0, S: 12.7, Cr: 12.8, C0r: 6.65 },
-  205: { metricBore: 25, inch: [14, 15, 16], B: 34.1, S: 14.3, Cr: 14.0, C0r: 7.85 },
-  206: { metricBore: 30, inch: [18, 19, 20], B: 38.1, S: 15.9, Cr: 19.5, C0r: 11.3 },
-  207: { metricBore: 35, inch: [20, 21, 22, 23], B: 42.9, S: 17.5, Cr: 25.7, C0r: 15.4 },
-  208: { metricBore: 40, inch: [24, 25], B: 49.2, S: 19.0, Cr: 29.1, C0r: 17.8 },
-  209: { metricBore: 45, inch: [26, 27, 28], B: 49.2, S: 19.0, Cr: 32.7, C0r: 20.4 },
-  210: { metricBore: 50, inch: [30, 31, 32], B: 51.6, S: 19.0, Cr: 35.1, C0r: 23.2 },
-};
-
-/** Housing series. `dims` holds nominal housing dimensions (mm) by size. */
-export const SERIES = [
+/** Top-level bearing categories, in menu order. `slug` is the URL segment under /bearings/. */
+export const BEARING_CATEGORIES = [
   {
-    slug: 'ucp-pillow-block',
-    prefix: 'UCP',
-    housingPrefix: 'P',
-    name: 'UCP Pillow Block Bearings',
-    shortName: 'UCP pillow block',
-    noun: 'Pillow Block',
-    type: 'Pillow block (2-bolt base)',
-    summary:
-      'Two-bolt pillow block with a cast iron housing and a UC set-screw insert. The most common mounted bearing for conveyors, fans and shafts running parallel to a mounting surface.',
-    columns: [
-      ['H', 'Shaft center height'],
-      ['J', 'Bolt hole spacing'],
-      ['L', 'Overall length'],
-      ['A', 'Base width'],
-      ['H2', 'Overall height'],
-      ['bolt', 'Bolt size'],
-    ],
-    dims: {
-      204: { H: 33.3, J: 95, L: 127, A: 38, H2: 65, bolt: 'M10' },
-      205: { H: 36.5, J: 105, L: 140, A: 38, H2: 70, bolt: 'M10' },
-      206: { H: 42.9, J: 121, L: 165, A: 48, H2: 83, bolt: 'M14' },
-      207: { H: 47.6, J: 127, L: 167, A: 48, H2: 94, bolt: 'M14' },
-      208: { H: 49.2, J: 137, L: 184, A: 54, H2: 100, bolt: 'M14' },
-      209: { H: 54.0, J: 146, L: 190, A: 54, H2: 108, bolt: 'M14' },
-      210: { H: 57.2, J: 159, L: 206, A: 60, H2: 114, bolt: 'M16' },
-    },
+    name: 'Mounted Bearings', slug: 'mounted',
+    blurb: 'Pillow blocks, flange units, take-ups and UC inserts, ready to bolt in place.',
+    intro: 'Housed ball bearing units with standard UC set-screw inserts, interchangeable across major brands. Choose the housing style that matches your mounting surface, then the bore that matches your shaft.',
   },
   {
-    slug: 'ucf-4-bolt-flange',
-    prefix: 'UCF',
-    housingPrefix: 'F',
-    name: 'UCF 4-Bolt Square Flange Bearings',
-    shortName: 'UCF 4-bolt flange',
-    noun: '4-Bolt Flange',
-    type: '4-bolt square flange',
-    summary:
-      'Four-bolt square flange unit for mounting on a wall or frame with the shaft perpendicular to the surface. Four bolts give the most rigid flange mount for heavier loads.',
-    columns: [
-      ['L', 'Flange width (square)'],
-      ['J', 'Bolt hole spacing'],
-      ['A', 'Overall thickness'],
-      ['bolt', 'Bolt size'],
-    ],
-    dims: {
-      204: { L: 86, J: 64, A: 33.3, bolt: 'M10' },
-      205: { L: 95, J: 70, A: 35.8, bolt: 'M10' },
-      206: { L: 108, J: 83, A: 40.2, bolt: 'M10' },
-      207: { L: 117, J: 92, A: 44.4, bolt: 'M12' },
-      208: { L: 130, J: 102, A: 51.2, bolt: 'M14' },
-      209: { L: 137, J: 105, A: 52.2, bolt: 'M14' },
-      210: { L: 143, J: 111, A: 54.6, bolt: 'M14' },
-    },
+    name: 'Ball Bearings', slug: 'ball',
+    blurb: 'Deep groove, angular contact and self-aligning ball bearings.',
+    intro: 'Deep groove, angular contact and self-aligning ball bearings in metric and inch sizes, open, shielded and sealed.',
   },
   {
-    slug: 'ucfl-2-bolt-flange',
-    prefix: 'UCFL',
-    housingPrefix: 'FL',
-    name: 'UCFL 2-Bolt Oval Flange Bearings',
-    shortName: 'UCFL 2-bolt flange',
-    noun: '2-Bolt Flange',
-    type: '2-bolt oval (rhombic) flange',
-    summary:
-      'Two-bolt oval flange unit for compact mounting where space is tight. A common choice for light to medium loads on machine frames and conveyors.',
-    columns: [
-      ['L', 'Flange length'],
-      ['J', 'Bolt hole spacing'],
-      ['H', 'Flange width'],
-      ['A', 'Overall thickness'],
-    ],
-    dims: {
-      204: { L: 113, J: 90, H: 60, A: 33.3 },
-      205: { L: 130, J: 99, H: 68, A: 35.8 },
-      206: { L: 148, J: 117, H: 80, A: 40.2 },
-      207: { L: 161, J: 130, H: 90, A: 44.4 },
-      208: { L: 175, J: 144, H: 100, A: 51.2 },
-      209: { L: 188, J: 148, H: 108, A: 52.2 },
-      210: { L: 197, J: 157, H: 115, A: 54.6 },
-    },
+    name: 'Roller Bearings', slug: 'roller',
+    blurb: 'Tapered, cylindrical, spherical and needle roller bearings, plus cam followers.',
+    intro: 'Tapered roller sets and cones, cylindrical, spherical and needle roller bearings, and cam followers for heavy radial and combined loads.',
+  },
+  {
+    name: 'Thrust Bearings', slug: 'thrust',
+    blurb: 'Single-direction thrust ball bearings for axial loads.',
+    intro: 'Thrust ball bearings for pure axial loads in light, medium and heavy series.',
   },
 ];
+const CAT_BY_NAME = Object.fromEntries(BEARING_CATEGORIES.map((c) => [c.name, c]));
 
-const mmToIn = (mm) => (mm / 25.4).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+/** Series, with their category attached. */
+export const SERIES = seriesList.map((s) => ({ ...s, cat: CAT_BY_NAME[s.category] }));
+const SERIES_BY_CODE = Object.fromEntries(SERIES.map((s) => [s.series_code, s]));
 
-/** Build the full list of part numbers. */
-function buildParts() {
-  const parts = [];
-  for (const series of SERIES) {
-    for (const [sizeKey, insert] of Object.entries(INSERTS)) {
-      const size = Number(sizeKey);
-      const variants = [
-        { suffix: '', boreLabel: `${insert.metricBore} mm`, boreMm: insert.metricBore, unit: 'metric' },
-        ...insert.inch.map((s) => ({
-          suffix: `-${s}`,
-          boreLabel: INCH_BORES[s],
-          boreMm: +(s / 16 * 25.4).toFixed(2),
-          unit: 'inch',
-        })),
-      ];
-      for (const v of variants) {
-        const partNumber = `${series.prefix}${size}${v.suffix}`;
-        const insertNumber = `UC${size}${v.suffix}`;
-        parts.push({
-          partNumber,
-          slug: partNumber.toLowerCase(),
-          series,
-          size,
-          unit: v.unit,
-          bore: v.boreLabel,
-          boreMm: v.boreMm,
-          insertNumber,
-          housingNumber: `${series.housingPrefix}${size}`,
-          insert,
-          dims: series.dims[size],
-          // Spaced and run-together spellings buyers also type.
-          aliases: [
-            `${series.prefix} ${size}${v.suffix}`,
-            `${series.prefix}${size}${v.suffix.replace('-', '')}`,
-          ].filter((a) => a !== partNumber),
-        });
-      }
-    }
+const BRANDS_BY_SKU = brandSkus.reduce((m, b) => ((m[b.sku] ??= []).push(b), m), {});
+const BRAND_ORDER = ['SKF', 'Timken', 'NSK', 'NTN', 'FAG', 'Koyo', 'Dodge', 'Sealmaster', 'Browning', 'McGill', 'RBC', 'IKO', 'INA'];
+const brandRank = (b) => {
+  const i = BRAND_ORDER.indexOf(b);
+  return i === -1 ? 99 : i;
+};
+
+/** All part numbers. */
+export const PARTS = products.map((p) => ({
+  ...p,
+  seriesInfo: SERIES_BY_CODE[p.series],
+  url: `/bearings/${p.slug}/`,
+}));
+const PART_BY_SKU = Object.fromEntries(PARTS.map((p) => [p.sku, p]));
+
+export const partBySku = (sku) => PART_BY_SKU[sku];
+export const seriesUrl = (s) => `/bearings/${s.cat.slug}/${s.slug}/`;
+export const partsInSeries = (code) => PARTS.filter((p) => p.series === code);
+export const seriesInCategory = (cat) => SERIES.filter((s) => s.cat === cat);
+export const partsInCategory = (cat) => PARTS.filter((p) => p.seriesInfo?.cat === cat);
+
+/** Subcategories of a category, in data order, each with its series. */
+export function subcategories(cat) {
+  const out = [];
+  for (const s of seriesInCategory(cat)) {
+    let sub = out.find((o) => o.name === s.subcategory);
+    if (!sub) out.push((sub = { name: s.subcategory, series: [] }));
+    sub.series.push(s);
   }
-  return parts;
+  return out;
 }
 
-export const PARTS = buildParts();
+/** Brand equivalents, best-known brands first. `confirmed` is false for pattern-built numbers. */
+export function brandEquivalents(sku) {
+  return (BRANDS_BY_SKU[sku] ?? [])
+    .map((b) => ({ ...b, confirmed: b.match_basis !== 'pattern' }))
+    .sort((a, b) => Number(b.confirmed) - Number(a.confirmed) || brandRank(a.brand) - brandRank(b.brand) || a.brand.localeCompare(b.brand));
+}
 
-export const partsInSeries = (slug) => PARTS.filter((p) => p.series.slug === slug);
+/** Other bores in the same series and size family, and parts sharing a component (insert, cone, cup). */
+export function relatedParts(part, limit = 12) {
+  const sameSeries = partsInSeries(part.series);
+  const i = sameSeries.indexOf(part);
+  const neighbors = sameSeries.slice(Math.max(0, i - 3), i + 4).filter((p) => p !== part);
+  const compValues = Object.values(part.components ?? {}).filter(Boolean);
+  const sharing = compValues.length
+    ? PARTS.filter((p) => p !== part && p.series !== part.series && Object.values(p.components ?? {}).some((v) => compValues.includes(v)))
+    : [];
+  return { neighbors: neighbors.slice(0, limit), sharing: sharing.slice(0, limit) };
+}
 
-export const relatedParts = (part) =>
-  PARTS.filter(
-    (p) =>
-      p.partNumber !== part.partNumber &&
-      ((p.series === part.series && p.size === part.size) || // other bores, same size
-        (p.series !== part.series && p.insertNumber === part.insertNumber)), // same insert, other housing
+// ---------- Formatting ----------
+const fmt = (n, d = 3) => Number(n.toFixed(d)).toString();
+export const mmIn = (mm) => (mm == null ? null : `${fmt(mm, 2)} mm (${fmt(mm / 25.4, 3)}")`);
+export const kN = (v, lbf) => (v == null ? null : `${fmt(v, 2)} kN (${(lbf ?? Math.round(v * 224.809)).toLocaleString('en-US')} lbf)`);
+export const rpm = (v) => (v == null ? null : `${v.toLocaleString('en-US')} rpm`);
+export const kg = (v, lb) => (v == null ? null : `${fmt(v, 3)} kg (${fmt(lb ?? v * 2.20462, 3)} lb)`);
+const titleCase = (s) => s.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+/** Spec rows for a part, with every empty value left out. */
+export function specRows(part) {
+  const s = part.seriesInfo;
+  const labels = s?.dimension_labels ?? {};
+  const rows = [
+    ['Part number', part.sku],
+    ['Type', part.subcategory],
+    ['Bore', part.bore_label && (part.bore_mm != null && !/mm$/.test(part.bore_label) ? `${part.bore_label} (${fmt(part.bore_mm, 3)} mm)` : part.bore_label)],
+    ['Outside diameter (D)', mmIn(part.od_mm)],
+    ['Width (B)', mmIn(part.width_mm)],
+  ];
+  for (const [key, value] of Object.entries(part.dimensions_mm ?? {})) {
+    const label = labels[key];
+    // Labels the source never defined in words ("Dimension X") need the catalog drawing, so they stay off the page.
+    if (value == null || !label || /^Dimension /.test(label)) continue;
+    rows.push([`${label} (${key.length <= 3 ? key : titleCase(key)})`.replace(/ \((Inner Ring Width|R Min)\)$/, ''), mmIn(value)]);
+  }
+  rows.push(['Bolt size', part.bolt_size]);
+  for (const [k, v] of Object.entries(part.components ?? {})) rows.push([k[0].toUpperCase() + k.slice(1).replace(/_/g, ' '), v]);
+  rows.push(
+    ['Seal / closure', part.seal],
+    ['Cage', part.cage],
+    ['Material', part.material],
+    ['Dynamic load rating (Cr)', kN(part.dynamic_load_kn, part.dynamic_load_lbf)],
+    ['Static load rating (C0r)', kN(part.static_load_kn, part.static_load_lbf)],
+    ['Limiting speed, grease', rpm(part.limiting_speed_grease_rpm)],
+    ['Limiting speed, oil', rpm(part.limiting_speed_oil_rpm)],
+    ['Weight', kg(part.mass_kg, part.mass_lb)],
+    ['Common options', part.options?.length ? part.options.join(', ') : null],
   );
+  return rows.filter(([, v]) => v != null && v !== '');
+}
 
-export { mmToIn };
+/** Columns for a series table: up to two dimensions buyers compare most. */
+export function seriesColumns(series, parts) {
+  const cols = [];
+  if (parts.some((p) => p.od_mm != null)) cols.push({ label: 'OD', get: (p) => p.od_mm });
+  if (parts.some((p) => p.width_mm != null)) cols.push({ label: 'Width', get: (p) => p.width_mm });
+  for (const [key, label] of Object.entries(series.dimension_labels ?? {})) {
+    if (cols.length >= 2) break;
+    if (/^Dimension |corner radius/i.test(label)) continue;
+    if (parts.some((p) => p.dimensions_mm?.[key] != null)) cols.push({ label, get: (p) => p.dimensions_mm?.[key] });
+  }
+  return cols.slice(0, 2);
+}
+
+/** Short buyer-facing name, e.g. "Pillow Block Bearing". */
+export const shortType = (part) => part.name.replace(part.sku, '').replace(/,.*$/, '').trim();
