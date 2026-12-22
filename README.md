@@ -1,6 +1,6 @@
 # LN Core Supply website
 
-The quote-only industrial supply catalog at [lncoresupply.com](https://www.lncoresupply.com). Built with [Astro](https://astro.build) as a static site and hosted on Cloudflare Pages.
+The quote-only industrial supply catalog at [lncoresupply.com](https://lncoresupply.com). Built with [Astro](https://astro.build) as a static site and hosted on Cloudflare Pages.
 
 ## Run it locally
 

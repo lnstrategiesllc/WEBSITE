@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /quote/
 
-Sitemap: https://www.lncoresupply.com/sitemap-index.xml
+Sitemap: https://lncoresupply.com/sitemap-index.xml

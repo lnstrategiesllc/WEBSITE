@@ -1,7 +1,7 @@
 // Business details used across the site, in structured data and in the footer.
 export const SITE = {
   name: 'LN Core Supply',
-  url: 'https://www.lncoresupply.com',
+  url: 'https://lncoresupply.com',
   tagline: 'Built to Perform. Built to Last.',
   description:
     'Industrial bearings and MRO supplies from all major brands. Request a quote and get a reply within one business day.',
