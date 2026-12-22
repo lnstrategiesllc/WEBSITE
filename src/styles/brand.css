@@ -699,3 +699,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 /* Readability: light gray text from the original fails contrast; darkened one step. */
 .footer-links a, .footer-copy, .stat-label, .quote-attr, .trust-badge p { color: var(--gray); }
+@media (max-width: 580px) {
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn-primary, .hero-actions .btn-outline { width: 100%; justify-content: center; text-align: center; }
+}
