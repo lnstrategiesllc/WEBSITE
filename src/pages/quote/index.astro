@@ -234,8 +234,9 @@ import { SITE } from '../../data/site.js';
       if (!res.ok) throw new Error(String(res.status));
       track('generate_lead', { rfq_id: rfqId, lines: t.lines, units: t.units, form: 'rfq' });
       // Buyer's confirmation email. Best effort: the RFQ is already delivered, so a failure here is ignored.
+      let emailed = false;
       try {
-        await fetch('/api/rfq-confirm', {
+        const confirm = await fetch('/api/rfq-confirm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -247,8 +248,10 @@ import { SITE } from '../../data/site.js';
           }),
           keepalive: true,
         });
+        // 200 means the email was sent. 204 means email isn't set up yet.
+        emailed = confirm.status === 200;
       } catch { /* ignore */ }
-      sessionStorage.setItem('lncs.lastQuote', JSON.stringify({ rfqId, items, email: (form.elements.namedItem('email') as HTMLInputElement).value }));
+      sessionStorage.setItem('lncs.lastQuote', JSON.stringify({ rfqId, items, emailed, email: (form.elements.namedItem('email') as HTMLInputElement).value }));
       clearCart();
       location.href = '/quote/thank-you/';
     } catch (err) {
