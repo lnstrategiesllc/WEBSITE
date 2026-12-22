@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import PageHead from '../../components/PageHead.astro';
 import QuoteSteps from '../../components/QuoteSteps.astro';
 import { SERIES, PARTS, partsInSeries } from '../../data/bearings.js';
 import { faqSchema } from '../../data/helpers.js';
@@ -26,21 +27,33 @@ const faqs = [
   breadcrumbs={[{ name: 'Bearings', href: '/bearings/' }]}
   schema={[faqSchema(faqs)]}
 >
-  <section class="section" style="padding-top: 24px">
-    <div class="wrap">
-      <h1>Industrial Bearings</h1>
-      <p class="lead">
-        Mounted ball bearings from all major brands, with full specifications for every part number. Build your list, submit
-        one request, and get pricing and lead times within one business day.
-      </p>
+  <PageHead eyebrow="Product catalog" crumbs={[{ name: 'Bearings', href: '/bearings/' }]}>
+    <h1>Industrial <span class="accent">Bearings</span></h1>
+    <p class="lead">
+      Mounted ball bearings from every major brand, with full specifications for each part number. Build your list,
+      submit one request, and get pricing and lead times within one business day.
+    </p>
+    <div class="pills">
+      <span class="pill">{PARTS.length} part numbers</span>
+      <span class="pill">All major brands</span>
+      <span class="pill">Metric and inch bores</span>
+      <span class="pill">Bulk pricing available</span>
+    </div>
+  </PageHead>
 
-      <h2 style="margin-top: 32px">Mounted bearings</h2>
-      <div class="grid grid--3">
-        {SERIES.map((s) => (
-          <a class="card" href={`/bearings/mounted/${s.slug}/`}>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Mounted bearings</p><h2>Choose a housing style</h2></div>
+        <p>Every unit uses a standard UC set-screw insert, interchangeable across brands.</p>
+      </div>
+      <div class="tiles tiles--3">
+        {SERIES.map((s, i) => (
+          <a class="tile" href={`/bearings/mounted/${s.slug}/`}>
+            <span class="num" aria-hidden="true" data-n={`0${i + 1}`}></span>
             <h3>{s.name}</h3>
             <p>{s.type}. {partsInSeries(s.slug).length} part numbers, 20 to 50 mm and 3/4" to 2" bores.</p>
-            <span class="more">Compare sizes →</span>
+            <span class="more">Compare sizes <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         ))}
       </div>
@@ -50,7 +63,8 @@ const faqs = [
   <section class="section section--alt">
     <div class="wrap grid grid--2" style="align-items: start">
       <div>
-        <h2>How to read a mounted bearing part number</h2>
+        <p class="eyebrow">Quick guide</p>
+        <h2>How to read a part number</h2>
         <p>Take <strong>UCP205-16</strong> as an example:</p>
         <div class="table-wrap">
           <table>
@@ -65,7 +79,8 @@ const faqs = [
         </div>
       </div>
       <div>
-        <h2>How quoting works</h2>
+        <p class="eyebrow">How it works</p>
+        <h2>Quote in three steps</h2>
         <QuoteSteps columns={false} />
       </div>
     </div>

@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import Search from '../components/Search.astro';
 ---
 <Base title="Search" description="Search LN Core Supply products by part number." noindex breadcrumbs={[{ name: 'Search', href: '/search/' }]}>
-  <section class="section" style="padding-top: 24px">
+  <PageHead eyebrow="Search" crumbs={[{ name: 'Search', href: '/search/' }]}>
+    <h1>Search results</h1>
+    <div style="max-width: 600px"><Search id="search-page" hero /></div>
+  </PageHead>
+  <section class="section">
     <div class="wrap">
-      <h1>Search results</h1>
-      <Search id="search-page" />
       <div style="margin-top: 24px" data-results></div>
     </div>
   </section>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import AddToQuote from '../../components/AddToQuote.astro';
 import Faq from '../../components/Faq.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { PARTS, relatedParts } from '../../data/bearings.js';
 import { SITE } from '../../data/site.js';
 import { faqSchema, mmIn, kN } from '../../data/helpers.js';
@@ -15,6 +16,12 @@ const { series, insert, dims } = part;
 const url = `/bearings/${part.slug}/`;
 const seriesUrl = `/bearings/mounted/${series.slug}/`;
 const label = `${part.partNumber} ${series.noun} bearing`;
+const crumbs = [
+  { name: 'Bearings', href: '/bearings/' },
+  { name: 'Mounted Bearings', href: '/bearings/mounted/' },
+  { name: series.name, href: `/bearings/mounted/${series.slug}/` },
+  { name: part.partNumber, href: `/bearings/${part.slug}/` },
+];
 
 const title = `${part.partNumber} ${series.noun} Bearing, ${part.bore} Bore`;
 const description = `${part.partNumber} ${series.type.toLowerCase()} mounted bearing with ${part.bore} bore and ${insert.Cr} kN dynamic rating. All major brands. Request a quote, reply within one business day.`;
@@ -80,11 +87,13 @@ const productSchema = {
   ]}
   schema={[productSchema, faqSchema(faqs)]}
 >
+  <div class="grid-bg">
+  <Breadcrumbs items={crumbs} />
   <div class="wrap">
     <div class="product">
-      <div class="product-intro">
-        <span class="pill">{series.shortName}</span>
-        <h1>{title}</h1>
+      <div class="product-intro rise">
+        <p class="eyebrow" style="margin: 24px 0 0">{series.shortName}</p>
+        <h1><span class="accent">{part.partNumber}</span> {series.noun} Bearing, {part.bore} Bore</h1>
         <p class="lead">
           {part.partNumber} is a {series.type.toLowerCase()} mounted ball bearing for a {part.bore} shaft. It pairs the
           {' '}{part.insertNumber} set-screw insert with a cast iron {part.housingNumber} housing. {series.summary.split('. ').slice(1).join('. ')}
@@ -92,15 +101,14 @@ const productSchema = {
         {part.aliases.length > 0 && <p class="aliases">Also searched as: {part.aliases.join(', ')}</p>}
       </div>
 
-      <aside class="quote-box" aria-labelledby="quote-heading">
+      <aside class="quote-box rise rise-2" aria-labelledby="quote-heading">
         <h2 id="quote-heading">Request a quote</h2>
         <p class="muted small">Pricing and lead time within one business day. All major brands available.</p>
         <AddToQuote pn={part.partNumber} name={label + `, ${part.bore} bore`} url={url} stack />
         <p style="margin: 16px 0 0" class="small">
           Prefer to talk? <a href={SITE.phoneHref}><strong>{SITE.phone}</strong></a><br />{SITE.hours}
         </p>
-        <hr style="border: 0; border-top: 1px solid var(--line); margin: 16px 0" />
-        <ul class="small" style="margin: 0; padding-left: 18px">
+        <ul class="meta">
           <li>Interchangeable with major brand {series.prefix}{part.size} units</li>
           <li>Bulk and volume pricing available</li>
           <li>Ships nationwide from {SITE.city}, {SITE.region}</li>
@@ -112,7 +120,7 @@ const productSchema = {
         <div class="product-media" aria-hidden="true">Image coming soon</div>
         <span hidden data-view-item={part.partNumber} data-category={series.name}></span>
 
-        <h2 style="margin-top: 32px">Specifications</h2>
+        <h2 class="h-sub">Specifications</h2>
         <div class="table-wrap">
           <table class="spec-table">
             <tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
@@ -124,7 +132,7 @@ const productSchema = {
 
         {sameSize.length > 0 && (
           <>
-            <h2 style="margin-top: 32px">Other bore sizes for {series.prefix}{part.size}</h2>
+            <h2 class="h-sub">Other bore sizes for {series.prefix}{part.size}</h2>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Part number</th><th>Bore</th><th class="num">Quote</th></tr></thead>
@@ -144,23 +152,24 @@ const productSchema = {
 
         {otherHousings.length > 0 && (
           <>
-            <h2 style="margin-top: 32px">Same {part.insertNumber} insert, other housings</h2>
-            <div class="grid grid--2">
+            <h2 class="h-sub">Same {part.insertNumber} insert, other housings</h2>
+            <div class="tiles tiles--2">
               {otherHousings.map((p) => (
-                <a class="card" href={`/bearings/${p.slug}/`}>
+                <a class="tile" href={`/bearings/${p.slug}/`}>
                   <h3>{p.partNumber}</h3>
                   <p>{p.series.type}, {p.bore} bore</p>
-                  <span class="more">View specs →</span>
+                  <span class="more">View specs <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                 </a>
               ))}
             </div>
           </>
         )}
 
-        <div style="margin-top: 40px"><Faq faqs={faqs} /></div>
+        <div style="margin-top: 48px"><Faq faqs={faqs} /></div>
       </div>
 
     </div>
+  </div>
   </div>
 </Base>
 

@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import AddToQuote from '../../../components/AddToQuote.astro';
 import Faq from '../../../components/Faq.astro';
+import PageHead from '../../../components/PageHead.astro';
 import { SERIES, partsInSeries } from '../../../data/bearings.js';
 import { SITE } from '../../../data/site.js';
 import { faqSchema } from '../../../data/helpers.js';
@@ -53,11 +54,22 @@ const itemList = {
   ]}
   schema={[itemList, faqSchema(faqs)]}
 >
-  <section class="section" style="padding-top: 24px">
+  <PageHead eyebrow={series.type} crumbs={[
+    { name: 'Bearings', href: '/bearings/' },
+    { name: 'Mounted Bearings', href: '/bearings/mounted/' },
+    { name: series.name, href: url },
+  ]}>
+    <h1><span class="accent">{series.prefix}</span> {series.name.replace(series.prefix + ' ', '')}</h1>
+    <p class="lead">{series.summary}</p>
+    <div class="pills">
+      <span class="pill">{parts.length} part numbers</span>
+      <span class="pill">Sizes {sizes[0]} to {sizes[sizes.length - 1]}</span>
+      <span class="pill">Metric and inch bores</span>
+      <span class="pill">Interchangeable with major brands</span>
+    </div>
+  </PageHead>
+  <section class="section">
     <div class="wrap">
-      <h1>{series.name}</h1>
-      <p class="lead">{series.summary}</p>
-      <p class="muted">{parts.length} part numbers, sizes {sizes[0]} to {sizes[sizes.length - 1]}, metric and inch bores. Add any size to your quote with the quantity you need.</p>
 
       <fieldset class="chips" data-filter>
         <legend>Filter by size</legend>
@@ -98,10 +110,10 @@ const itemList = {
       <div style="margin-top: 48px" class="grid grid--2">
         <div><Faq faqs={faqs} /></div>
         <div>
-          <h2>Other mounted bearing styles</h2>
-          <div class="grid">
+          <h2>Other styles</h2>
+          <div class="tiles">
             {SERIES.filter((s) => s !== series).map((s) => (
-              <a class="card" href={`/bearings/mounted/${s.slug}/`}><h3>{s.name}</h3><p>{s.type}</p></a>
+              <a class="tile" href={`/bearings/mounted/${s.slug}/`}><h3>{s.name}</h3><p>{s.type}</p><span class="more">View sizes <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             ))}
           </div>
         </div>

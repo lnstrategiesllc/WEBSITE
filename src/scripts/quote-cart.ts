@@ -56,7 +56,11 @@ export const clearCart = () => saveCart([]);
 function renderCount() {
   const lines = getCart().length;
   document.querySelectorAll<HTMLElement>('[data-quote-count]').forEach((el) => {
-    el.textContent = String(lines);
+    if (el.textContent !== String(lines)) {
+      el.textContent = String(lines);
+      el.classList.add('bump');
+      window.setTimeout(() => el.classList.remove('bump'), 250);
+    }
   });
 }
 

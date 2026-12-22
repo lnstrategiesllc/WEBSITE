@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site.js';
 import { orgSchema } from '../data/helpers.js';
 ---
@@ -9,10 +10,12 @@ import { orgSchema } from '../data/helpers.js';
   breadcrumbs={[{ name: 'About', href: '/about/' }]}
   schema={[orgSchema()]}
 >
-  <section class="section" style="padding-top: 24px">
+  <PageHead eyebrow="About us" crumbs={[{ name: 'About', href: '/about/' }]}>
+    <h1>A new generation <span class="accent">supply partner.</span></h1>
+    <p class="lead">LN Core Supply is an industrial and commercial supplier based in {SITE.city}, {SITE.region}, serving small businesses and growing enterprises nationwide.</p>
+  </PageHead>
+  <section class="section">
     <div class="wrap prose">
-      <h1>A new generation supply partner</h1>
-      <p class="lead">LN Core Supply is an industrial and commercial supplier based in {SITE.city}, {SITE.region}, serving small businesses and growing enterprises nationwide.</p>
       <p>We supply bearings, power transmission components, motors and drives, material handling parts and MRO supplies from all major brands. Every request is handled by a real person who knows the parts, not an automated system.</p>
       <h2>What we stand for</h2>
       <ul>

@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 ---
 <Base title="Page Not Found" description="The page you were looking for could not be found." noindex>
-  <section class="section">
-    <div class="wrap prose">
+  <section class="section grid-bg">
+    <div class="wrap prose rise">
       <h1>We couldn't find that page</h1>
       <p class="lead">Try searching for the part number, or browse bearings.</p>
-      <Search id="search-404" />
+      <Search id="search-404" hero />
       <p style="margin-top: 24px"><a class="btn" href="/bearings/">Browse bearings</a></p>
     </div>
   </section>

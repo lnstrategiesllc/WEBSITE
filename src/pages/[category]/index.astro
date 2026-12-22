@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import AddToQuote from '../../components/AddToQuote.astro';
 import { CATEGORIES, productsFor } from '../../data/catalog.js';
 import { SITE } from '../../data/site.js';
@@ -27,17 +28,20 @@ const itemList = {
   breadcrumbs={[{ name: category.name, href: url }]}
   schema={[itemList]}
 >
-  <section class="section" style="padding-top: 24px">
+  <PageHead eyebrow="Product catalog" crumbs={[{ name: category.name, href: url }]}>
+    <h1>{category.name}</h1>
+    <p class="lead">{category.intro} Don't see your part? We source all major brands, so send us the part number.</p>
+    <div class="pills"><span class="pill">{products.length} featured products</span><span class="pill">All major brands</span><span class="pill">Bulk pricing available</span></div>
+  </PageHead>
+  <section class="section">
     <div class="wrap">
-      <h1>{category.name}</h1>
-      <p class="lead">{category.intro} Don't see your part? We source all major brands, so send us the part number.</p>
-      <div class="grid grid--3">
+      <div class="tiles tiles--3">
         {products.map((p) => (
-          <article class="card">
-            <span class="small muted">{p.sku}</span>
-            <h2 style="font-size: 1.35rem; margin: 0">{p.name}</h2>
+          <article class="tile">
+            <span class="badge">{p.sku}</span>
+            <h2 style="font-size: 1.2rem; margin: 0">{p.name}</h2>
             <p class="small">{p.description}</p>
-            {p.specs.length > 0 && <ul class="small" style="margin: 0; padding-left: 18px">{p.specs.map((s) => <li>{s}</li>)}</ul>}
+            {p.specs.length > 0 && <div class="pills" style="margin-top: 4px">{p.specs.map((s) => <span class="pill">{s}</span>)}</div>}
             <div style="margin-top: auto; padding-top: 12px">
               <AddToQuote size="sm" pn={p.sku} name={p.name} url={url} />
             </div>

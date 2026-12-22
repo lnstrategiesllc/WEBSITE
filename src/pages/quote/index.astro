@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import { SITE } from '../../data/site.js';
 ---
 <Base
@@ -8,10 +9,12 @@ import { SITE } from '../../data/site.js';
   breadcrumbs={[{ name: 'Quote', href: '/quote/' }]}
   noindex
 >
-  <section class="section" style="padding-top: 24px">
+  <PageHead eyebrow="Request for quote" crumbs={[{ name: 'Quote', href: '/quote/' }]}>
+    <h1>Your <span class="accent">quote</span></h1>
+    <p class="lead">Review your parts, add any notes, and send. No payment or account needed. We reply within one business day.</p>
+  </PageHead>
+  <section class="section">
     <div class="wrap">
-      <h1>Your quote request</h1>
-      <p class="lead">Review your parts, add any notes, and send. No payment or account needed. We reply within one business day.</p>
 
       <div class="cart-empty" data-cart-empty hidden>
         <h2>Your quote is empty</h2>
@@ -21,7 +24,7 @@ import { SITE } from '../../data/site.js';
 
       <div class="cart-layout" data-cart-full hidden>
         <div>
-          <h2>Items <span class="muted" data-cart-lines></span></h2>
+          <h2 style="font-size:1.5rem">Items <span class="muted" data-cart-lines></span></h2>
           <div data-cart-items></div>
           <p style="margin-top: 16px"><a href="/bearings/">+ Add more parts</a></p>
           <h2 style="margin-top: 24px; font-size: 1.3rem">Need something not listed?</h2>
@@ -32,7 +35,7 @@ import { SITE } from '../../data/site.js';
           </div>
         </div>
 
-        <form class="form card" id="rfq-form" action={SITE.formEndpoint} method="POST" novalidate>
+        <form class="form" id="rfq-form" action={SITE.formEndpoint} method="POST" novalidate>
           <h2 style="font-size: 1.5rem; margin: 0">Your details</h2>
           <div class="form-row">
             <div><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required /></div>

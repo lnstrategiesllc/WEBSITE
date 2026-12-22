@@ -18,44 +18,70 @@ const website = {
     'query-input': 'required name=search_term_string',
   },
 };
-const popular = ['UCP205-16', 'UCP206-20', 'UCF205-16', 'UCFL204-12', 'UCP208-24', 'UCF207-23'];
+const popular = ['UCP205-16', 'UCP206-20', 'UCF205-16', 'UCFL204-12', 'UCP208-24'];
+const ticker = ['Quotes in 1 business day', 'All major brands', 'Bulk pricing available', 'Ships nationwide', 'Dedicated account managers', 'Real people, real answers'];
+const arrow = '<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const pillars = [
+  { t: 'Search to quote in minutes', d: 'Find any part by number, build a list, and send one request. No account, no phone tag.', i: '<path d="M4 12h10M10 6l6 6-6 6"/><path d="M20 4v16"/>' },
+  { t: 'Transparent quotes', d: 'Clear pricing for your exact order and quantity. No hidden fees, no surprises.', i: '<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>' },
+  { t: 'Every brand, one partner', d: 'Major brands and quality import lines, matched to your application and budget.', i: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
+  { t: 'Humans who know parts', d: 'Real people answer the phone and confirm every spec before your order ships.', i: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>' },
+];
 ---
 <Base
   title="LN Core Supply | Industrial Bearings and MRO Supplies"
   description={SITE.description}
   schema={[orgSchema(), website]}
 >
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Industrial bearings · MRO supply</p>
-      <h1>{SITE.tagline}</h1>
-      <p class="lead">
-        Mounted bearings, power transmission and MRO supplies from all major brands. Search a part number, build your list
-        and get a quote within one business day.
-      </p>
-      <Search id="search-hero" />
-      <p class="small" style="color: #c9d2dd">
-        Popular: {popular.map((pn, i) => (
-          <>{i > 0 && ', '}<a style="color: #fff" href={`/bearings/${pn.toLowerCase()}/`}>{pn}</a></>
-        ))}
-      </p>
-      <div class="hero-actions" style="margin-top: 24px">
-        <a class="btn" href="/bearings/">Shop bearings</a>
-        <a class="btn btn--light" href={SITE.phoneHref}>Call {SITE.phone}</a>
+  <section class="hero grid-bg">
+    <div class="wrap hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow rise">New generation supply chain</p>
+        <h1 class="rise rise-2">
+          <span>Built to</span>
+          <span class="accent">Perform.</span>
+          <span class="stroke">Built to Last.</span>
+        </h1>
+        <p class="lead rise rise-3">
+          Bearings, power transmission and MRO supplies from every major brand. Search a part number, build your list, and
+          get a quote within one business day.
+        </p>
+        <div class="rise rise-4">
+          <Search id="search-hero" hero />
+          <p class="popular">Popular: {popular.map((pn) => <a href={`/bearings/${pn.toLowerCase()}/`}>{pn}</a>)}</p>
+        </div>
+      </div>
+      <div class="stats rise rise-4" aria-label="At a glance">
+        <div><div class="stat-num">{PARTS.length}<span>+</span></div><div class="stat-label">Bearing part numbers</div></div>
+        <div><div class="stat-num">48<span>h</span></div><div class="stat-label">Avg. fulfillment</div></div>
+        <div><div class="stat-num">99<span>%</span></div><div class="stat-label">Order accuracy</div></div>
       </div>
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {[...ticker, ...ticker].map((t) => <span class="ticker-item">{t}</span>)}
+    </div>
+  </div>
+
   <section class="section">
     <div class="wrap">
-      <h2>Mounted bearings, ready to quote</h2>
-      <p class="lead">{PARTS.length} UCP, UCF and UCFL part numbers with full specifications, in metric and inch bores.</p>
-      <div class="grid grid--3">
-        {SERIES.map((s) => (
-          <a class="card card--feature" href={`/bearings/mounted/${s.slug}/`}>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Mounted bearings</p>
+          <h2>Ready to quote, <span class="accent">every size.</span></h2>
+        </div>
+        <p>Full specs for UCP, UCF and UCFL units in metric and inch bores. Pick a style, then your shaft size.</p>
+      </div>
+      <div class="tiles tiles--3">
+        {SERIES.map((s, i) => (
+          <a class="tile" href={`/bearings/mounted/${s.slug}/`}>
+            <span class="num" aria-hidden="true" data-n={`0${i + 1}`}></span>
+            {i === 0 && <span class="badge badge--solid">Most popular</span>}
             <h3>{s.name}</h3>
-            <p>{s.type}</p>
-            <span class="more">Compare sizes →</span>
+            <p>{s.type}. {s.summary.split('. ')[1] ?? ''}</p>
+            <span class="more">Compare sizes <Fragment set:html={arrow} /></span>
           </a>
         ))}
       </div>
@@ -64,13 +90,19 @@ const popular = ['UCP205-16', 'UCP206-20', 'UCF205-16', 'UCFL204-12', 'UCP208-24
 
   <section class="section section--alt">
     <div class="wrap">
-      <h2>Shop by category</h2>
-      <div class="grid grid--4">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catalog</p>
+          <h2>Everything that keeps<br />your line <span class="accent">moving.</span></h2>
+        </div>
+        <a class="btn btn--ghost" href="/contact/">Request any part <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="tiles tiles--4">
         {CATEGORIES.filter((c) => c.csv).map((c) => (
-          <a class="card" href={`/${c.slug}/`}>
+          <a class="tile" href={`/${c.slug}/`}>
             <h3>{c.name}</h3>
             <p>{c.blurb}</p>
-            <span class="more">View products →</span>
+            <span class="more">View products <Fragment set:html={arrow} /></span>
           </a>
         ))}
       </div>
@@ -79,20 +111,35 @@ const popular = ['UCP205-16', 'UCP206-20', 'UCF205-16', 'UCFL204-12', 'UCP208-24
 
   <section class="section">
     <div class="wrap">
-      <h2>How quoting works</h2>
-      <QuoteSteps />
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Why LN Core</p>
+          <h2>Not just another <span class="accent">distributor.</span></h2>
+        </div>
+        <p>Modern logistics, transparent pricing, and a team that doesn't settle for average.</p>
+      </div>
+      <div class="tiles tiles--4">
+        {pillars.map((p) => (
+          <div class="tile">
+            <span class="tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.i} /></span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="section section--alt">
     <div class="wrap">
-      <h2>Not just another distributor</h2>
-      <div class="grid grid--4">
-        <div class="card"><span class="stat">1 day</span><p>Quote turnaround, every business day</p></div>
-        <div class="card"><span class="stat">All</span><p>Major bearing and PT brands, plus quality import lines</p></div>
-        <div class="card"><span class="stat">48h</span><p>Average fulfillment on stocked items</p></div>
-        <div class="card"><span class="stat">Real</span><p>People answer the phone. No automated runaround.</p></div>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps. <span class="accent">One business day.</span></h2>
+        </div>
+        <a class="btn" href="/bearings/">Start your quote <Fragment set:html={arrow} /></a>
       </div>
+      <QuoteSteps />
     </div>
   </section>
 </Base>

@@ -1,11 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site.js';
 ---
 <Base title="Terms" description="Terms for using the LN Core Supply website and quote service." breadcrumbs={[{ name: 'Terms', href: '/terms/' }]}>
-  <section class="section" style="padding-top: 24px">
+  <PageHead eyebrow="Legal" crumbs={[{ name: 'Terms', href: '/terms/' }]}>
+    <h1>Terms</h1>
+  </PageHead>
+  <section class="section">
     <div class="wrap prose">
-      <h1>Terms</h1>
       <p class="muted">Draft for review. Have this checked before launch.</p>
       <h2>Quotes</h2>
       <p>Submitting a quote request does not create an order or obligation. Quotes state their own pricing, lead time and validity period.</p>

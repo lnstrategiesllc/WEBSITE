@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { SITE } from '../data/site.js';
 import { orgSchema } from '../data/helpers.js';
 ---
@@ -9,18 +10,18 @@ import { orgSchema } from '../data/helpers.js';
   breadcrumbs={[{ name: 'Contact', href: '/contact/' }]}
   schema={[orgSchema()]}
 >
-  <section class="section" style="padding-top: 24px">
+  <PageHead eyebrow="Get in touch" crumbs={[{ name: 'Contact', href: '/contact/' }]}>
+    <h1>Talk to a <span class="accent">real person.</span></h1>
+    <p class="lead">The fastest way to get pricing is to add parts to your <a href="/quote/">quote</a>. For anything else, call, email or send a message.</p>
+  </PageHead>
+  <section class="section">
     <div class="wrap cart-layout">
-      <div>
-        <h1>Contact us</h1>
-        <p class="lead">The fastest way to get pricing is to add parts to your <a href="/quote/">quote</a>. For anything else, call, email or use the form.</p>
-        <div class="grid">
-          <div class="card"><h2 style="font-size:1.3rem;margin:0">Phone</h2><p><a href={SITE.phoneHref}>{SITE.phone}</a><br />{SITE.hours}</p></div>
-          <div class="card"><h2 style="font-size:1.3rem;margin:0">Email</h2><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />Quotes, orders and accounts</p></div>
-          <div class="card"><h2 style="font-size:1.3rem;margin:0">Location</h2><p>{SITE.city}, {SITE.region}<br />Serving commercial and industrial clients nationwide</p></div>
-        </div>
+      <div class="tiles">
+        <div class="tile"><span class="badge">Phone</span><h3><a href={SITE.phoneHref}>{SITE.phone}</a></h3><p>{SITE.hours}</p></div>
+        <div class="tile"><span class="badge">Email</span><h3><a href={`mailto:${SITE.email}`}>{SITE.email}</a></h3><p>Quotes, orders and accounts</p></div>
+        <div class="tile"><span class="badge">Location</span><h3>{SITE.city}, {SITE.region}</h3><p>Serving commercial and industrial clients nationwide</p></div>
       </div>
-      <form class="form card" id="contact-form" action={SITE.formEndpoint} method="POST">
+      <form class="form" id="contact-form" action={SITE.formEndpoint} method="POST">
         <h2 style="font-size: 1.5rem; margin: 0">Send a message</h2>
         <div class="form-row">
           <div><label for="c-name">Full name <span class="req">*</span></label><input id="c-name" name="name" type="text" autocomplete="name" required /></div>
