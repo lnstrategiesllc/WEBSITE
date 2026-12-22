@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Search from '../components/Search.astro';
 import { CATEGORIES } from '../data/catalog.js';
 import { PARTS, partBySku } from '../data/bearings.js';
+import brandSkus from '../data/bearing-data/brand_skus.json';
 import { SITE } from '../data/site.js';
 import { orgSchema } from '../data/helpers.js';
 
@@ -19,12 +20,13 @@ const website = {
   },
 };
 const popular = ['6205-2RS', 'UCP205-16', '22213', 'LM11949/LM11910', 'UCF208-24'].map(partBySku).filter(Boolean);
+const brandCount = new Set(brandSkus.map((b) => b.brand)).size;
 const partCount = (Math.floor(PARTS.length / 100) * 100).toLocaleString('en-US');
-const ticker = ['Fast Fulfillment', 'Bulk Pricing Available', 'All Major Brands', 'Dedicated Account Managers', 'Quality Guaranteed', 'Real People'];
+const ticker = ['Quotes in One Business Day', 'Bulk Pricing Available', 'All Major Brands', 'Dedicated Account Managers', 'Quality Guaranteed', 'Real People'];
 const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pillars = [
   { t: 'Premium Products', d: 'Curated catalog of commercial-grade supplies for every need.', i: '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>' },
-  { t: 'Fast Turnaround', d: 'Most orders fulfilled and shipped within 48 hours.', i: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' },
+  { t: 'Fast Turnaround', d: 'Quotes with pricing and lead time within one business day.', i: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' },
   { t: 'Expert Support', d: 'Real humans, real answers. No automated runaround.', i: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
   { t: 'Reliable Delivery', d: 'End-to-end shipping and on-time delivery, every time.', i: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>' },
 ];
@@ -46,7 +48,7 @@ const why = [
 ];
 const badges = [
   { t: 'Quality Assured', d: 'Every product vetted', i: '<path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>' },
-  { t: 'Fast Shipping', d: '48h average dispatch', i: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>' },
+  { t: 'Nationwide Shipping', d: `Ships from ${SITE.city}, ${SITE.region}`, i: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>' },
   { t: 'Real Support', d: 'No bots, just people', i: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
   { t: 'Easy Ordering', d: 'Hassle-free reordering', i: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>' },
 ];
@@ -74,8 +76,8 @@ const badges = [
     </div>
     <div class="hero-stats" aria-label="Key statistics">
       <div class="stat"><div class="stat-num">{partCount}<span>+</span></div><div class="stat-label">Bearing part numbers</div></div>
-      <div class="stat"><div class="stat-num">48<span>h</span></div><div class="stat-label">Avg. Fulfillment</div></div>
-      <div class="stat"><div class="stat-num">99<span>%</span></div><div class="stat-label">Order Accuracy</div></div>
+      <div class="stat"><div class="stat-num">{brandCount}<span>+</span></div><div class="stat-label">Brands cross-referenced</div></div>
+      <div class="stat"><div class="stat-num">1<span> day</span></div><div class="stat-label">Quote reply</div></div>
     </div>
   </section>
 
